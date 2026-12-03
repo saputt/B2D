@@ -48,7 +48,15 @@ async function replacePlaceholders(directory, replacements) {
 
     let content = await readFile(fullPath, "utf8");
     let changed = false;
-    for (const [token, value] of Object.entries(replacements)) {
+    const values = fullPath.endsWith(".json")
+      ? Object.fromEntries(
+          Object.entries(replacements).map(([token, value]) => [
+            token,
+            JSON.stringify(value).slice(1, -1)
+          ])
+        )
+      : replacements;
+    for (const [token, value] of Object.entries(values)) {
       if (content.includes(token)) {
         content = content.split(token).join(value);
         changed = true;
