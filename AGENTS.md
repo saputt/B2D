@@ -157,7 +157,8 @@ procedure lives in the skill and the pipeline contract, not in the command file.
 ## 10. Current foundation status
 
 Implemented: directory structure, contracts, evidence policy, schemas, client workspace
-template, `new-client` script, validator, docs, the global `/b2d` command, the
+template, `init-project`, `new-client`, `project-status`, `list-projects`, and `validate`
+scripts, docs, the global `/b2d` command, the
 `b2d-orchestrator` skill, and the P0 `b2d-intake`, P1 `b2d-discovery`, P2 `b2d-research`,
 P3 `b2d-brand-interpretation`, P4 `b2d-art-direction`, P5 `b2d-ux-architecture`,
 P6 `b2d-design-system`, and P7 `b2d-visual-qa` stage skills with scenario tests.

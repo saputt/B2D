@@ -15,6 +15,22 @@ The P0–P6 gates in a fixture are approved by a clearly labelled synthetic appr
 later stages can be validated. They are not real approvals and must never be copied into client
 work.
 
+## Utility script tests
+
+```bash
+npm run test:scripts
+npm test   # script tests plus scenario tests
+```
+
+`tests/run-scripts.mjs` exercises the deterministic scripts in temporary directories:
+
+- project creation, slug normalization, metadata, and standard directories;
+- duplicate-project refusal without overwriting the existing manifest or client files;
+- selected-schema and artifact validation, including readable failures;
+- project status, approval reporting, incomplete stages, and missing artifacts;
+- project listing without modifying manifests;
+- invalid JSON, missing `project.json`, and missing projects roots.
+
 For P2 the runner also checks that all six dimensions are present, that evidence status and
 confidence stay separate and valid, that every finding has a source access date, that
 `market_competitors` remains `unknown` when no competitor identifiers exist, that referenced

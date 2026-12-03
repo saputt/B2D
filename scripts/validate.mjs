@@ -23,8 +23,15 @@ function usage() {
   node scripts/validate.mjs [workspace]
   node scripts/validate.mjs --all [projects-root]
   node scripts/validate.mjs --schemas
+  node scripts/validate.mjs --schema <name|schema-file> <json-file>
+  node scripts/validate.mjs --artifact <project-relative-json-file>
 
-With no arguments, validates the current directory if it contains project.json.`);
+With no arguments, validates the current directory if it contains project.json.
+
+Examples:
+  node scripts/validate.mjs projects/acme-studio
+  node scripts/validate.mjs --schema qa-report delivery/qa-report.json
+  node scripts/validate.mjs --artifact projects/acme-studio/design/color-palette.json`);
 }
 
 async function pathExists(target) {
@@ -700,6 +707,145 @@ async function listWorkspaces(root) {
   return workspaces;
 }
 
+const ARTIFACT_SCHEMAS = {
+  "project.json": "project",
+  "internal/findings.json": "finding",
+  "research/client_profile.json": "client-profile",
+  "inputs/asset-inventory.json": "asset-inventory",
+  "research/business_profile.json": "business-profile",
+  "research/business_analysis.json": "business-analysis",
+  "strategy/brand_interpretation.json": "brand-interpretation",
+  "design/art-direction.json": "art-direction",
+  "experience/sitemap.json": "sitemap",
+  "experience/user-flows.json": "user-flows",
+  "experience/page-structure.json": "page-structure",
+  "experience/content-requirements.json": "content-requirements",
+  "design/design-tokens.json": "design-tokens",
+  "design/typography.json": "typography",
+  "design/color-palette.json": "color-palette",
+  "design/layout-spec.json": "layout-spec",
+  "design/components.json": "components",
+  "design/interaction-spec.json": "interaction-spec",
+  "delivery/qa-report.json": "qa-report"
+};
+
+function schemaId(name) {
+  return `https://b2d.local/schemas/${name}.schema.json`;
+}
+
+function normalizeSchemaName(spec) {
+  return path
+    .basename(spec)
+    .replace(/\.schema\.json$/i, "")
+    .replace(/\.json$/i, "");
+}
+
+async function findWorkspaceRoot(filePath) {
+  let current = path.dirname(filePath);
+  while (true) {
+    if (await pathExists(path.join(current, "project.json"))) return current;
+    const parent = path.dirname(current);
+    if (parent === current) return null;
+    current = parent;
+  }
+}
+
+function artifactSchemaName(workspace, filePath) {
+  const relative = workspace
+    ? path.relative(workspace, filePath).split(path.sep).join("/")
+    : path.basename(filePath);
+  if (ARTIFACT_SCHEMAS[relative]) return ARTIFACT_SCHEMAS[relative];
+  if (/^internal\/stages\/[^/]+\/v\d+\/gate\.json$/.test(relative)) return "stage-gate";
+  return null;
+}
+
+async function createAjvWithSchemas() {
+  const ajv = new Ajv({ allErrors: true, strict: false, allowUnionTypes: true });
+  for (const name of SCHEMA_NAMES) {
+    const schema = await readJson(path.join(SCHEMA_DIR, `${name}.schema.json`));
+    ajv.addSchema(schema, schema.$id);
+  }
+  return ajv;
+}
+
+async function validateJsonFile(schemaSpec, filePath) {
+  const absoluteFile = path.resolve(filePath);
+  if (!(await pathExists(absoluteFile))) {
+    console.error(`FAIL ${absoluteFile}`);
+    console.error(`  - file does not exist`);
+    process.exit(1);
+  }
+
+  let data;
+  try {
+    data = await readJson(absoluteFile);
+  } catch (error) {
+    console.error(`FAIL ${absoluteFile}`);
+    console.error(`  - invalid JSON: ${error.message}`);
+    process.exit(1);
+  }
+
+  const ajv = await createAjvWithSchemas();
+  let validate;
+  let label;
+
+  if (await pathExists(schemaSpec)) {
+    const schemaPath = path.resolve(schemaSpec);
+    try {
+      const schema = await readJson(schemaPath);
+      if (!schema.$id) throw new Error("schema has no $id");
+      ajv.addSchema(schema, schema.$id);
+      validate = ajv.getSchema(schema.$id);
+      label = schemaPath;
+    } catch (error) {
+      console.error(`FAIL ${absoluteFile}`);
+      console.error(`  - cannot load schema ${schemaPath}: ${error.message}`);
+      process.exit(1);
+    }
+  } else {
+    const name = normalizeSchemaName(schemaSpec);
+    if (!SCHEMA_NAMES.includes(name)) {
+      console.error(`Unknown schema "${schemaSpec}".`);
+      console.error(`Available schemas: ${SCHEMA_NAMES.join(", ")}`);
+      process.exit(1);
+    }
+    validate = ajv.getSchema(schemaId(name));
+    label = name;
+  }
+
+  if (!validate) {
+    console.error(`FAIL ${absoluteFile}`);
+    console.error(`  - schema could not be compiled: ${schemaSpec}`);
+    process.exit(1);
+  }
+
+  if (validate(data)) {
+    console.log(`PASS ${absoluteFile} (${label})`);
+    return;
+  }
+
+  console.error(`FAIL ${absoluteFile} (${label})`);
+  for (const error of formatErrors(validate.errors)) console.error(`  - ${error}`);
+  process.exit(1);
+}
+
+async function validateArtifact(filePath) {
+  const absoluteFile = path.resolve(filePath);
+  if (!(await pathExists(absoluteFile))) {
+    console.error(`FAIL ${absoluteFile}`);
+    console.error("  - artifact does not exist");
+    process.exit(1);
+  }
+  const workspace = await findWorkspaceRoot(absoluteFile);
+  const schemaName = artifactSchemaName(workspace, absoluteFile);
+  if (!schemaName) {
+    console.error(`FAIL ${absoluteFile}`);
+    console.error("  - no schema is mapped for this artifact path");
+    process.exit(1);
+  }
+  await validateJsonFile(schemaName, absoluteFile);
+}
+
 async function main() {
   const argv = process.argv.slice(2);
   if (argv.includes("--help") || argv.includes("-h")) {
@@ -707,13 +853,35 @@ async function main() {
     return;
   }
   if (argv.includes("--schemas")) {
-    const ajv = new Ajv({ allErrors: true, strict: false, allowUnionTypes: true });
-    for (const name of SCHEMA_NAMES) {
-      const schema = await readJson(path.join(SCHEMA_DIR, `${name}.schema.json`));
-      ajv.addSchema(schema, schema.$id);
-      ajv.getSchema(schema.$id);
-    }
+    const ajv = await createAjvWithSchemas();
+    for (const name of SCHEMA_NAMES) ajv.getSchema(schemaId(name));
     console.log("Schemas compile successfully.");
+    return;
+  }
+
+  const schemaIndex = argv.indexOf("--schema");
+  const artifactIndex = argv.indexOf("--artifact");
+  if (schemaIndex !== -1 || artifactIndex !== -1) {
+    if (schemaIndex !== -1 && artifactIndex !== -1) {
+      console.error("Use either --schema or --artifact, not both.");
+      process.exit(1);
+    }
+    if (schemaIndex !== -1) {
+      const schemaSpec = argv[schemaIndex + 1];
+      const file = argv[schemaIndex + 2];
+      if (!schemaSpec || !file) {
+        console.error("--schema requires <name|schema-file> <json-file>");
+        process.exit(1);
+      }
+      await validateJsonFile(schemaSpec, file);
+      return;
+    }
+    const file = argv[artifactIndex + 1];
+    if (!file) {
+      console.error("--artifact requires a JSON file path");
+      process.exit(1);
+    }
+    await validateArtifact(file);
     return;
   }
 
@@ -724,6 +892,7 @@ async function main() {
     const index = argv.indexOf("--all");
     const root = path.resolve(
       argv[index + 1] ??
+        process.env.B2D_PROJECTS_ROOT ??
         process.env.B2D_CLIENTS_ROOT ??
         path.join(FRAMEWORK_ROOT, "projects")
     );

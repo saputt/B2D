@@ -9,8 +9,13 @@
   },
   "scripts": {
     "install:global": "node scripts/install-global.mjs",
+    "init-project": "node scripts/init-project.mjs",
     "new-client": "node scripts/new-client.mjs",
+    "list-projects": "node scripts/list-projects.mjs",
+    "project-status": "node scripts/project-status.mjs",
+    "test": "node tests/run-scripts.mjs && node tests/run-scenarios.mjs",
     "test:scenarios": "node tests/run-scenarios.mjs",
+    "test:scripts": "node tests/run-scripts.mjs",
     "validate": "node scripts/validate.mjs",
     "validate:workspace": "node scripts/validate.mjs"
   },

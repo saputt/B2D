@@ -301,14 +301,17 @@ At the end of P7:
 # Validate schemas only
 npm run validate -- --schemas
 
-# Validate one workspace
-npm run validate -- projects/acme-studio
-
-# Validate every workspace under the projects root
-npm run validate -- --all projects
+# Validate one JSON artifact against its schema
+npm run validate -- --artifact projects/acme-studio/design/color-palette.json
 
 # Create a workspace
-npm run new-client -- acme-studio "Acme Studio"
+npm run init-project -- "Acme Studio" --root ./projects
+
+# Report stage status and missing artifacts
+npm run project-status -- projects/acme-studio
+
+# List projects without modifying them
+npm run list-projects -- --root ./projects
 
 # Import a supplied asset and record it in the inventory
 node scripts/asset-add.mjs projects/acme-studio ./logo.png \
@@ -318,7 +321,8 @@ node scripts/asset-add.mjs projects/acme-studio ./logo.png \
 node scripts/interview-plan.mjs --category cafe \
   --known business_model,products_services
 
-# Run the P0–P7 scenario tests
+# Run the utility script tests and P0–P7 scenario tests
+npm run test:scripts
 npm run test:scenarios
 
 # Reinstall the global command and skills registration

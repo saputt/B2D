@@ -78,15 +78,19 @@ B2D/
 │   └── run-scenarios.mjs         # Generates fixtures and validates them
 └── scripts/
     ├── asset-add.mjs             # Copies an asset and updates the inventory
+    ├── init-project.mjs          # Creates and normalizes a project workspace
     ├── install-global.mjs        # Installs the global command and registers skills
     ├── interview-plan.mjs        # Adaptive P1 question planner
-    ├── new-client.mjs            # Creates a client workspace under projects/
+    ├── list-projects.mjs         # Lists projects and their status
+    ├── new-client.mjs            # Backward-compatible init-project alias
+    ├── project-status.mjs        # Reports stage and missing-artifact status
+    ├── lib/                      # Shared filesystem and status helpers
     └── validate.mjs              # Validates workspace JSON and gate consistency
 ```
 
 Client workspaces live under `projects/`, which is Git-ignored, so the framework never ships
 client data. The default is `~/Developer/business-to-design/projects/<slug>`. Override with
-`B2D_CLIENTS_ROOT` or `--root`.
+`B2D_PROJECTS_ROOT` (or the legacy `B2D_CLIENTS_ROOT`) or `--root`.
 
 ## Quick start
 
@@ -95,8 +99,9 @@ Requirements: Node.js 20 or newer, Git, and OpenCode.
 ```bash
 npm install
 npm run validate -- --schemas
-npm run new-client -- acme-studio "Acme Studio"
+npm run init-project -- "Acme Studio" --root ./projects
 npm run validate -- projects/acme-studio
+npm run project-status -- projects/acme-studio
 ```
 
 Install the global OpenCode integration once:
@@ -189,6 +194,79 @@ used, validation results, open issues, and human approval.
 | [docs/evidence-policy.md](docs/evidence-policy.md) | Finding categories, confidence, anti-fabrication rules |
 | [docs/client-deliverables.md](docs/client-deliverables.md) | Internal vs client-facing vs final deliverables |
 
+## Utility scripts
+
+### Create a project
+
+```bash
+node scripts/init-project.mjs "Acme Studio" --root ./projects
+node scripts/init-project.mjs acme-studio "Acme Studio" \
+  --root ./projects \
+  --metadata contact=hello@acme.test \
+  --description "Website redesign"
+```
+
+The slug is normalized to lowercase kebab-case. The command copies the workspace template,
+creates all standard directories, writes `project.json`, and initializes every stage as
+`not_started` with no approved version. It refuses to overwrite an existing project and removes
+only the partial directory it created if initialization fails.
+
+Options:
+
+| Option | Purpose |
+| --- | --- |
+| `--root <dir>` | Projects root; defaults to `B2D_PROJECTS_ROOT`, `B2D_CLIENTS_ROOT`, or `projects/` |
+| `--slug <slug>` | Explicit slug, normalized before use |
+| `--name <name>` | Client name when not supplied as the second positional |
+| `--metadata key=value` | Add a metadata field; repeatable |
+| `--description <text>` | Shorthand for `--metadata description=<text>` |
+| `--json` | Print a machine-readable creation result |
+
+`new-client.mjs` remains as a backward-compatible alias.
+
+### Check project status
+
+```bash
+node scripts/project-status.mjs projects/acme-studio
+node scripts/project-status.mjs projects/acme-studio --json
+node scripts/project-status.mjs projects/acme-studio --strict
+```
+
+Status reports the current stage, each stage's status and versions, incomplete stages, and
+missing required artifacts. `--strict` exits non-zero when any stage is incomplete or any
+artifact is missing. Status never changes project data or approves a stage.
+
+### List projects
+
+```bash
+node scripts/list-projects.mjs
+node scripts/list-projects.mjs --root ./projects --json
+```
+
+Lists projects found under the projects root. Projects with invalid manifests are reported
+without modifying their files. A missing root is an error; an empty root is not.
+
+### Validate JSON
+
+```bash
+# Whole workspace: schemas, references, gates, and stage sequencing
+node scripts/validate.mjs projects/acme-studio
+node scripts/validate.mjs --all ./projects
+
+# Compile every schema
+node scripts/validate.mjs --schemas
+
+# Validate one JSON file against a selected schema
+node scripts/validate.mjs --schema project projects/acme-studio/project.json
+node scripts/validate.mjs --schema qa-report delivery/qa-report.json
+
+# Infer the schema from a known project artifact path
+node scripts/validate.mjs --artifact projects/acme-studio/design/color-palette.json
+```
+
+Failures print the file, the schema, and readable instance paths, and exit non-zero. Invalid
+JSON and missing files are reported without writing anything.
+
 ## Validation
 
 The validator checks:
@@ -219,10 +297,15 @@ The validator checks:
 ```bash
 npm run validate -- <workspace>
 npm run validate -- --all <projects-root>
+npm run validate -- --schema <name> <json-file>
+npm run validate -- --artifact <project-relative-json-file>
+npm run test:scripts
 npm run test:scenarios
+npm test
 ```
 
 ## Scope
 
-This foundation does not include a web dashboard, backend server, database, autonomous
-agent orchestration, or a complete set of stage skills. Those are out of scope by design.
+This foundation does not include a web dashboard, backend server, database, autonomous agent
+orchestration, or a client-facing application inside the framework repository. Those are out of
+scope by design.
