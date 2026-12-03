@@ -47,6 +47,34 @@ function formatErrors(errors) {
   });
 }
 
+function hexToRgb(hex) {
+  const value = hex.replace("#", "");
+  return {
+    r: parseInt(value.slice(0, 2), 16),
+    g: parseInt(value.slice(2, 4), 16),
+    b: parseInt(value.slice(4, 6), 16)
+  };
+}
+
+function relativeLuminance(hex) {
+  const { r, g, b } = hexToRgb(hex);
+  const channel = (value) => {
+    const normalized = value / 255;
+    return normalized <= 0.03928
+      ? normalized / 12.92
+      : ((normalized + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+}
+
+function contrastRatio(foreground, background) {
+  const first = relativeLuminance(foreground);
+  const second = relativeLuminance(background);
+  const lighter = Math.max(first, second);
+  const darker = Math.min(first, second);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
 const SCHEMA_NAMES = [
   "project",
   "finding",
@@ -60,7 +88,13 @@ const SCHEMA_NAMES = [
   "sitemap",
   "user-flows",
   "page-structure",
-  "content-requirements"
+  "content-requirements",
+  "design-tokens",
+  "typography",
+  "color-palette",
+  "layout-spec",
+  "components",
+  "interaction-spec"
 ];
 
 async function buildValidator() {
@@ -86,6 +120,14 @@ async function buildValidator() {
     pageStructure: ajv.getSchema("https://b2d.local/schemas/page-structure.schema.json"),
     contentRequirements: ajv.getSchema(
       "https://b2d.local/schemas/content-requirements.schema.json"
+    ),
+    designTokens: ajv.getSchema("https://b2d.local/schemas/design-tokens.schema.json"),
+    typography: ajv.getSchema("https://b2d.local/schemas/typography.schema.json"),
+    colorPalette: ajv.getSchema("https://b2d.local/schemas/color-palette.schema.json"),
+    layoutSpec: ajv.getSchema("https://b2d.local/schemas/layout-spec.schema.json"),
+    components: ajv.getSchema("https://b2d.local/schemas/components.schema.json"),
+    interactionSpec: ajv.getSchema(
+      "https://b2d.local/schemas/interaction-spec.schema.json"
     )
   };
 }
@@ -172,7 +214,13 @@ async function validateWorkspace(workspace, validators) {
       "experience/content-requirements.json",
       validators.contentRequirements,
       "content-requirements.json"
-    ]
+    ],
+    ["design/design-tokens.json", validators.designTokens, "design-tokens.json"],
+    ["design/typography.json", validators.typography, "typography.json"],
+    ["design/color-palette.json", validators.colorPalette, "color-palette.json"],
+    ["design/layout-spec.json", validators.layoutSpec, "layout-spec.json"],
+    ["design/components.json", validators.components, "components.json"],
+    ["design/interaction-spec.json", validators.interactionSpec, "interaction-spec.json"]
   ];
   for (const [relativePath, validator, label] of optionalProfiles) {
     const file = path.join(workspace, relativePath);
@@ -314,6 +362,97 @@ async function validateWorkspace(workspace, validators) {
             `experience/content-requirements.json: unknown page ${page.pageId}`
           );
         }
+      }
+    }
+  }
+
+  const designSpecs = [
+    "design/design-tokens.json",
+    "design/typography.json",
+    "design/color-palette.json",
+    "design/layout-spec.json",
+    "design/components.json",
+    "design/interaction-spec.json"
+  ];
+  const designData = {};
+  for (const relativePath of designSpecs) {
+    const file = path.join(workspace, relativePath);
+    if (await pathExists(file)) designData[relativePath] = await readJson(file);
+  }
+
+  const artPath = path.join(workspace, "design", "art-direction.json");
+  if (await pathExists(artPath)) {
+    const art = await readJson(artPath);
+    const selected = art.decision?.selectedConceptId ?? null;
+    for (const [relativePath, data] of Object.entries(designData)) {
+      if (data.sourceConceptId && selected && data.sourceConceptId !== selected) {
+        errors.push(
+          `${relativePath}: sourceConceptId ${data.sourceConceptId} does not match the selected art direction ${selected}`
+        );
+      }
+    }
+  }
+
+  if (designData["design/design-tokens.json"]) {
+    const tokens = designData["design/design-tokens.json"];
+    for (const relativePath of Object.values(tokens.tokenFiles)) {
+      const file = resolveInside(workspace, relativePath);
+      if (!file || !(await pathExists(file))) {
+        errors.push(`design-tokens.json: token file does not exist: ${relativePath}`);
+      }
+    }
+  }
+
+  if (designData["design/color-palette.json"]) {
+    const palette = designData["design/color-palette.json"];
+    for (const check of palette.contrastChecks) {
+      const foreground = palette.roles[check.foregroundRole]?.hex;
+      const background = palette.roles[check.backgroundRole]?.hex;
+      if (!foreground || !background) continue;
+      const computed = contrastRatio(foreground, background);
+      if (Math.abs(computed - check.ratio) > 0.05) {
+        errors.push(
+          `color-palette.json: ${check.foregroundRole}/${check.backgroundRole} ratio is ${computed.toFixed(2)}, recorded ${check.ratio}`
+        );
+      }
+      const passes = computed >= check.minimum;
+      if (passes !== check.passesAA) {
+        errors.push(
+          `color-palette.json: ${check.foregroundRole}/${check.backgroundRole} pass flag is inconsistent with the computed ratio`
+        );
+      }
+      if (!passes) {
+        errors.push(
+          `color-palette.json: ${check.foregroundRole}/${check.backgroundRole} fails the ${check.minimum}:1 contrast target`
+        );
+      }
+    }
+  }
+
+  const sitemapForDesign = path.join(workspace, "experience", "sitemap.json");
+  const knownPageIds = (await pathExists(sitemapForDesign))
+    ? new Set((await readJson(sitemapForDesign)).pages.map((page) => page.id))
+    : null;
+  if (knownPageIds && designData["design/components.json"]) {
+    for (const component of designData["design/components.json"].components) {
+      for (const pageId of component.usedOn) {
+        if (!knownPageIds.has(pageId)) {
+          errors.push(
+            `design/components.json: ${component.id} is used on unknown page ${pageId}`
+          );
+        }
+      }
+    }
+  }
+  if (designData["design/components.json"] && designData["design/interaction-spec.json"]) {
+    const componentIds = new Set(
+      designData["design/components.json"].components.map((component) => component.id)
+    );
+    for (const interaction of designData["design/interaction-spec.json"].interactions) {
+      if (!componentIds.has(interaction.componentId)) {
+        errors.push(
+          `design/interaction-spec.json: ${interaction.id} references unknown component ${interaction.componentId}`
+        );
       }
     }
   }

@@ -670,6 +670,13 @@ P6 requires the approved P5 gate, the page inventory, content model, and require
 
 | Output | Audience | Minimum content |
 | --- | --- | --- |
+| `design/design-tokens.json` | internal | Machine-readable token registry and traceable token files |
+| `design/typography.json` | internal | Families, weights, scale, headings, responsive rules |
+| `design/color-palette.json` | internal | Semantic HEX roles, states, contrast checks, direction relation |
+| `design/layout-spec.json` | internal | Container, grid, spacing, breakpoints, section spacing |
+| `design/components.json` | internal | Only project-relevant components with variants, states, accessibility |
+| `design/interaction-spec.json` | internal | Hover, focus, active, transitions, navigation, mobile, accessibility |
+| `design/asset-direction.md` | internal | Purpose, subject, composition, ratio, lighting, mood, crop, placement |
 | `internal/stages/P6-design-system/v<N>/tokens.json` | internal | Machine-readable design tokens |
 | `internal/stages/P6-design-system/v<N>/components.md` | internal | Components, variants, states |
 | `internal/stages/P6-design-system/v<N>/accessibility.md` | internal | Contrast, focus, semantics, motion |
@@ -681,7 +688,10 @@ P6 requires the approved P5 gate, the page inventory, content model, and require
 **Validation requirements**
 
 - Tokens are valid JSON and cover the documented scales.
-- Text/background combinations meet the agreed contrast target.
+- Every design specification traces to the selected art-direction concept.
+- Text/background combinations meet the agreed contrast target, verified from the HEX values.
+- Components reference pages that exist in the approved sitemap.
+- Interactions reference components that exist in the system.
 - Interactive components define hover, focus, active, disabled, loading, error, and empty states where relevant.
 - Responsive behaviour is specified for key breakpoints.
 - Components do not introduce unapproved claims or brand attributes.

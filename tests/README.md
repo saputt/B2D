@@ -1,8 +1,8 @@
 # Scenario Tests
 
 These fixtures exercise the P0 intake, P1 discovery, P2 research, P3 brand interpretation,
-P4 art direction, and P5 UX/IA outputs, schemas, and adaptive interview planner without
-contacting a real client.
+P4 art direction, P5 UX/IA, and P6 design-system outputs, schemas, and adaptive interview
+planner without contacting a real client.
 
 ```bash
 npm run test:scenarios
@@ -10,8 +10,8 @@ npm run test:scenarios -- --keep   # keep generated workspaces for inspection
 ```
 
 Each scenario creates a temporary workspace, imports its supplied assets through
-`scripts/asset-add.mjs`, writes valid P0–P5 outputs and gates, and runs `scripts/validate.mjs`.
-The P0–P4 gates in a fixture are approved by a clearly labelled synthetic approver solely so
+`scripts/asset-add.mjs`, writes valid P0–P6 outputs and gates, and runs `scripts/validate.mjs`.
+The P0–P5 gates in a fixture are approved by a clearly labelled synthetic approver solely so
 later stages can be validated. They are not real approvals and must never be copied into client
 work.
 
@@ -32,6 +32,12 @@ For P5 it checks that every page has a purpose, audience need, business goal, an
 every section has purpose, audience, content requirements, and goal; that the primary flow covers
 a primary conversion; that page and section references resolve across all four experience files;
 and that content gaps and fields have an owner and status.
+
+For P6 it checks that every design file traces to the selected art-direction concept, that
+typography, colour roles, layout, and breakpoints are complete, that recorded contrast checks
+pass, that components are limited to approved pages, that interactions reference real
+components, that asset direction covers purpose, ratio, and crop, and that the P6 gate remains
+unapproved until a human acts.
 
 ## Scenarios
 

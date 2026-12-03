@@ -23,7 +23,7 @@ Read these from the framework root recorded in `project.json` (or `B2D_HOME` if 
 - `inputs/` holds the intake brief, asset inventory, and original supplied files; it is internal only.
 - `research/` holds structured client and business profiles; it is internal only.
 - `strategy/` holds the brand interpretation and messaging platform; it is internal only.
-- `design/` holds art direction concepts and the selected direction; it is internal only.
+- `design/` holds art direction concepts and the selected direction plus the P6 typography, colour, layout, component, interaction, and asset specifications; it is internal only.
 - `experience/` holds the sitemap, user flows, page structure, and content requirements; it is internal only.
 - Client-facing material belongs in `client/`.
 - Final outputs belong in `deliverables/`.

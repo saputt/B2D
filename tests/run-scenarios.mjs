@@ -1753,6 +1753,587 @@ ${pages.map((page) => `- ${page.id} ${page.title} (${page.path}): ${page.purpose
   return { sitemap, userFlows, pageStructure, contentRequirements };
 }
 
+async function approveP5ForP6(workspace, experience, now) {
+  const gatePath = path.join(
+    workspace,
+    "internal",
+    "stages",
+    "P5-ux-ia",
+    "v1",
+    "gate.json"
+  );
+  const gate = await readJson(gatePath);
+  gate.status = "approved";
+  gate.approval = {
+    required: true,
+    approvedBy: "Synthetic test approver",
+    approvedAt: now,
+    notes: "Test fixture only; not a real client approval."
+  };
+  await writeFile(gatePath, `${JSON.stringify(gate, null, 2)}\n`, "utf8");
+  return experience;
+}
+
+async function writeP6(workspace, scenario, projectId, now, artDirection, experience) {
+  const stageDir = path.join(workspace, "internal", "stages", "P6-design-system", "v1");
+  await mkdir(stageDir, { recursive: true });
+
+  const conceptId = artDirection.decision.selectedConceptId;
+  const concept = artDirection.concepts.find((item) => item.id === conceptId);
+  const pageIds = experience.sitemap.pages.map((page) => page.id);
+  const allPages = pageIds;
+
+  const typography = {
+    schemaVersion: "1.0.0",
+    projectId,
+    createdAt: now,
+    sourceConceptId: conceptId,
+    families: [
+      {
+        role: "primary",
+        name: "Fraunces",
+        fallback: "Georgia, 'Times New Roman', serif",
+        weights: [400, 600],
+        source: "Open-source font to be self-hosted",
+        license: "SIL Open Font License 1.1",
+        status: "planned"
+      },
+      {
+        role: "secondary",
+        name: "Source Sans 3",
+        fallback: "'Helvetica Neue', Arial, sans-serif",
+        weights: [400, 600],
+        source: "Open-source font to be self-hosted",
+        license: "SIL Open Font License 1.1",
+        status: "planned"
+      }
+    ],
+    scale: [
+      {
+        name: "display",
+        size: "clamp(2.5rem, 5vw, 4rem)",
+        lineHeight: "1.05",
+        weight: 600,
+        letterSpacing: "-0.02em",
+        usage: "Home offer headline only"
+      },
+      {
+        name: "h1",
+        size: "2.25rem",
+        lineHeight: "1.15",
+        weight: 600,
+        letterSpacing: "-0.01em",
+        usage: "Page title"
+      },
+      {
+        name: "h2",
+        size: "1.75rem",
+        lineHeight: "1.2",
+        weight: 600,
+        letterSpacing: "0",
+        usage: "Section heading"
+      },
+      {
+        name: "h3",
+        size: "1.25rem",
+        lineHeight: "1.3",
+        weight: 600,
+        letterSpacing: "0",
+        usage: "Subsection or card title"
+      },
+      {
+        name: "body",
+        size: "1.0625rem",
+        lineHeight: "1.6",
+        weight: 400,
+        letterSpacing: "0",
+        usage: "Primary reading text"
+      },
+      {
+        name: "small",
+        size: "0.875rem",
+        lineHeight: "1.5",
+        weight: 400,
+        letterSpacing: "0.01em",
+        usage: "Labels, captions, and supporting notes"
+      }
+    ],
+    headings: [
+      { level: "h1", token: "size.h1", size: "2.25rem", lineHeight: "1.15", weight: 600 },
+      { level: "h2", token: "size.h2", size: "1.75rem", lineHeight: "1.2", weight: 600 },
+      { level: "h3", token: "size.h3", size: "1.25rem", lineHeight: "1.3", weight: 600 },
+      { level: "h4", token: "size.h4", size: "1.0625rem", lineHeight: "1.4", weight: 600 }
+    ],
+    responsive: [
+      {
+        breakpoint: "mobile",
+        bodySize: "1rem",
+        headingScale: "h1 1.875rem, h2 1.5rem, h3 1.125rem",
+        behavior: "Single reading column; display headline may wrap to three lines."
+      },
+      {
+        breakpoint: "tablet",
+        bodySize: "1.0625rem",
+        headingScale: "h1 2.0625rem, h2 1.625rem, h3 1.1875rem",
+        behavior: "Same scale with larger section spacing."
+      },
+      {
+        breakpoint: "desktop",
+        bodySize: "1.0625rem",
+        headingScale: "h1 2.25rem, h2 1.75rem, h3 1.25rem",
+        behavior: "Headline lines capped for a readable measure."
+      }
+    ],
+    rules: [
+      "Use no more than two families.",
+      "Body copy never falls below 1rem.",
+      "Use one h1 per page.",
+      "Do not fake bold or italic with synthetic weights."
+    ],
+    limitations: [
+      "Fonts are planned, not yet licensed or self-hosted.",
+      "Final rendering must be checked after font loading is implemented."
+    ]
+  };
+
+  const colorPalette = {
+    schemaVersion: "1.0.0",
+    projectId,
+    createdAt: now,
+    sourceConceptId: conceptId,
+    roles: {
+      primary: { hex: "#7A3E2F", usage: "Primary actions, key emphasis, and brand presence" },
+      secondary: { hex: "#C97B4A", usage: "Secondary emphasis and supporting accents" },
+      accent: { hex: "#D9A441", usage: "Small highlights and non-text decorative accents" },
+      background: { hex: "#F7F3EA", usage: "Page background" },
+      surface: { hex: "#FFFFFF", usage: "Cards, forms, and raised content areas" },
+      text: { hex: "#1F1C18", usage: "Primary text on background and surface" },
+      muted: { hex: "#5A544B", usage: "Supporting text and metadata" },
+      border: { hex: "#D8CFBF", usage: "Dividers, input borders, and card outlines" },
+      interactive: { hex: "#2F5D50", usage: "Links and interactive elements with sufficient contrast" }
+    },
+    states: {
+      hover: "#5E2E22",
+      focus: "#2F5D50",
+      active: "#4A241B",
+      disabled: "#B9B1A4"
+    },
+    contrastChecks: [
+      { foregroundRole: "text", backgroundRole: "background", purpose: "Body copy on page background", ratio: 15.32, minimum: 4.5, passesAA: true },
+      { foregroundRole: "text", backgroundRole: "surface", purpose: "Body copy on cards and forms", ratio: 16.97, minimum: 4.5, passesAA: true },
+      { foregroundRole: "muted", backgroundRole: "background", purpose: "Supporting text on page background", ratio: 6.76, minimum: 4.5, passesAA: true },
+      { foregroundRole: "background", backgroundRole: "primary", purpose: "Primary button label", ratio: 7.41, minimum: 4.5, passesAA: true },
+      { foregroundRole: "background", backgroundRole: "interactive", purpose: "Interactive link and focus label", ratio: 6.77, minimum: 4.5, passesAA: true },
+      { foregroundRole: "text", backgroundRole: "secondary", purpose: "Text on secondary emphasis", ratio: 5.18, minimum: 4.5, passesAA: true }
+    ],
+    artDirectionRelation:
+      "The warm cream ground, terracotta primary, and muted green interactive role express the selected concept's grounded, hand-made character without relying on high-saturation decoration. Deep ink text keeps the system readable and calm.",
+    limitations: [
+      "Values are proposed for accessibility review and have not been colour-managed for print.",
+      "Secondary and accent tones are not approved as text backgrounds beyond the recorded pairs."
+    ]
+  };
+
+  const layoutSpec = {
+    schemaVersion: "1.0.0",
+    projectId,
+    createdAt: now,
+    sourceConceptId: conceptId,
+    container: {
+      maxWidth: "72rem",
+      paddingMobile: "1.25rem",
+      paddingDesktop: "2.5rem",
+      behavior: "Centred container with fluid gutters and no horizontal scroll."
+    },
+    grid: {
+      columnsMobile: 4,
+      columnsTablet: 8,
+      columnsDesktop: 12,
+      gutter: "1.5rem",
+      behavior: "Single-column content on mobile; two-column support regions on tablet and desktop where the page structure allows."
+    },
+    spacingScale: [
+      { name: "space.1", value: "0.25rem", usage: "Icon and label gaps" },
+      { name: "space.2", value: "0.5rem", usage: "Tight inline spacing" },
+      { name: "space.3", value: "1rem", usage: "Default element spacing" },
+      { name: "space.4", value: "1.5rem", usage: "Component padding" },
+      { name: "space.5", value: "2.5rem", usage: "Group separation" },
+      { name: "space.6", value: "4rem", usage: "Section separation on mobile" },
+      { name: "space.7", value: "6rem", usage: "Section separation on desktop" }
+    ],
+    breakpoints: [
+      { name: "mobile", minWidth: "0", behavior: "Four-column grid, stacked sections, compact spacing." },
+      { name: "tablet", minWidth: "48rem", behavior: "Eight-column grid, two-column support regions, medium spacing." },
+      { name: "desktop", minWidth: "64rem", behavior: "Twelve-column grid, wider gutters, large section spacing." }
+    ],
+    sectionSpacing: { mobile: "4rem", tablet: "5rem", desktop: "6rem" },
+    responsiveRules: [
+      "Primary purpose and CTA appear before secondary detail at every breakpoint.",
+      "No content depends on hover or horizontal scrolling.",
+      "Line length stays within a readable measure on wide screens."
+    ],
+    limitations: ["Exact implementation depends on the chosen build stack in P7."]
+  };
+
+  const components = {
+    schemaVersion: "1.0.0",
+    projectId,
+    createdAt: now,
+    sourceConceptId: conceptId,
+    components: [
+      {
+        id: "CMP-01",
+        name: "Site header",
+        purpose: "Provide persistent identity and understandable navigation.",
+        usedOn: allPages,
+        anatomy: ["Wordmark or business name", "Primary navigation", "Mobile menu trigger"],
+        variants: ["default", "mobile"],
+        states: ["default", "focus"],
+        responsiveBehavior: "Inline navigation on desktop; a labelled menu trigger and stacked panel on mobile.",
+        accessibility: ["Landmark header and navigation", "Menu trigger reports expanded state", "Keyboard operable"],
+        contentRules: ["Use the navigation labels approved in P5.", "Do not add unapproved pages."]
+      },
+      {
+        id: "CMP-02",
+        name: "Button",
+        purpose: "Trigger the primary or secondary action on a page or section.",
+        usedOn: allPages,
+        anatomy: ["Label", "Optional leading icon", "Focus indicator"],
+        variants: ["primary", "secondary", "text"],
+        states: ["default", "hover", "focus", "active", "disabled", "loading"],
+        responsiveBehavior: "Full-width only when the surrounding form or section requires it.",
+        accessibility: ["Minimum 44px target", "Visible focus", "Disabled state is not the only explanation"],
+        contentRules: ["Use a verb-led label.", "One primary button per section."]
+      },
+      {
+        id: "CMP-03",
+        name: "Offer hero",
+        purpose: "State the offer and audience and expose the primary next step.",
+        usedOn: ["P-01"],
+        anatomy: ["Eyebrow", "Headline", "Supporting sentence", "Primary action", "Optional image"],
+        variants: ["text-only", "image-supported"],
+        states: ["default", "loading"],
+        responsiveBehavior: "Text stacks above the image on mobile; paired columns on desktop.",
+        accessibility: ["One h1", "Image has a purposeful text alternative", "Text remains readable without the image"],
+        contentRules: ["No unsupported claims or invented proof.", "Headline and supporting copy stay concise."]
+      },
+      {
+        id: "CMP-04",
+        name: "Offer card",
+        purpose: "Present a single offer item or detail without inventing missing information.",
+        usedOn: ["P-02"],
+        anatomy: ["Title", "Description", "Optional price or availability", "Optional action"],
+        variants: ["default", "compact"],
+        states: ["default", "hover", "focus", "empty"],
+        responsiveBehavior: "Single column on mobile; two or three columns on desktop when content allows.",
+        accessibility: ["Heading structure is preserved", "Card action is keyboard reachable", "Empty state is announced"],
+        contentRules: ["Mark unknown prices and availability instead of filling them.", "Do not add items without evidence."]
+      },
+      {
+        id: "CMP-05",
+        name: "Contact form",
+        purpose: "Collect the minimum information needed to respond.",
+        usedOn: ["P-04"],
+        anatomy: ["Field group", "Labels", "Helper text", "Submit action", "Status message"],
+        variants: ["default", "compact"],
+        states: ["default", "focus", "error", "success", "loading", "disabled"],
+        responsiveBehavior: "Single column at every breakpoint; inputs use full available width.",
+        accessibility: ["Visible labels", "Errors linked to fields", "Success and error announced", "Keyboard operable"],
+        contentRules: ["Collect only fields the business will use.", "Link to a privacy note."]
+      },
+      {
+        id: "CMP-06",
+        name: "Site footer",
+        purpose: "Repeat essential contact and navigation information.",
+        usedOn: allPages,
+        anatomy: ["Business name", "Contact details", "Navigation or legal links"],
+        variants: ["default"],
+        states: ["default", "focus"],
+        responsiveBehavior: "Stacked groups on mobile; horizontal groups on desktop.",
+        accessibility: ["Landmark footer", "Links are keyboard operable", "Contact details are text, not images"],
+        contentRules: ["Only show confirmed contact details.", "Do not add unapproved legal text."]
+      }
+    ],
+    limitations: [
+      "Components describe the approved pages only; further components require a P5 change.",
+      "No production component library was supplied."
+    ]
+  };
+
+  const interactionSpec = {
+    schemaVersion: "1.0.0",
+    projectId,
+    createdAt: now,
+    sourceConceptId: conceptId,
+    interactions: [
+      {
+        id: "IX-01",
+        componentId: "CMP-02",
+        trigger: "hover",
+        behavior: "Primary button darkens to the hover role; no size or position change.",
+        durationMs: 150,
+        easing: "ease-out",
+        reducedMotion: "Keep the colour change; do not animate scale."
+      },
+      {
+        id: "IX-02",
+        componentId: "CMP-02",
+        trigger: "focus",
+        behavior: "Show a 2px focus ring in the interactive role with a 2px offset.",
+        durationMs: 0,
+        easing: "linear",
+        reducedMotion: "Focus ring is always immediate."
+      },
+      {
+        id: "IX-03",
+        componentId: "CMP-05",
+        trigger: "submit",
+        behavior: "Disable the submit action during submission, then announce success or errors.",
+        durationMs: 200,
+        easing: "ease-out",
+        reducedMotion: "Status text changes without animation."
+      },
+      {
+        id: "IX-04",
+        componentId: "CMP-01",
+        trigger: "open",
+        behavior: "Mobile menu opens as a stacked panel and traps focus until closed.",
+        durationMs: 180,
+        easing: "ease-out",
+        reducedMotion: "Open and close instantly."
+      },
+      {
+        id: "IX-05",
+        componentId: "CMP-04",
+        trigger: "hover",
+        behavior: "Optional border emphasis only; content never depends on hover.",
+        durationMs: 120,
+        easing: "ease-out",
+        reducedMotion: "Keep the border change without transition."
+      }
+    ],
+    navigation: {
+      desktop: "Inline primary navigation, one level deep unless P5 approved a child page.",
+      mobile: "A labelled menu trigger reveals the same primary navigation in a stacked panel.",
+      keyboard: "Tab order follows visual order; Escape closes the mobile menu and returns focus to the trigger."
+    },
+    accessibility: {
+      focusVisible: "All interactive elements show a visible focus ring that meets 3:1 against adjacent colours.",
+      keyboard: "Every action is reachable and operable without a pointer.",
+      motion: "Respect prefers-reduced-motion; no essential information is conveyed by motion alone.",
+      contrast: "Use only the recorded passing colour pairs for text and interactive labels."
+    },
+    limitations: ["Motion timings are proposed and need review in the built interface."]
+  };
+
+  const tokens = {
+    schemaVersion: "1.0.0",
+    projectId,
+    createdAt: now,
+    sourceConceptId: conceptId,
+    sourceArtDirection: `${conceptId} ${concept?.name ?? "selected concept"}: grounded, hand-made warmth with calm readable structure.`,
+    tokenFiles: {
+      typography: "design/typography.json",
+      color: "design/color-palette.json",
+      layout: "design/layout-spec.json",
+      components: "design/components.json",
+      interaction: "design/interaction-spec.json"
+    },
+    tokens: [
+      { name: "font.primary", value: "Fraunces, Georgia, serif", type: "fontFamily", description: "Display and heading family" },
+      { name: "font.secondary", value: "'Source Sans 3', Helvetica, Arial, sans-serif", type: "fontFamily", description: "Body and interface family" },
+      { name: "font.weight.regular", value: 400, type: "fontWeight", description: "Body weight" },
+      { name: "font.weight.semibold", value: 600, type: "fontWeight", description: "Heading and emphasis weight" },
+      { name: "size.body", value: "1.0625rem", type: "fontSize", description: "Default body size" },
+      { name: "size.h1", value: "2.25rem", type: "fontSize", description: "Page title" },
+      { name: "color.primary", value: "#7A3E2F", type: "color", description: "Primary actions and brand emphasis" },
+      { name: "color.secondary", value: "#C97B4A", type: "color", description: "Secondary emphasis" },
+      { name: "color.accent", value: "#D9A441", type: "color", description: "Decorative accent" },
+      { name: "color.background", value: "#F7F3EA", type: "color", description: "Page background" },
+      { name: "color.surface", value: "#FFFFFF", type: "color", description: "Raised surface" },
+      { name: "color.text", value: "#1F1C18", type: "color", description: "Primary text" },
+      { name: "color.muted", value: "#5A544B", type: "color", description: "Supporting text" },
+      { name: "color.border", value: "#D8CFBF", type: "color", description: "Borders and dividers" },
+      { name: "color.interactive", value: "#2F5D50", type: "color", description: "Links and interactive emphasis" },
+      { name: "space.3", value: "1rem", type: "dimension", description: "Default element spacing" },
+      { name: "space.4", value: "1.5rem", type: "dimension", description: "Component padding" },
+      { name: "radius.sm", value: "0.25rem", type: "radius", description: "Small control radius" },
+      { name: "radius.md", value: "0.5rem", type: "radius", description: "Card and input radius" },
+      { name: "shadow.sm", value: "0 1px 2px rgba(31, 28, 24, 0.08)", type: "shadow", description: "Subtle raised surface" },
+      { name: "motion.fast", value: "150ms", type: "duration", description: "Hover and small state changes" },
+      { name: "motion.ease", value: "ease-out", type: "easing", description: "Default transition easing" },
+      { name: "breakpoint.tablet", value: "48rem", type: "breakpoint", description: "Tablet breakpoint" },
+      { name: "breakpoint.desktop", value: "64rem", type: "breakpoint", description: "Desktop breakpoint" }
+    ],
+    limitations: ["Tokens are proposed, not yet generated into a specific build stack."]
+  };
+
+  const assetDirection = `# Asset Direction — ${scenario.businessName}
+
+## Source direction
+- Concept: ${conceptId} ${concept?.name ?? "selected concept"}
+- Principle: assets must support the approved direction and must not invent premises, people, products, or claims.
+
+## Required assets
+
+### A-01 — Home offer image
+- Purpose: Support the offer hero without carrying essential information.
+- Subject: The confirmed offer or premises supplied by the client.
+- Composition: Environmental detail, off-centre subject, space for headline overlap avoided.
+- Aspect ratio: 4:3 mobile, 3:2 desktop.
+- Lighting: Soft natural light consistent with the warm palette.
+- Mood: Calm, grounded, hand-made.
+- Crop behavior: Keep the subject inside the central safe area; allow side crop on mobile.
+- Placement: P-01 offer hero, supporting the text column.
+- Status: missing until the client supplies photography.
+
+### A-02 — Offer detail image
+- Purpose: Show a representative offer item on the offer page.
+- Subject: A confirmed item or service environment.
+- Composition: Close, honest detail with a shallow background.
+- Aspect ratio: 1:1.
+- Lighting: Soft directional light; no heavy filters.
+- Mood: Tactile and specific.
+- Crop behavior: Square centre crop; never crop out identifying detail.
+- Placement: P-02 offer card or detail section.
+- Status: missing until the client supplies photography.
+
+### A-03 — Approach image
+- Purpose: Add human context to the about page without inventing history.
+- Subject: A confirmed workspace, process, or team detail.
+- Composition: Documentary framing with room for a short caption.
+- Aspect ratio: 3:2.
+- Lighting: Available light, consistent with A-01.
+- Mood: Unposed and credible.
+- Crop behavior: Maintain faces and hands inside the safe area.
+- Placement: P-03 approach section.
+- Status: missing until the client supplies photography.
+
+## Rules
+- Do not use stock imagery that implies unconfirmed staff, premises, or customers.
+- Do not add text baked into images.
+- Every image needs a purposeful text alternative or a decorative empty alt.
+- Missing assets are delivery dependencies, not placeholders to fabricate.
+`;
+
+  await writeFile(
+    path.join(workspace, "design", "design-tokens.json"),
+    `${JSON.stringify(tokens, null, 2)}\n`,
+    "utf8"
+  );
+  await writeFile(
+    path.join(workspace, "design", "typography.json"),
+    `${JSON.stringify(typography, null, 2)}\n`,
+    "utf8"
+  );
+  await writeFile(
+    path.join(workspace, "design", "color-palette.json"),
+    `${JSON.stringify(colorPalette, null, 2)}\n`,
+    "utf8"
+  );
+  await writeFile(
+    path.join(workspace, "design", "layout-spec.json"),
+    `${JSON.stringify(layoutSpec, null, 2)}\n`,
+    "utf8"
+  );
+  await writeFile(
+    path.join(workspace, "design", "components.json"),
+    `${JSON.stringify(components, null, 2)}\n`,
+    "utf8"
+  );
+  await writeFile(
+    path.join(workspace, "design", "interaction-spec.json"),
+    `${JSON.stringify(interactionSpec, null, 2)}\n`,
+    "utf8"
+  );
+  await writeFile(path.join(workspace, "design", "asset-direction.md"), assetDirection, "utf8");
+
+  await writeFile(path.join(stageDir, "tokens.json"), `${JSON.stringify(tokens, null, 2)}\n`, "utf8");
+  await writeFile(
+    path.join(stageDir, "components.md"),
+    `# Components — ${scenario.businessName}\n\n${components.components.map((component) => `## ${component.id} ${component.name}\n- Purpose: ${component.purpose}\n- Used on: ${component.usedOn.join(", ")}\n- Variants: ${component.variants.join(", ")}\n- States: ${component.states.join(", ")}`).join("\n\n")}\n`,
+    "utf8"
+  );
+  await writeFile(
+    path.join(stageDir, "accessibility.md"),
+    `# Accessibility — ${scenario.businessName}\n\n${colorPalette.contrastChecks.map((check) => `- ${check.foregroundRole} on ${check.backgroundRole}: ${check.ratio}:1 (minimum ${check.minimum}:1) — ${check.passesAA ? "pass" : "fail"}`).join("\n")}\n\n- ${interactionSpec.accessibility.focusVisible}\n- ${interactionSpec.accessibility.keyboard}\n- ${interactionSpec.accessibility.motion}\n`,
+    "utf8"
+  );
+  await writeFile(
+    path.join(stageDir, "usage.md"),
+    `# Usage — ${scenario.businessName}\n\n- Use the recorded roles only; do not introduce new hex values.\n- One primary button per section.\n- Components are limited to the approved pages.\n- Assets remain missing until the client supplies them.\n`,
+    "utf8"
+  );
+
+  const gate = {
+    schemaVersion: "1.0.0",
+    stage: "P6",
+    version: 1,
+    revisionOf: null,
+    status: "in_review",
+    inputs: [
+      { path: "project.json", kind: "project_manifest" },
+      { path: "internal/stages/P4-art-direction/v1/gate.json", kind: "approval" },
+      { path: "internal/stages/P5-ux-ia/v1/gate.json", kind: "approval" },
+      { path: "design/art-direction.json", kind: "research_source" },
+      { path: "experience/sitemap.json", kind: "research_source" },
+      { path: "experience/page-structure.json", kind: "research_source" },
+      { path: "experience/content-requirements.json", kind: "research_source" }
+    ],
+    outputs: [
+      { path: "design/design-tokens.json", audience: "internal" },
+      { path: "design/typography.json", audience: "internal" },
+      { path: "design/color-palette.json", audience: "internal" },
+      { path: "design/layout-spec.json", audience: "internal" },
+      { path: "design/components.json", audience: "internal" },
+      { path: "design/interaction-spec.json", audience: "internal" },
+      { path: "design/asset-direction.md", audience: "internal" },
+      { path: "internal/stages/P6-design-system/v1/tokens.json", audience: "internal" },
+      { path: "internal/stages/P6-design-system/v1/components.md", audience: "internal" },
+      { path: "internal/stages/P6-design-system/v1/accessibility.md", audience: "internal" },
+      { path: "internal/stages/P6-design-system/v1/usage.md", audience: "internal" },
+      { path: "client/reviews/design-system-review.md", audience: "client" }
+    ],
+    validation: {
+      passed: true,
+      validatedAt: now,
+      validatedBy: "scenario test fixture",
+      checks: [
+        { id: "schema", status: "pass" },
+        { id: "traces-to-selected-concept", status: "pass" },
+        { id: "typography-scale-and-responsive-defined", status: "pass" },
+        { id: "colour-roles-and-contrast-verified", status: "pass" },
+        { id: "layout-and-breakpoints-defined", status: "pass" },
+        { id: "components-match-approved-pages", status: "pass" },
+        { id: "interaction-states-and-accessibility-defined", status: "pass" },
+        { id: "asset-direction-covers-required-images", status: "pass" },
+        { id: "no-website-implementation", status: "pass" }
+      ]
+    },
+    approval: {
+      required: true,
+      approvedBy: null,
+      approvedAt: null,
+      notes: null
+    },
+    openIssues: [
+      "Photography for A-01, A-02, and A-03 must be supplied or commissioned.",
+      "Fonts are planned and must be licensed and self-hosted.",
+      "Technical feasibility needs confirmation from the P7 stack."
+    ],
+    nextStage: "P7"
+  };
+  await writeFile(path.join(stageDir, "gate.json"), `${JSON.stringify(gate, null, 2)}\n`, "utf8");
+
+  await writeFile(
+    path.join(workspace, "client", "reviews", "design-system-review.md"),
+    `> **Status:** DRAFT — design system review requested\n> **Version:** 1\n> **Based on:** P6 Design System v1\n> **Prepared:** ${now.slice(0, 10)}\n\n# Design System Review — ${scenario.businessName}\n\nTypography: Fraunces for headings, Source Sans 3 for body. Palette: primary #7A3E2F, secondary #C97B4A, accent #D9A441, background #F7F3EA. Components: ${components.components.map((component) => component.name).join(", ")}. Please confirm the visual system, components, interaction approach, and asset direction before development.\n`,
+    "utf8"
+  );
+
+  return { tokens, typography, colorPalette, layoutSpec, components, interactionSpec };
+}
+
 async function runScenario(scenario) {
   const projectId = slugFor(scenario.businessName);
   const tmpRoot = await mkdtemp(path.join(os.tmpdir(), `b2d-${scenario.id}-`));
@@ -1856,11 +2437,20 @@ async function runScenario(scenario) {
   const pendingArtDirection = await writeP4(workspace, scenario, projectId, now, analysis);
   const artDirection = await approveP4ForP5(workspace, pendingArtDirection, now);
   const experience = await writeP5(workspace, scenario, projectId, now, analysis, artDirection);
+  const approvedExperience = await approveP5ForP6(workspace, experience, now);
+  const designSystem = await writeP6(
+    workspace,
+    scenario,
+    projectId,
+    now,
+    artDirection,
+    approvedExperience
+  );
 
   const projectFile = path.join(workspace, "project.json");
   const project = await readJson(projectFile);
   project.updatedAt = now;
-  project.currentStage = "P5";
+  project.currentStage = "P6";
   project.stages.P0 = {
     status: "approved",
     currentVersion: 1,
@@ -1897,6 +2487,13 @@ async function runScenario(scenario) {
     approvedAt: now
   };
   project.stages.P5 = {
+    status: "approved",
+    currentVersion: 1,
+    approvedVersion: 1,
+    startedAt: now,
+    approvedAt: now
+  };
+  project.stages.P6 = {
     status: "in_review",
     currentVersion: 1,
     approvedVersion: 0,
@@ -2213,6 +2810,94 @@ async function runScenario(scenario) {
     `${scenario.id}: content requirements must record content risks`
   );
   assert(experience.sitemap.pages.length === sitemap.pages.length, `${scenario.id}: P5 fixture mismatch`);
+
+  const designFiles = [
+    designSystem.tokens,
+    designSystem.typography,
+    designSystem.colorPalette,
+    designSystem.layoutSpec,
+    designSystem.components,
+    designSystem.interactionSpec
+  ];
+  for (const file of designFiles) {
+    assert(
+      file.sourceConceptId === artFile.decision.selectedConceptId,
+      `${scenario.id}: design file does not trace to the selected concept`
+    );
+  }
+  assert(
+    designSystem.typography.families.length > 0 &&
+      designSystem.typography.scale.length > 0 &&
+      designSystem.typography.headings.length > 0 &&
+      designSystem.typography.responsive.length > 0,
+    `${scenario.id}: typography is incomplete`
+  );
+  for (const heading of designSystem.typography.headings) {
+    assert(heading.token && heading.size && heading.lineHeight, `${scenario.id}: heading is incomplete`);
+  }
+  for (const role of Object.keys(designSystem.colorPalette.roles)) {
+    assert(
+      /^#[0-9A-Fa-f]{6}$/.test(designSystem.colorPalette.roles[role].hex),
+      `${scenario.id}: colour role ${role} has no valid hex`
+    );
+  }
+  for (const check of designSystem.colorPalette.contrastChecks) {
+    assert(
+      check.passesAA && check.ratio >= check.minimum,
+      `${scenario.id}: contrast check does not pass`
+    );
+  }
+  assert(
+    designSystem.colorPalette.roles.interactive &&
+      designSystem.colorPalette.states.hover &&
+      designSystem.colorPalette.states.focus,
+    `${scenario.id}: interactive states are incomplete`
+  );
+  assert(
+    designSystem.layoutSpec.container.maxWidth &&
+      designSystem.layoutSpec.grid.columnsMobile &&
+      designSystem.layoutSpec.spacingScale.length &&
+      designSystem.layoutSpec.breakpoints.length,
+    `${scenario.id}: layout system is incomplete`
+  );
+  const componentIds = new Set();
+  for (const component of designSystem.components.components) {
+    assert(!componentIds.has(component.id), `${scenario.id}: duplicate component ${component.id}`);
+    componentIds.add(component.id);
+    assert(
+      component.usedOn.length > 0 && component.usedOn.every((pageId) => pageIds.has(pageId)),
+      `${scenario.id}: ${component.id} is not tied to approved pages`
+    );
+    assert(
+      component.states.includes("default"),
+      `${scenario.id}: ${component.id} has no default state`
+    );
+    assert(
+      component.anatomy.length && component.accessibility.length && component.contentRules.length,
+      `${scenario.id}: ${component.id} lacks anatomy, accessibility, or content rules`
+    );
+  }
+  for (const interaction of designSystem.interactionSpec.interactions) {
+    assert(
+      componentIds.has(interaction.componentId),
+      `${scenario.id}: ${interaction.id} references unknown component`
+    );
+    assert(interaction.durationMs >= 0 && interaction.reducedMotion, `${scenario.id}: ${interaction.id} lacks motion rules`);
+  }
+  const assetDirection = await readFile(path.join(workspace, "design", "asset-direction.md"), "utf8");
+  assert(
+    assetDirection.includes("A-01") &&
+      assetDirection.includes("Aspect ratio") &&
+      assetDirection.includes("Crop behavior"),
+    `${scenario.id}: asset direction is incomplete`
+  );
+  const p6Gate = await readJson(
+    path.join(workspace, "internal", "stages", "P6-design-system", "v1", "gate.json")
+  );
+  assert(
+    p6Gate.status === "in_review" && p6Gate.approval.approvedBy === null,
+    `${scenario.id}: P6 gate must remain unapproved until a human approves`
+  );
 
   console.log(`PASS ${scenario.id} (${scenario.businessName})`);
   if (!KEEP) await rm(tmpRoot, { recursive: true, force: true });

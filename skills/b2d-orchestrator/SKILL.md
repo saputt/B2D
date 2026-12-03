@@ -152,7 +152,7 @@ Never say a stage is approved unless its approved gate exists and has valid appr
    - P3: `b2d-brand-interpretation`
    - P4: `b2d-art-direction`
    - P5: `b2d-ux-architecture`
-   - P6: `b2d-p6-design-system`
+   - P6: `b2d-design-system`
    - P7: `b2d-p7-build-qa`
 6. If the stage skill is not installed yet, use the corresponding stage section of
    `PIPELINE_CONTRACT.md` as the procedure. Say clearly that the dedicated stage skill is not

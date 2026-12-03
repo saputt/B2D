@@ -52,10 +52,11 @@ npm run new-client -- acme-studio "Acme Studio"
 
 `/b2d new` loads the `b2d-intake` skill for P0. After P0 is approved, `/b2d continue`
 loads `b2d-discovery` for P1, `b2d-research` for P2, `b2d-brand-interpretation` for P3,
-`b2d-art-direction` for P4, and `b2d-ux-architecture` for P5. The skills write structured
-profiles under `research/`, strategy under `strategy/`, art direction under `design/`, UX
-structure under `experience/`, intake material under `inputs/`, and the contract's stage records
-under `internal/stages/`. No stage skill approves its own gate or starts the next stage.
+`b2d-art-direction` for P4, `b2d-ux-architecture` for P5, and `b2d-design-system` for P6. The
+skills write structured profiles under `research/`, strategy under `strategy/`, art direction
+and design-system specifications under `design/`, UX structure under `experience/`, intake
+material under `inputs/`, and the contract's stage records under `internal/stages/`. No stage
+skill approves its own gate or starts the next stage.
 
 P2 research records findings in `research/business_analysis.json` and a readable
 `research/research-report.md`. It may identify business opportunities and design constraints,
@@ -71,6 +72,12 @@ P5 UX and IA records `experience/sitemap.json`, `experience/user-flows.json`,
 `experience/page-structure.json`, `experience/content-requirements.json`, and
 `experience/ux-proposal.md`. It defines page purposes, journeys, conversion points, content
 requirements, and scope, but not visual styling or components.
+
+P6 design system records `design/design-tokens.json`, `design/typography.json`,
+`design/color-palette.json`, `design/layout-spec.json`, `design/components.json`,
+`design/interaction-spec.json`, and `design/asset-direction.md`. It converts the approved art
+direction and IA into implementable tokens, components, interaction rules, and asset briefs. It
+does not implement the website; that remains P7.
 
 The workspace starts at P0 with empty stage directories and no approved gate. Create the
 stage's `v1/` directory when the stage starts, not before.
@@ -304,7 +311,7 @@ node scripts/asset-add.mjs projects/acme-studio ./logo.png \
 node scripts/interview-plan.mjs --category cafe \
   --known business_model,products_services
 
-# Run the P0–P5 scenario tests
+# Run the P0–P6 scenario tests
 npm run test:scenarios
 
 # Reinstall the global command and skills registration

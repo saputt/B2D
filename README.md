@@ -8,8 +8,8 @@ The framework is operated through [OpenCode](https://opencode.ai) and is designe
 client production work, not a design experiment.
 
 > **Status: foundation.** The repository structure, contracts, schemas, workspace
-> scaffolding, global `/b2d` command, orchestrator, and P0–P5 stage skills exist. P6–P7 stage
-> skills and the full interactive workflow are intentionally not implemented yet.
+> scaffolding, global `/b2d` command, orchestrator, and P0–P6 stage skills exist. The P7 stage
+> skill and the full interactive workflow are intentionally not implemented yet.
 
 ## Why B2D exists
 
@@ -60,7 +60,8 @@ B2D/
 │   ├── b2d-research/             # P2 business research procedure
 │   ├── b2d-brand-interpretation/ # P3 brand interpretation procedure
 │   ├── b2d-art-direction/        # P4 art direction procedure
-│   └── b2d-ux-architecture/      # P5 UX and information architecture procedure
+│   ├── b2d-ux-architecture/      # P5 UX and information architecture procedure
+│   └── b2d-design-system/        # P6 design system and asset direction procedure
 ├── projects/                     # Client workspaces (Git-ignored)
 ├── core/
 │   ├── schemas/                  # JSON Schemas (project, findings, gates, profiles, research, strategy, design)
@@ -136,9 +137,16 @@ to the checkout, or set `B2D_SKILLS_PATH` to its skills directory before running
 ├── strategy/                     # Internal brand strategy
 │   ├── brand_interpretation.json # Written during P3
 │   └── brand-strategy.md         # Written during P3
-├── design/                       # Internal art direction
+├── design/                       # Internal art direction and design system
 │   ├── art-direction.json        # Written during P4
-│   └── art-direction-proposal.md # Written during P4
+│   ├── art-direction-proposal.md # Written during P4
+│   ├── design-tokens.json        # Written during P6
+│   ├── typography.json           # Written during P6
+│   ├── color-palette.json        # Written during P6
+│   ├── layout-spec.json          # Written during P6
+│   ├── components.json           # Written during P6
+│   ├── interaction-spec.json     # Written during P6
+│   └── asset-direction.md        # Written during P6
 ├── experience/                   # Internal UX and IA
 │   ├── sitemap.json              # Written during P5
 │   ├── user-flows.json           # Written during P5
@@ -151,7 +159,7 @@ to the checkout, or set `B2D_SKILLS_PATH` to its skills directory before running
 │   ├── stages/
 │   │   ├── P0-intake/v1/         # created when P0 starts
 │   │   ├── P1-discovery/v1/      # created when P1 starts
-│   │   └── ...                   # P6–P7
+│   │   └── ...                   # P7
 │   └── approvals/
 ├── client/                       # Approved or clearly labelled client-facing docs
 │   ├── brief/
@@ -186,10 +194,16 @@ The validator checks:
   `research/business_profile.json`, `research/business_analysis.json`,
   `strategy/brand_interpretation.json`, `design/art-direction.json`,
   `experience/sitemap.json`, `experience/user-flows.json`,
-  `experience/page-structure.json`, and `experience/content-requirements.json` against their
-  schemas when present;
-- brand, art-direction, and UX finding references resolve to existing research findings;
+  `experience/page-structure.json`, `experience/content-requirements.json`,
+  `design/design-tokens.json`, `design/typography.json`, `design/color-palette.json`,
+  `design/layout-spec.json`, `design/components.json`, and
+  `design/interaction-spec.json` against their schemas when present;
+- brand, art-direction, UX, and design-system finding references resolve to existing research
+  findings;
 - page and section references resolve across the experience files;
+- design specifications trace to the selected art-direction concept, token file paths exist,
+  recorded contrast ratios are recomputed and must pass, and component/interaction references
+  resolve;
 - every `internal/stages/*/v*/gate.json` against the stage-gate schema;
 - gate stage/version consistency, approval completeness, output existence, output audience
   placement, and `currentStage` sequencing.
