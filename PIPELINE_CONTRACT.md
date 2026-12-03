@@ -37,6 +37,8 @@ live at any path outside the framework tree. A workspace contains:
 ├── project.json                 # stage state machine
 ├── AGENTS.md                    # workspace operating rules
 ├── client/                      # curated client-facing material
+├── inputs/                      # internal intake brief, assets, inventory
+├── research/                    # internal structured profiles and discovery report
 ├── internal/
 │   ├── findings.json            # evidence register
 │   ├── sources/                 # supplied and captured source material
@@ -139,7 +141,7 @@ Every output has exactly one audience:
 
 | Audience | Location | Sharing |
 | --- | --- | --- |
-| `internal` | `internal/` | Never shared directly. |
+| `internal` | `internal/`, `inputs/`, `research/` | Never shared directly. |
 | `client` | `client/` | Client-safe only after approval or when clearly marked draft. |
 | `deliverable` | `deliverables/` | Final output, released only when approved. |
 
@@ -232,6 +234,9 @@ Each stage below defines the required contract. Output names are minimum expecta
 
 | Output | Audience | Minimum content |
 | --- | --- | --- |
+| `research/client_profile.json` | internal | Structured intake profile: business, goal, scope, contacts, unknowns |
+| `inputs/client-brief.md` | internal | Narrative intake brief with facts, materials, constraints, unknowns |
+| `inputs/asset-inventory.json` | internal | Every supplied file with original name, category, inspection status, source |
 | `internal/stages/P0-intake/v<N>/intake.md` | internal | Structured answers, materials, unknowns |
 | `internal/stages/P0-intake/v<N>/engagement.md` | internal | Scope, goals, success criteria, roles, constraints |
 | `internal/stages/P0-intake/v<N>/open-questions.md` | internal | Blocking and non-blocking unknowns |
@@ -242,7 +247,8 @@ Each stage below defines the required contract. Output names are minimum expecta
 
 - Client name, decision maker, scope, and primary goal are present or explicitly `unknown`.
 - At least one success criterion is stated or marked `unknown`.
-- Every supplied file has a source reference.
+- `research/client_profile.json` and `inputs/asset-inventory.json` validate against their schemas.
+- Every supplied file has a source reference and an accurate inspection status.
 - No design, brand, or content solution has been proposed.
 - Findings have sources and status.
 - Gate outputs exist and are in the correct audience directories.
@@ -299,6 +305,8 @@ P1 requires the approved P0 gate, the engagement record, and the list of open qu
 
 | Output | Audience | Minimum content |
 | --- | --- | --- |
+| `research/business_profile.json` | internal | Structured business model, offer, audience, positioning, objectives, conversion, requirements |
+| `research/discovery-report.md` | internal | Readable discovery synthesis with facts, assumptions, unknowns, and sources |
 | `internal/stages/P1-discovery/v<N>/interview-plan.md` | internal | Participants, topics, evidence gaps |
 | `internal/stages/P1-discovery/v<N>/discovery-notes.md` | internal | Dated notes and source references |
 | `internal/stages/P1-discovery/v<N>/discovery-synthesis.md` | internal | Business model, offer, audience, proof, constraints |
@@ -308,6 +316,7 @@ P1 requires the approved P0 gate, the engagement record, and the list of open qu
 **Validation requirements**
 
 - Business model, primary offer, primary audience, and buying process are each addressed or explicitly `unknown`.
+- `research/business_profile.json` validates against its schema.
 - Current state and desired state are separated.
 - Contradictions are recorded, not silently resolved.
 - Every material claim has a finding with a source.

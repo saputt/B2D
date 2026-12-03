@@ -1,0 +1,107 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://b2d.local/schemas/asset-inventory.schema.json",
+  "title": "B2D Asset Inventory",
+  "description": "Inventory of files supplied or captured during P0. Original files are copied unmodified into inputs/assets/ and recorded here with provenance. Never claim an asset was inspected unless its contents were actually accessible.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "projectId", "updatedAt", "assets"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "projectId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "updatedAt": { "$ref": "#/definitions/isoDateTime" },
+    "assets": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/asset" }
+    }
+  },
+  "definitions": {
+    "isoDateTime": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "nullableString": {
+      "type": ["string", "null"]
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "originalFilename",
+        "storedPath",
+        "mediaType",
+        "category",
+        "description",
+        "inspected",
+        "inspectionMethod",
+        "inspectionNotes",
+        "byteSize",
+        "sha256",
+        "source",
+        "recordedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^A-[0-9]{3}$"
+        },
+        "originalFilename": { "type": "string", "minLength": 1 },
+        "storedPath": { "type": "string", "minLength": 1 },
+        "mediaType": { "type": "string", "minLength": 1 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "logo",
+            "brand_guidelines",
+            "business_photo",
+            "product_photo",
+            "menu",
+            "service_list",
+            "document",
+            "social_media",
+            "competitor_example",
+            "reference",
+            "other",
+            "unknown"
+          ]
+        },
+        "description": { "$ref": "#/definitions/nullableString" },
+        "inspected": { "type": "boolean" },
+        "inspectionMethod": {
+          "type": "string",
+          "enum": [
+            "text",
+            "image",
+            "pdf",
+            "metadata_only",
+            "not_accessible",
+            "none"
+          ]
+        },
+        "inspectionNotes": { "$ref": "#/definitions/nullableString" },
+        "byteSize": {
+          "anyOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }]
+        },
+        "sha256": { "$ref": "#/definitions/nullableString" },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "reference", "capturedAt"],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": ["client_upload", "client_link", "supplied_material", "other"]
+            },
+            "reference": { "type": "string", "minLength": 1 },
+            "capturedAt": { "$ref": "#/definitions/isoDateTime" }
+          }
+        },
+        "recordedAt": { "$ref": "#/definitions/isoDateTime" }
+      }
+    }
+  }
+}

@@ -20,6 +20,8 @@ Read these from the framework root recorded in `project.json` (or `B2D_HOME` if 
 - `internal/stages/<stage>/v<N>/gate.json` is the authoritative record of one stage version: inputs, outputs, validation, open issues, and human approval.
 - `internal/approvals/` may hold verbatim copies of approvals; it is not the state machine.
 - Stage work belongs in `internal/stages/<stage>/v<N>/`.
+- `inputs/` holds the intake brief, asset inventory, and original supplied files; it is internal only.
+- `research/` holds structured client and business profiles; it is internal only.
 - Client-facing material belongs in `client/`.
 - Final outputs belong in `deliverables/`.
 - Approved stage versions remain in their stage directory; `archive/` holds retired material kept for audit.

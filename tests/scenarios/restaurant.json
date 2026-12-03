@@ -1,0 +1,79 @@
+{
+  "id": "restaurant",
+  "businessName": "Warung Nusa",
+  "category": "Restaurant",
+  "categoryKey": "restaurant",
+  "location": "Yogyakarta, Indonesia",
+  "websiteGoal": "Increase table reservations and direct orders for dinner service",
+  "requestedScope": "Home, menu, reservations, private events, contact",
+  "primaryContact": "Bima (manager)",
+  "decisionMaker": "Bima (manager)",
+  "existingWebsite": "https://warungnusa.example.com",
+  "socialMedia": [
+    { "platform": "Instagram", "url": "https://instagram.com/warungnusa", "handle": "@warungnusa" }
+  ],
+  "assets": [
+    {
+      "filename": "menu.md",
+      "category": "menu",
+      "description": "Dinner menu grouped by starters, mains, and desserts",
+      "inspected": true,
+      "inspectionMethod": "text"
+    },
+    {
+      "filename": "dining-room.png",
+      "category": "business_photo",
+      "description": "Main dining room with wooden tables",
+      "inspected": true,
+      "inspectionMethod": "image"
+    }
+  ],
+  "unknowns": ["delivery partner commission", "exact seasonal menu dates"],
+  "assumptions": ["Most reservations are made by phone"],
+  "expectedAdaptiveTopics": ["menu_categories", "ordering", "reservations", "delivery"],
+  "excludedTopics": ["atmosphere", "doctors", "shipping"],
+  "profile": {
+    "businessModel": "Dinner service with reservations and takeaway; private events on weekends",
+    "productsServices": [
+      {
+        "name": "Indonesian dinner menu",
+        "description": "Shared plates, rice dishes, and desserts",
+        "priceOrRange": "IDR 45,000–150,000 per dish",
+        "status": "observed"
+      }
+    ],
+    "uniqueSellingProposition": "Regional recipes cooked over charcoal, with a calm courtyard setting",
+    "targetAudience": [
+      {
+        "segment": "Local families and couples celebrating occasions",
+        "needs": "Reliable reservations and a menu they can browse before arriving",
+        "status": "observed"
+      }
+    ],
+    "customerProblems": ["Unsure about availability and waiting time on weekends"],
+    "marketPositioning": "More personal than chain restaurants, more accessible than fine dining",
+    "brandPerception": {
+      "current": "A well-kept neighborhood restaurant",
+      "desired": "A destination for relaxed special occasions"
+    },
+    "websiteObjectives": ["Increase direct reservations", "Reduce menu questions by phone"],
+    "primaryConversion": "Reserve a table",
+    "functionalRequirements": [
+      {
+        "requirement": "Reservation request form",
+        "priority": "must",
+        "status": "confirmed",
+        "source": "client statement, P1 interview"
+      },
+      {
+        "requirement": "Delivery partner links",
+        "priority": "could",
+        "status": "suggested",
+        "source": "client statement, P1 interview"
+      }
+    ],
+    "currentState": "Outdated site with a PDF menu and no reservation flow",
+    "desiredState": "A current menu, clear reservation path, and private-event information",
+    "unknowns": ["Whether direct online payment is wanted", "Delivery radius"]
+  }
+}

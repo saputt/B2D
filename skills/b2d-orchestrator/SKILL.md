@@ -101,32 +101,16 @@ build / qa     P7
 
 ## New project onboarding
 
-Collect, one question at a time:
+For a new project, **load the `b2d-intake` skill** and follow it. Do not duplicate the P0
+interview here. In short:
 
-1. The client's real business name.
-2. A lowercase kebab-case slug. Derive one from the name and confirm it; do not invent an
-   unrelated name.
-3. The primary contact and the person authorized to approve work.
-4. The requested work and primary business goal.
-5. Deadline, budget, or constraints, accepting `unknown`.
-6. Supplied materials, or confirmation that none exist.
+1. Collect the real business name and confirm a normalized lowercase kebab-case slug.
+2. Create the workspace with `scripts/new-client.mjs` under `$B2D_PROJECTS_ROOT`.
+3. Run P0 via `b2d-intake`, including asset import and the P0 approval gate.
+4. Only after P0 is approved, run P1 via `b2d-discovery`.
 
-Create the workspace only when you have the real client name and a confirmed slug:
-
-```bash
-node "$B2D_HOME/scripts/new-client.mjs" "<slug>" "<Client Name>" \
-  --root "$B2D_PROJECTS_ROOT"
-```
-
-Do not create a workspace inside the framework source tree outside `projects/`.
-
-After creation:
-
-- tell the user the workspace path;
-- begin P0 Intake using the contract;
-- save attachments under `internal/sources/` and record provenance;
-- record facts in `internal/findings.json`;
-- ask for approval only after P0 outputs and `gate.json` validate.
+Create the workspace only when you have the real client name and a confirmed slug. If the
+target already exists, stop and offer to continue it; never overwrite it.
 
 If the user gives incomplete information, create only what is justified. Mark missing facts
 `unknown`; never invent them.
@@ -162,8 +146,14 @@ Never say a stage is approved unless its approved gate exists and has valid appr
    new version, `revisionOf`, preserve the old approved version, mark downstream
    `needs_review`.
 5. Load the stage skill if installed:
-   `b2d-p0-intake`, `b2d-p1-discovery`, `b2d-p2-research`, `b2d-p3-brand`,
-   `b2d-p4-art-direction`, `b2d-p5-ux-ia`, `b2d-p6-design-system`, `b2d-p7-build-qa`.
+   - P0: `b2d-intake`
+   - P1: `b2d-discovery`
+   - P2: `b2d-p2-research`
+   - P3: `b2d-p3-brand`
+   - P4: `b2d-p4-art-direction`
+   - P5: `b2d-p5-ux-ia`
+   - P6: `b2d-p6-design-system`
+   - P7: `b2d-p7-build-qa`
 6. If the stage skill is not installed yet, use the corresponding stage section of
    `PIPELINE_CONTRACT.md` as the procedure. Say clearly that the dedicated stage skill is not
    installed, but do not block the user if the contract is sufficient.

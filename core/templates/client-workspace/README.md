@@ -14,7 +14,9 @@ This workspace is managed with the [Business-to-Design (B2D)](__FRAMEWORK_ROOT__
 | Path | Purpose | Sharing |
 | --- | --- | --- |
 | `client/` | Approved client-facing briefs and review documents | Client-safe after approval |
-| `internal/` | Evidence, research notes, stage work, gates | Private by default |
+| `inputs/` | Intake brief, asset inventory, original supplied files | Internal only |
+| `research/` | Structured client and business profiles, discovery report | Internal only |
+| `internal/` | Evidence, notes, stage work, gates | Private by default |
 | `deliverables/` | Design system and website outputs | Final deliverables |
 | `archive/` | Retired historical material, preserved for audit | Internal record |
 

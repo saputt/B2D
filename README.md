@@ -8,7 +8,7 @@ The framework is operated through [OpenCode](https://opencode.ai) and is designe
 client production work, not a design experiment.
 
 > **Status: foundation.** The repository structure, contracts, schemas, workspace
-> scaffolding, global `/b2d` command, and `b2d-orchestrator` skill exist. Individual stage
+> scaffolding, global `/b2d` command, orchestrator, and P0/P1 stage skills exist. P2–P7 stage
 > skills and the full interactive workflow are intentionally not implemented yet.
 
 ## Why B2D exists
@@ -54,10 +54,12 @@ B2D/
 ├── .opencode/
 │   └── commands/b2d.md           # Versioned source of the /b2d router
 ├── skills/
-│   └── b2d-orchestrator/         # Global routing skill loaded by /b2d
+│   ├── b2d-orchestrator/         # Global routing skill loaded by /b2d
+│   ├── b2d-intake/               # P0 intake procedure
+│   └── b2d-discovery/            # P1 discovery procedure
 ├── projects/                     # Client workspaces (Git-ignored)
 ├── core/
-│   ├── schemas/                  # JSON Schemas (project, finding, stage gate)
+│   ├── schemas/                  # JSON Schemas (project, findings, gate, profiles, assets)
 │   └── templates/
 │       └── client-workspace/     # Scaffold copied into each client workspace
 ├── docs/
@@ -65,8 +67,13 @@ B2D/
 │   ├── client-deliverables.md
 │   ├── evidence-policy.md
 │   └── workflow.md
+├── tests/
+│   ├── scenarios/                # Café, restaurant, clinic, incomplete, etc.
+│   └── run-scenarios.mjs         # Generates fixtures and validates them
 └── scripts/
+    ├── asset-add.mjs             # Copies an asset and updates the inventory
     ├── install-global.mjs        # Installs the global command and registers skills
+    ├── interview-plan.mjs        # Adaptive P1 question planner
     ├── new-client.mjs            # Creates a client workspace under projects/
     └── validate.mjs              # Validates workspace JSON and gate consistency
 ```
@@ -112,6 +119,14 @@ to the checkout, or set `B2D_SKILLS_PATH` to its skills directory before running
 ├── AGENTS.md                     # Workspace operating rules
 ├── CHANGELOG.md
 ├── README.md
+├── inputs/                       # Internal intake material
+│   ├── client-brief.md           # Written during P0
+│   ├── asset-inventory.json      # Written during P0
+│   └── assets/                   # Original supplied files, unmodified
+├── research/                     # Internal structured research
+│   ├── client_profile.json       # Written during P0
+│   ├── business_profile.json     # Written during P1
+│   └── discovery-report.md       # Written during P1
 ├── internal/                     # Freelancer-only
 │   ├── findings.json             # Structured evidence findings
 │   ├── sources/                  # Supplied and captured source material
@@ -149,6 +164,8 @@ The validator checks:
 
 - `project.json` against the project schema;
 - `internal/findings.json` against the finding schema;
+- `research/client_profile.json`, `inputs/asset-inventory.json`, and
+  `research/business_profile.json` against their schemas when present;
 - every `internal/stages/*/v*/gate.json` against the stage-gate schema;
 - gate stage/version consistency, approval completeness, output existence, output audience
   placement, and `currentStage` sequencing.
@@ -156,6 +173,7 @@ The validator checks:
 ```bash
 npm run validate -- <workspace>
 npm run validate -- --all <projects-root>
+npm run test:scenarios
 ```
 
 ## Scope

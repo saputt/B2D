@@ -10,6 +10,7 @@
   "scripts": {
     "install:global": "node scripts/install-global.mjs",
     "new-client": "node scripts/new-client.mjs",
+    "test:scenarios": "node tests/run-scenarios.mjs",
     "validate": "node scripts/validate.mjs",
     "validate:workspace": "node scripts/validate.mjs"
   },

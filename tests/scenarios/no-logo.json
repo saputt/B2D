@@ -1,0 +1,80 @@
+{
+  "id": "no-logo",
+  "businessName": "Bakery Tepi Jalan",
+  "category": "Café bakery",
+  "categoryKey": "cafe",
+  "location": "Malang, Indonesia",
+  "websiteGoal": "Show the daily pastry selection and bring people to the shop",
+  "requestedScope": "Home, daily menu, location, contact",
+  "primaryContact": "Nadia (founder)",
+  "decisionMaker": "Nadia (founder)",
+  "existingWebsite": null,
+  "socialMedia": [
+    { "platform": "Instagram", "url": "https://instagram.com/bakerytepijalan", "handle": "@bakerytepijalan" }
+  ],
+  "assets": [
+    {
+      "filename": "storefront.png",
+      "category": "business_photo",
+      "description": "Street-facing shopfront with a chalkboard sign",
+      "inspected": true,
+      "inspectionMethod": "image"
+    },
+    {
+      "filename": "pastry-case.png",
+      "category": "product_photo",
+      "description": "Display case with croissants and filled pastries",
+      "inspected": true,
+      "inspectionMethod": "image"
+    },
+    {
+      "filename": "daily-menu.md",
+      "category": "menu",
+      "description": "Handwritten daily pastry list",
+      "inspected": true,
+      "inspectionMethod": "text"
+    }
+  ],
+  "unknowns": ["logo", "brand guidelines", "opening hours"],
+  "assumptions": ["The wordmark can be typeset from the shop sign"],
+  "expectedAdaptiveTopics": ["atmosphere", "menu", "dine_in", "location"],
+  "excludedTopics": ["doctors", "reservations"],
+  "profile": {
+    "businessModel": "Walk-in pastry and coffee sales, with pre-orders for whole cakes",
+    "productsServices": [
+      {
+        "name": "Daily pastries",
+        "description": "Croissants, filled pastries, and seasonal cakes",
+        "priceOrRange": null,
+        "status": "observed"
+      }
+    ],
+    "uniqueSellingProposition": "Small-batch pastries baked each morning",
+    "targetAudience": [
+      {
+        "segment": "Local residents and office workers on their morning commute",
+        "needs": "A quick view of today's selection and the shop location",
+        "status": "observed"
+      }
+    ],
+    "customerProblems": ["Does not know what is available before arriving"],
+    "marketPositioning": "Smaller and more seasonal than nearby chain bakeries",
+    "brandPerception": {
+      "current": "A friendly neighborhood bakery",
+      "desired": "The place to check for a fresh morning pastry"
+    },
+    "websiteObjectives": ["Make the daily menu easy to update", "Increase walk-in visits"],
+    "primaryConversion": "Visit the shop or message a pre-order",
+    "functionalRequirements": [
+      {
+        "requirement": "Frequently updated daily menu",
+        "priority": "must",
+        "status": "observed",
+        "source": "client statement, P1 interview"
+      }
+    ],
+    "currentState": "Instagram only; no logo file and no website",
+    "desiredState": "A lightweight site with the daily menu and clear directions",
+    "unknowns": ["Whether a logo will be designed", "Exact opening hours"]
+  }
+}

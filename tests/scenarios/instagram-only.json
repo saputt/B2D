@@ -1,0 +1,79 @@
+{
+  "id": "instagram-only",
+  "businessName": "Roti Rumahan Maya",
+  "category": "Home bakery",
+  "categoryKey": "retail",
+  "location": "Depok, Indonesia",
+  "websiteGoal": "Take pre-orders without losing customers in Instagram direct messages",
+  "requestedScope": "Simple catalogue, order information, FAQ, contact",
+  "primaryContact": "Maya (owner)",
+  "decisionMaker": "Maya (owner)",
+  "existingWebsite": null,
+  "socialMedia": [
+    { "platform": "Instagram", "url": "https://instagram.com/roti_rumahanmaya", "handle": "@roti_rumahanmaya" }
+  ],
+  "assets": [
+    {
+      "filename": "product-1.png",
+      "category": "product_photo",
+      "description": "Loaf of milk bread on a wooden board",
+      "inspected": true,
+      "inspectionMethod": "image"
+    },
+    {
+      "filename": "product-2.png",
+      "category": "product_photo",
+      "description": "Box of assorted sweet buns",
+      "inspected": true,
+      "inspectionMethod": "image"
+    }
+  ],
+  "unknowns": ["logo", "brand guidelines", "delivery radius", "full product list"],
+  "assumptions": ["Orders are currently taken through Instagram direct messages"],
+  "expectedAdaptiveTopics": ["product_catalog", "availability", "shipping", "returns"],
+  "excludedTopics": ["menu_categories", "doctors", "dine_in"],
+  "profile": {
+    "businessModel": "Home-based pre-order bakery selling directly to local customers",
+    "productsServices": [
+      {
+        "name": "Milk bread and sweet buns",
+        "description": "Small-batch loaves and boxes of assorted buns",
+        "priceOrRange": null,
+        "status": "observed"
+      }
+    ],
+    "uniqueSellingProposition": "Home-baked bread with no preservatives, ordered directly from the baker",
+    "targetAudience": [
+      {
+        "segment": "Local families and offices ordering for breakfast or gifts",
+        "needs": "A clear product list, order process, and delivery expectation",
+        "status": "observed"
+      }
+    ],
+    "customerProblems": ["Cannot find the current product list and order process in one place"],
+    "marketPositioning": "More personal and fresher than a commercial bakery, simpler than a full e-commerce store",
+    "brandPerception": {
+      "current": "A friendly home baker on Instagram",
+      "desired": "A reliable local bakery with a clear ordering process"
+    },
+    "websiteObjectives": ["Reduce repeated order questions", "Increase pre-orders"],
+    "primaryConversion": "Send a pre-order via WhatsApp",
+    "functionalRequirements": [
+      {
+        "requirement": "Product catalogue with prices",
+        "priority": "must",
+        "status": "observed",
+        "source": "client statement, P1 interview"
+      },
+      {
+        "requirement": "Order information and delivery FAQ",
+        "priority": "should",
+        "status": "observed",
+        "source": "client statement, P1 interview"
+      }
+    ],
+    "currentState": "Instagram-only presence with product photos and direct-message ordering",
+    "desiredState": "A simple catalogue that answers product, price, and delivery questions",
+    "unknowns": ["Full product list", "Delivery radius", "Whether online payment is wanted"]
+  }
+}

@@ -58,6 +58,8 @@ Examples:
 | Class | Directory | Rule |
 | --- | --- | --- |
 | Internal | `internal/` | Private by default. |
+| Internal | `inputs/` | Intake brief, inventory, original supplied files; never shared directly. |
+| Internal | `research/` | Structured client/business profiles and discovery report; never shared directly. |
 | Client-facing | `client/brief/` and `client/reviews/` | Curated, labelled, no raw notes. |
 | Final | `deliverables/website/` and `deliverables/design-system/` | Self-contained and approved. |
 | Retired | `archive/` | Preserved for audit, not current. |

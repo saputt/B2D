@@ -1,0 +1,80 @@
+{
+  "id": "cafe",
+  "businessName": "Kopi Senja",
+  "category": "Café",
+  "categoryKey": "cafe",
+  "location": "Bandung, Indonesia",
+  "websiteGoal": "Bring more local customers into the café on weekday afternoons",
+  "requestedScope": "Five-page site: home, menu, story, location, contact",
+  "primaryContact": "Ayu (owner)",
+  "decisionMaker": "Ayu (owner)",
+  "existingWebsite": null,
+  "socialMedia": [
+    { "platform": "Instagram", "url": "https://instagram.com/kopisenja", "handle": "@kopisenja" }
+  ],
+  "assets": [
+    {
+      "filename": "logo.png",
+      "category": "logo",
+      "description": "Primary logo with the café wordmark",
+      "inspected": true,
+      "inspectionMethod": "image"
+    },
+    {
+      "filename": "interior-1.png",
+      "category": "business_photo",
+      "description": "Plant-filled seating area with long tables",
+      "inspected": true,
+      "inspectionMethod": "image"
+    },
+    {
+      "filename": "menu.md",
+      "category": "menu",
+      "description": "Current drinks and pastry list",
+      "inspected": true,
+      "inspectionMethod": "text"
+    }
+  ],
+  "unknowns": ["opening hours", "exact budget"],
+  "assumptions": ["Most weekday customers arrive between 09:00 and 15:00"],
+  "expectedAdaptiveTopics": ["atmosphere", "menu", "dine_in", "location"],
+  "excludedTopics": ["doctors", "prescriptions", "reservations"],
+  "profile": {
+    "businessModel": "Walk-in café sales, with whole-bean retail as a secondary stream",
+    "productsServices": [
+      {
+        "name": "Coffee and light meals",
+        "description": "Espresso drinks, manual brew, pastries",
+        "priceOrRange": "IDR 25,000–60,000",
+        "status": "observed"
+      }
+    ],
+    "uniqueSellingProposition": "A quiet, plant-filled space for remote workers near the campus",
+    "targetAudience": [
+      {
+        "segment": "Remote workers and students near the campus",
+        "needs": "Quiet seating, reliable Wi-Fi, long opening hours",
+        "status": "observed"
+      }
+    ],
+    "customerProblems": ["Needs a calm place to work without buying a full meal"],
+    "marketPositioning": "More work-friendly than nearby cafés, less formal than a co-working space",
+    "brandPerception": {
+      "current": "Friendly neighborhood café",
+      "desired": "The default work café in the area"
+    },
+    "websiteObjectives": ["Increase weekday daytime visits", "Make the menu and location obvious"],
+    "primaryConversion": "Get directions or message the café via WhatsApp",
+    "functionalRequirements": [
+      {
+        "requirement": "Mobile-friendly menu page",
+        "priority": "must",
+        "status": "confirmed",
+        "source": "client statement, P1 interview"
+      }
+    ],
+    "currentState": "Instagram-only presence with a link-in-bio",
+    "desiredState": "A clear site that answers menu, location, and atmosphere questions",
+    "unknowns": ["Exact opening hours", "Whether online ordering is wanted"]
+  }
+}

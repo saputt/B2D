@@ -41,8 +41,8 @@ configuration. Prefer files and JSON over new dependencies.
 - **Never skip a stage or gate.** A stage starts only after the previous stage is approved,
   unless an earlier stage is deliberately reopened.
 - **Never self-approve.** Human approval is an explicit event recorded in `gate.json`.
-- **Never mix audiences.** Internal research stays in `internal/`; client-facing material
-  goes in `client/`; final artifacts go in `deliverables/`.
+- **Never mix audiences.** Internal research stays in `internal/`, `inputs/`, or `research/`;
+  client-facing material goes in `client/`; final artifacts go in `deliverables/`.
 - **Never overwrite an approved version.** Create a new version directory, preserve the old
   one untouched, and point `project.json` at the new approved version.
 - **Never expose internal notes automatically.** Client-facing documents are curated copies,
@@ -80,6 +80,8 @@ must be revalidated or re-approved against the changed output.
 | Location | May contain | May be shared with client? |
 | --- | --- | --- |
 | `internal/` | raw research, notes, evidence, drafts, scoring | No, not directly |
+| `inputs/` | intake brief, asset inventory, original supplied files | No, not directly |
+| `research/` | structured client and business profiles, discovery report | No, not directly |
 | `client/` | curated briefs, summaries, decks, review material | Yes, when approved or marked draft |
 | `deliverables/` | production site, assets, tokens, handoff docs | Yes, at delivery |
 
@@ -150,10 +152,10 @@ procedure lives in the skill and the pipeline contract, not in the command file.
 ## 10. Current foundation status
 
 Implemented: directory structure, contracts, evidence policy, schemas, client workspace
-template, `new-client` script, validator, docs, the global `/b2d` command, and the
-`b2d-orchestrator` skill.
+template, `new-client` script, validator, docs, the global `/b2d` command, the
+`b2d-orchestrator` skill, and the P0 `b2d-intake` and P1 `b2d-discovery` stage skills with
+scenario tests.
 
-Not implemented: individual stage skills, stage-specific interview flows, document templates
-beyond the workspace scaffold, and the full interactive workflow. Do not pretend they exist. If
-asked for a missing stage implementation, treat it as the next implementation stage and confirm
-scope first.
+Not implemented: P2–P7 stage skills, document templates beyond the workspace scaffold, and the
+full interactive workflow. Do not pretend they exist. If asked for a missing stage
+implementation, treat it as the next implementation stage and confirm scope first.

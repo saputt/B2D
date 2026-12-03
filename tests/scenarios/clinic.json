@@ -1,0 +1,85 @@
+{
+  "id": "clinic",
+  "businessName": "Klinik Sehat Bersama",
+  "category": "Clinic",
+  "categoryKey": "clinic",
+  "location": "Surabaya, Indonesia",
+  "websiteGoal": "Help patients confirm services and request appointments without calling",
+  "requestedScope": "Home, services, doctors, patient information, appointment request, contact",
+  "primaryContact": "Dr. Lestari",
+  "decisionMaker": "Clinic director",
+  "existingWebsite": null,
+  "socialMedia": [
+    { "platform": "Instagram", "url": "https://instagram.com/kliniksehatbersama", "handle": "@kliniksehatbersama" }
+  ],
+  "assets": [
+    {
+      "filename": "logo.png",
+      "category": "logo",
+      "description": "Clinic logo with a green cross mark",
+      "inspected": true,
+      "inspectionMethod": "image"
+    },
+    {
+      "filename": "team.png",
+      "category": "business_photo",
+      "description": "Three practitioners in the consultation room",
+      "inspected": true,
+      "inspectionMethod": "image"
+    }
+  ],
+  "unknowns": ["operating hours", "insurance partners", "exact service prices"],
+  "assumptions": ["Patients prefer WhatsApp for appointment requests"],
+  "expectedAdaptiveTopics": ["services", "doctors", "trust_signals", "appointment_booking"],
+  "excludedTopics": ["menu", "dine_in", "shipping"],
+  "profile": {
+    "businessModel": "Outpatient consultations and repeat visits, with a small pharmacy",
+    "productsServices": [
+      {
+        "name": "General consultation",
+        "description": "Walk-in and scheduled consultations with a general practitioner",
+        "priceOrRange": null,
+        "status": "observed"
+      },
+      {
+        "name": "Minor wound care",
+        "description": "Dressing and follow-up care",
+        "priceOrRange": null,
+        "status": "observed"
+      }
+    ],
+    "uniqueSellingProposition": "Same-day appointments with named practitioners and clear follow-up",
+    "targetAudience": [
+      {
+        "segment": "Local families who need a same-day appointment",
+        "needs": "Fast confirmation of availability and clear practitioner credentials",
+        "status": "observed"
+      }
+    ],
+    "customerProblems": ["Uncertainty about whether the clinic can see them today"],
+    "marketPositioning": "More personal than a hospital, faster than a specialist referral",
+    "brandPerception": {
+      "current": "A friendly local clinic",
+      "desired": "A trustworthy first point of care"
+    },
+    "websiteObjectives": ["Increase appointment requests", "Reduce repeated phone questions"],
+    "primaryConversion": "Request an appointment",
+    "functionalRequirements": [
+      {
+        "requirement": "Appointment request form with privacy notice",
+        "priority": "must",
+        "status": "confirmed",
+        "source": "client statement, P1 interview"
+      },
+      {
+        "requirement": "Doctor profile pages",
+        "priority": "should",
+        "status": "observed",
+        "source": "client statement, P1 interview"
+      }
+    ],
+    "currentState": "Instagram profile and a Google Maps listing",
+    "desiredState": "A calm, credible site that explains services and opens the appointment path",
+    "unknowns": ["Licence numbers that may be published", "Insurance coverage"]
+  }
+}

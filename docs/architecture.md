@@ -37,7 +37,8 @@ Architectural constraints:
 ### Layer 1: OpenCode interface
 
 - `.opencode/commands/b2d.md` is the versioned source of the thin router invoked as `/b2d`.
-- `skills/` holds reusable skills; currently only `b2d-orchestrator`.
+- `skills/` holds reusable skills: `b2d-orchestrator`, `b2d-intake` (P0), and
+  `b2d-discovery` (P1).
 - `scripts/install-global.mjs` copies the command to `~/.config/opencode/commands/b2d.md`
   and registers `~/Developer/business-to-design/skills` in the global config.
 - `AGENTS.md` is auto-discovered project instruction.
@@ -62,6 +63,8 @@ One directory per client, created under the projects root:
 ```text
 <projects-root>/<slug>/
 ├── project.json
+├── inputs/          # intake brief, asset inventory, original supplied files
+├── research/        # structured client and business profiles, discovery report
 ├── internal/        # private working material
 ├── client/          # curated client-facing material
 ├── deliverables/    # final website and design system
@@ -84,8 +87,10 @@ the framework can be shared or globally installed without leaking client materia
 | `scripts/` | Creation and validation | Versioned |
 | `docs/` | Human guidance | Versioned |
 | `.opencode/commands/` | Source of the slash-command router | Versioned |
-| `skills/` | Reusable global skills (orchestrator now, stages later) | Versioned |
+| `skills/` | Reusable global skills (orchestrator, P0, P1) | Versioned |
 | `projects/` | Local client workspaces, Git-ignored | Per project |
+| Client `inputs/` | Intake brief, asset inventory, original files | Per project |
+| Client `research/` | Structured client and business profiles | Per project |
 | Client `internal/` | Private research and drafts | Per project |
 | Client `client/` | Curated client documents | Per project |
 | Client `deliverables/` | Final output | Per release |
@@ -168,7 +173,9 @@ safety net.
 
 `scripts/validate.mjs` combines schema and cross-file checks:
 
-- Schema validation: `project.json`, `findings.json`, every `gate.json`.
+- Schema validation: `project.json`, `findings.json`, every `gate.json`,
+  `research/client_profile.json`, `inputs/asset-inventory.json`, and
+  `research/business_profile.json`.
 - Referential checks: findings `projectId` matches project; gate stage/version matches path.
 - Approval checks: approved gates must have passed validation and approval fields.
 - Output checks: declared outputs exist, do not escape the workspace, and match their audience
@@ -241,7 +248,7 @@ and keeps client workspaces portable.
 
 Future implementation stages should add:
 
-- `skills/b2d-p0-intake/` … `skills/b2d-p7-build-qa/` — stage-specific instructions.
+- `skills/b2d-p2-research/` … `skills/b2d-p7-build-qa/` — remaining stage instructions.
 - Stage document templates under `core/templates/stages/`.
 - A stage-version helper that creates `v<N>/gate.json` safely.
 - A client-facing redaction checklist generator.

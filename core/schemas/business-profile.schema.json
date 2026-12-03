@@ -1,0 +1,157 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://b2d.local/schemas/business-profile.schema.json",
+  "title": "B2D Business Profile",
+  "description": "Structured P1 discovery record. It captures the business model, offer, audience, positioning, website objectives, conversion goal, and functional requirements. Missing or unconfirmed information must be null or listed in unknowns; client statements are observed, not verified, unless independently confirmed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "projectId",
+    "updatedAt",
+    "businessModel",
+    "productsServices",
+    "uniqueSellingProposition",
+    "targetAudience",
+    "customerProblems",
+    "marketPositioning",
+    "brandPerception",
+    "websiteObjectives",
+    "primaryConversion",
+    "functionalRequirements",
+    "currentState",
+    "desiredState",
+    "assumptions",
+    "unknowns",
+    "sources"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "projectId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "updatedAt": { "$ref": "#/definitions/isoDateTime" },
+    "businessModel": { "$ref": "#/definitions/nullableString" },
+    "productsServices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "description", "priceOrRange", "status"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "description": { "$ref": "#/definitions/nullableString" },
+          "priceOrRange": { "$ref": "#/definitions/nullableString" },
+          "status": {
+            "type": "string",
+            "enum": ["confirmed", "observed", "suggested", "unknown"]
+          }
+        }
+      }
+    },
+    "uniqueSellingProposition": { "$ref": "#/definitions/nullableString" },
+    "targetAudience": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["segment", "needs", "status"],
+        "properties": {
+          "segment": { "type": "string", "minLength": 1 },
+          "needs": { "$ref": "#/definitions/nullableString" },
+          "status": {
+            "type": "string",
+            "enum": ["confirmed", "observed", "suggested", "unknown"]
+          }
+        }
+      }
+    },
+    "customerProblems": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "marketPositioning": { "$ref": "#/definitions/nullableString" },
+    "brandPerception": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["current", "desired"],
+      "properties": {
+        "current": { "$ref": "#/definitions/nullableString" },
+        "desired": { "$ref": "#/definitions/nullableString" }
+      }
+    },
+    "websiteObjectives": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "primaryConversion": { "$ref": "#/definitions/nullableString" },
+    "functionalRequirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["requirement", "priority", "status", "source"],
+        "properties": {
+          "requirement": { "type": "string", "minLength": 1 },
+          "priority": {
+            "type": "string",
+            "enum": ["must", "should", "could", "unknown"]
+          },
+          "status": {
+            "type": "string",
+            "enum": ["confirmed", "observed", "suggested", "unknown"]
+          },
+          "source": { "$ref": "#/definitions/nullableString" }
+        }
+      }
+    },
+    "currentState": { "$ref": "#/definitions/nullableString" },
+    "desiredState": { "$ref": "#/definitions/nullableString" },
+    "assumptions": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "reference", "capturedAt"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "client_statement",
+              "client_document",
+              "supplied_asset",
+              "website",
+              "interview",
+              "observation",
+              "third_party",
+              "analytics",
+              "unavailable",
+              "other"
+            ]
+          },
+          "reference": { "type": "string", "minLength": 1 },
+          "capturedAt": { "$ref": "#/definitions/isoDateTime" },
+          "note": { "$ref": "#/definitions/nullableString" }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "isoDateTime": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "nullableString": {
+      "type": ["string", "null"]
+    }
+  }
+}

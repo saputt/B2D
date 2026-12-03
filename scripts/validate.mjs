@@ -47,16 +47,28 @@ function formatErrors(errors) {
   });
 }
 
+const SCHEMA_NAMES = [
+  "project",
+  "finding",
+  "stage-gate",
+  "client-profile",
+  "asset-inventory",
+  "business-profile"
+];
+
 async function buildValidator() {
   const ajv = new Ajv({ allErrors: true, strict: false, allowUnionTypes: true });
-  for (const name of ["project", "finding", "stage-gate"]) {
+  for (const name of SCHEMA_NAMES) {
     const schema = await readJson(path.join(SCHEMA_DIR, `${name}.schema.json`));
     ajv.addSchema(schema, schema.$id);
   }
   return {
     project: ajv.getSchema("https://b2d.local/schemas/project.schema.json"),
     finding: ajv.getSchema("https://b2d.local/schemas/finding.schema.json"),
-    gate: ajv.getSchema("https://b2d.local/schemas/stage-gate.schema.json")
+    gate: ajv.getSchema("https://b2d.local/schemas/stage-gate.schema.json"),
+    clientProfile: ajv.getSchema("https://b2d.local/schemas/client-profile.schema.json"),
+    assetInventory: ajv.getSchema("https://b2d.local/schemas/asset-inventory.schema.json"),
+    businessProfile: ajv.getSchema("https://b2d.local/schemas/business-profile.schema.json")
   };
 }
 
@@ -121,6 +133,28 @@ async function validateWorkspace(workspace, validators) {
       }
     } catch (error) {
       errors.push(`findings.json is not valid JSON: ${error.message}`);
+    }
+  }
+
+  const optionalProfiles = [
+    ["research/client_profile.json", validators.clientProfile, "client_profile.json"],
+    ["inputs/asset-inventory.json", validators.assetInventory, "asset-inventory.json"],
+    ["research/business_profile.json", validators.businessProfile, "business_profile.json"]
+  ];
+  for (const [relativePath, validator, label] of optionalProfiles) {
+    const file = path.join(workspace, relativePath);
+    if (!(await pathExists(file))) continue;
+    try {
+      const data = await readJson(file);
+      if (!validator(data)) {
+        errors.push(
+          ...formatErrors(validator.errors).map((line) => `${label} ${line}`)
+        );
+      } else if (data.projectId !== project.projectId) {
+        errors.push(`${label} projectId does not match project.json`);
+      }
+    } catch (error) {
+      errors.push(`${label} is not valid JSON: ${error.message}`);
     }
   }
 
@@ -225,8 +259,14 @@ async function validateWorkspace(workspace, validators) {
           errors.push(`${stageId} v${version}: output does not exist: ${output.path}`);
         }
         const relative = path.relative(workspace, resolved).split(path.sep).join("/");
-        if (output.audience === "internal" && !relative.startsWith("internal/")) {
-          errors.push(`${stageId} v${version}: internal output is outside internal/: ${output.path}`);
+        const internalPrefixes = ["internal/", "inputs/", "research/"];
+        if (
+          output.audience === "internal" &&
+          !internalPrefixes.some((prefix) => relative.startsWith(prefix))
+        ) {
+          errors.push(
+            `${stageId} v${version}: internal output is outside internal/, inputs/, or research/: ${output.path}`
+          );
         }
         if (output.audience === "client" && !relative.startsWith("client/")) {
           errors.push(`${stageId} v${version}: client output is outside client/: ${output.path}`);
@@ -283,7 +323,7 @@ async function main() {
   }
   if (argv.includes("--schemas")) {
     const ajv = new Ajv({ allErrors: true, strict: false, allowUnionTypes: true });
-    for (const name of ["project", "finding", "stage-gate"]) {
+    for (const name of SCHEMA_NAMES) {
       const schema = await readJson(path.join(SCHEMA_DIR, `${name}.schema.json`));
       ajv.addSchema(schema, schema.$id);
       ajv.getSchema(schema.$id);

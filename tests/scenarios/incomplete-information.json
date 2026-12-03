@@ -1,0 +1,49 @@
+{
+  "id": "incomplete-information",
+  "businessName": "Rumah Jahit Ibu Sari",
+  "category": "Tailoring service",
+  "categoryKey": "service",
+  "location": null,
+  "websiteGoal": null,
+  "requestedScope": "A simple website, details not decided",
+  "primaryContact": null,
+  "decisionMaker": null,
+  "existingWebsite": null,
+  "socialMedia": [],
+  "assets": [],
+  "unknowns": [
+    "business location",
+    "website goal",
+    "approved decision maker",
+    "services and pricing",
+    "deadline",
+    "budget"
+  ],
+  "assumptions": [],
+  "expectedAdaptiveTopics": ["service_process", "credentials", "service_area", "enquiry_booking"],
+  "excludedTopics": ["menu_categories", "doctors", "shipping"],
+  "profile": {
+    "businessModel": null,
+    "productsServices": [],
+    "uniqueSellingProposition": null,
+    "targetAudience": [],
+    "customerProblems": [],
+    "marketPositioning": null,
+    "brandPerception": {
+      "current": null,
+      "desired": null
+    },
+    "websiteObjectives": [],
+    "primaryConversion": null,
+    "functionalRequirements": [],
+    "currentState": null,
+    "desiredState": null,
+    "unknowns": [
+      "business model",
+      "services and pricing",
+      "target audience",
+      "primary conversion",
+      "decision maker"
+    ]
+  }
+}

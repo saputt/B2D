@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://b2d.local/schemas/client-profile.schema.json",
+  "title": "B2D Client Profile",
+  "description": "Structured P0 intake record for one client workspace. Facts that are not known must be null, listed in unknowns, or explicitly marked unknown; never invented.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "projectId",
+    "collectedAt",
+    "updatedAt",
+    "businessName",
+    "businessCategory",
+    "businessLocation",
+    "websiteGoal",
+    "requestedScope",
+    "primaryContact",
+    "decisionMaker",
+    "existingWebsite",
+    "socialMedia",
+    "existingAssetsSummary",
+    "deadline",
+    "budget",
+    "preferredChannel",
+    "additionalNotes",
+    "unknowns",
+    "assumptions"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "projectId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "collectedAt": { "$ref": "#/definitions/isoDateTime" },
+    "updatedAt": { "$ref": "#/definitions/isoDateTime" },
+    "businessName": { "type": "string", "minLength": 1 },
+    "businessCategory": { "$ref": "#/definitions/nullableString" },
+    "businessLocation": { "$ref": "#/definitions/nullableString" },
+    "websiteGoal": { "$ref": "#/definitions/nullableString" },
+    "requestedScope": { "$ref": "#/definitions/nullableString" },
+    "primaryContact": { "$ref": "#/definitions/nullableString" },
+    "decisionMaker": { "$ref": "#/definitions/nullableString" },
+    "existingWebsite": { "$ref": "#/definitions/nullableString" },
+    "socialMedia": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["platform", "url"],
+        "properties": {
+          "platform": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "minLength": 1 },
+          "handle": { "$ref": "#/definitions/nullableString" }
+        }
+      }
+    },
+    "existingAssetsSummary": { "$ref": "#/definitions/nullableString" },
+    "deadline": { "$ref": "#/definitions/nullableString" },
+    "budget": { "$ref": "#/definitions/nullableString" },
+    "preferredChannel": { "$ref": "#/definitions/nullableString" },
+    "additionalNotes": { "$ref": "#/definitions/nullableString" },
+    "unknowns": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "definitions": {
+    "isoDateTime": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "nullableString": {
+      "type": ["string", "null"]
+    }
+  }
+}

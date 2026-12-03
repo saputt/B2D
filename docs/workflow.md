@@ -50,6 +50,11 @@ npm run new-client -- acme-studio "Acme Studio"
 
 4. Run `/b2d` from any directory and choose the project, or name the slug/path explicitly.
 
+`/b2d new` loads the `b2d-intake` skill for P0. After P0 is approved, `/b2d continue`
+loads `b2d-discovery` for P1. Both skills write structured profiles under `research/`,
+intake material under `inputs/`, and the contract's stage records under `internal/stages/`.
+Neither skill approves its own gate or starts the next stage.
+
 The workspace starts at P0 with empty stage directories and no approved gate. Create the
 stage's `v1/` directory when the stage starts, not before.
 
@@ -273,6 +278,17 @@ npm run validate -- --all projects
 
 # Create a workspace
 npm run new-client -- acme-studio "Acme Studio"
+
+# Import a supplied asset and record it in the inventory
+node scripts/asset-add.mjs projects/acme-studio ./logo.png \
+  --category logo --description "Primary logo" --inspected --method image
+
+# Ask for the next adaptive discovery question
+node scripts/interview-plan.mjs --category cafe \
+  --known business_model,products_services
+
+# Run the P0/P1 scenario tests
+npm run test:scenarios
 
 # Reinstall the global command and skills registration
 npm run install:global
