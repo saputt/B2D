@@ -2,8 +2,11 @@ node_modules/
 .DS_Store
 *.log
 
-# Client workspaces must live outside this framework repository.
-# These ignores are a safety net, not the default location.
+# Client workspaces live under projects/ and must never be committed.
+/projects/*
+!/projects/.gitkeep
+
+# Safety net for alternate client roots.
 /clients/
 /b2d-clients/
 *.local.json

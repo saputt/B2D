@@ -21,7 +21,7 @@ const STAGE_NAMES = {
 function usage() {
   console.error(`Usage:
   node scripts/validate.mjs [workspace]
-  node scripts/validate.mjs --all [clients-root]
+  node scripts/validate.mjs --all [projects-root]
   node scripts/validate.mjs --schemas
 
 With no arguments, validates the current directory if it contains project.json.`);
@@ -300,7 +300,7 @@ async function main() {
     const root = path.resolve(
       argv[index + 1] ??
         process.env.B2D_CLIENTS_ROOT ??
-        path.join(FRAMEWORK_ROOT, "..", "b2d-clients")
+        path.join(FRAMEWORK_ROOT, "projects")
     );
     workspaces = await listWorkspaces(root);
     if (workspaces.length === 0) {

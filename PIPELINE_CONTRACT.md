@@ -28,7 +28,9 @@ It does **not** define a web application, database, background service, or auton
 
 ### 2.1 Workspace
 
-Every client gets one independent workspace outside the framework repository. A workspace contains:
+Every client gets one independent workspace. By default it lives under the Git-ignored
+`projects/` directory at the framework root, addressed as an independent project; it may also
+live at any path outside the framework tree. A workspace contains:
 
 ```text
 <workspace>/

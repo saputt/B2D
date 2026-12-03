@@ -29,17 +29,19 @@ Architectural constraints:
 └───────────────────────────┬─────────────────────────────────┘
                             │ creates / validates
 ┌───────────────────────────▼─────────────────────────────────┐
-│ Client workspace (one per client, outside the repo)         │
+│ Client workspace (one per client, under projects/)          │
 │ project.json · findings · stage outputs · client · final    │
 └─────────────────────────────────────────────────────────────┘
 ```
 
 ### Layer 1: OpenCode interface
 
-- `.opencode/commands/b2d.md` is the thin router invoked as `/b2d`.
-- `.opencode/skills/` is reserved for reusable stage skills.
+- `.opencode/commands/b2d.md` is the versioned source of the thin router invoked as `/b2d`.
+- `skills/` holds reusable skills; currently only `b2d-orchestrator`.
+- `scripts/install-global.mjs` copies the command to `~/.config/opencode/commands/b2d.md`
+  and registers `~/Developer/business-to-design/skills` in the global config.
 - `AGENTS.md` is auto-discovered project instruction.
-- `opencode.json` registers the local skills directory and schema.
+- `opencode.json` is intentionally minimal; skills are registered globally, not twice.
 - No custom agent or plugin is required for the foundation.
 
 ### Layer 2: Framework repository
@@ -55,10 +57,10 @@ private data.
 
 ### Layer 3: Client workspace
 
-One directory per client, created outside the framework repository:
+One directory per client, created under the projects root:
 
 ```text
-<clients-root>/<slug>/
+<projects-root>/<slug>/
 ├── project.json
 ├── internal/        # private working material
 ├── client/          # curated client-facing material
@@ -67,8 +69,9 @@ One directory per client, created outside the framework repository:
 └── CHANGELOG.md
 ```
 
-This separation is the primary safety boundary. It allows the framework to be shared, copied,
-or globally installed without leaking client material.
+The default projects root is `~/Developer/business-to-design/projects`, which is inside the
+canonical framework path but excluded from Git. This separation is the primary safety boundary:
+the framework can be shared or globally installed without leaking client material.
 
 ## 3. Directory responsibilities
 
@@ -80,8 +83,9 @@ or globally installed without leaking client material.
 | `core/templates/` | Workspace scaffold | Versioned |
 | `scripts/` | Creation and validation | Versioned |
 | `docs/` | Human guidance | Versioned |
-| `.opencode/commands/` | Slash-command routers | Versioned |
-| `.opencode/skills/` | Reusable stage skills | Versioned |
+| `.opencode/commands/` | Source of the slash-command router | Versioned |
+| `skills/` | Reusable global skills (orchestrator now, stages later) | Versioned |
+| `projects/` | Local client workspaces, Git-ignored | Per project |
 | Client `internal/` | Private research and drafts | Per project |
 | Client `client/` | Curated client documents | Per project |
 | Client `deliverables/` | Final output | Per release |
@@ -149,15 +153,16 @@ stages become `needs_review` and must be revalidated or re-approved.
 `scripts/new-client.mjs`:
 
 1. Requires a real client name and kebab-case slug.
-2. Resolves the clients root from `--root`, then `B2D_CLIENTS_ROOT`, then `../b2d-clients`
-   beside the framework repository.
-3. Refuses to create a workspace inside the framework repository.
+2. Resolves the projects root from `--root`, then `B2D_CLIENTS_ROOT`, then `projects/` inside
+   the framework repository.
+3. Refuses to create a workspace anywhere in the framework source tree except `projects/`.
 4. Copies the template and replaces identity placeholders.
 5. Creates the eight stage directories without a version; the first `v1/` is created when a
    stage actually starts.
 
-Client workspaces may be separate Git repositories. The framework's `.gitignore` also ignores
-`/clients/` and `/b2d-clients/` as a safety net.
+Client workspaces may be separate Git repositories. The framework's `.gitignore` ignores
+`/projects/*` (except `.gitkeep`) and keeps `/clients/` and `/b2d-clients/` as an alternate-root
+safety net.
 
 ## 7. Validation architecture
 
@@ -174,61 +179,69 @@ The validator does not judge research quality or design taste. Those remain huma
 
 ## 8. OpenCode integration
 
-### Local use
-
-From the framework repository:
+### Canonical locations
 
 ```text
-/b2d
+Framework  ~/Developer/business-to-design      (or $B2D_HOME)
+Projects   ~/Developer/business-to-design/projects (or $B2D_PROJECTS_ROOT)
+Command    ~/.config/opencode/commands/b2d.md
+Skills     ~/Developer/business-to-design/skills
 ```
 
-OpenCode discovers `.opencode/commands/b2d.md`, `AGENTS.md`, and `.opencode/skills/`.
-The `opencode.json` file explicitly registers `./.opencode/skills` so discovery does not depend
-on implicit defaults.
+If the checkout lives elsewhere, make `~/Developer/business-to-design` point at it. On this
+machine it is a symlink to `/home/sauki/Documents/PROJECT/B2D`.
 
-### Use from a client workspace
+### Global setup
 
-OpenCode project discovery walks ancestors, not sibling directories. A client workspace
-outside the framework repository will not see the framework's `.opencode` directory. Global
-integration is therefore required for `/b2d` and stage skills to work there.
+`npm run install:global` runs `scripts/install-global.mjs`, which is idempotent:
 
-Recommended global setup:
+1. Copies `.opencode/commands/b2d.md` to `~/.config/opencode/commands/b2d.md`.
+2. Reads `~/.config/opencode/opencode.json`, preserving model, providers, agents, plugins,
+   permissions, and unrelated keys.
+3. Appends `~/Developer/business-to-design/skills` to `skills` only if it is absent.
+4. Writes the merged config back in one place.
+
+Run `opencode reload` after installing or editing the command/skill.
+
+### Discovery
+
+OpenCode exposes discovery through `/api/command` and `/api/skill`. Query a location with the
+documented deep-object parameter:
 
 ```bash
-export B2D_HOME="$HOME/Documents/PROJECT/B2D"
-
-mkdir -p "$HOME/.config/opencode/commands" "$HOME/.config/opencode/skills"
-ln -sf "$B2D_HOME/.opencode/commands/b2d.md" \
-  "$HOME/.config/opencode/commands/b2d.md"
-
-# When stage skills exist, link each skill directory individually:
-# ln -sfn "$B2D_HOME/.opencode/skills/b2d-p0-intake" \
-#   "$HOME/.config/opencode/skills/b2d-p0-intake"
+opencode api get '/api/command?location%5Bdirectory%5D=%2Ftmp'
+opencode api get '/api/skill?location%5Bdirectory%5D=%2Ftmp'
 ```
 
-Add the `B2D_HOME` export to the shell profile. The command instructs the agent to locate the
-framework through `B2D_HOME` when not running inside the repository.
+The first query for a new location can return the pre-load snapshot; repeat the query once the
+location is initialized. Discovery from `/tmp`, the repository, and `projects/` includes `b2d`
+and `b2d-orchestrator`.
+
+### Local vs global
+
+Project-level `.opencode` discovery walks ancestors. Client workspaces are separate locations,
+so global registration is what makes `/b2d` available from any working directory. Skills are
+registered once, globally; the project `opencode.json` does not duplicate them.
 
 Design constraints for future skills:
 
 - Use unique lowercase kebab-case IDs prefixed with `b2d-`.
 - Keep each skill self-contained in its own directory with `SKILL.md`.
-- Reference framework docs with `B2D_HOME`-relative paths; do not hardcode a user's absolute
-  path.
+- Reference framework docs through `B2D_HOME`; do not hardcode a user's absolute path.
 - Never embed client data in a skill.
 - Stop at approval gates; do not auto-approve.
 
 ### Why not use a project-local `.opencode` symlink in every client workspace?
 
 A symlink would work, but it couples each client workspace to the framework's location and
-makes the boundary less obvious. Global command/skill installation plus `B2D_HOME` is simpler
+makes the boundary less obvious. Global command/skill registration plus `B2D_HOME` is simpler
 and keeps client workspaces portable.
 
 ## 9. Extension points
 
 Future implementation stages should add:
 
-- `.opencode/skills/b2d-p0-intake/` … `b2d-p7-build-qa/` — stage-specific instructions.
+- `skills/b2d-p0-intake/` … `skills/b2d-p7-build-qa/` — stage-specific instructions.
 - Stage document templates under `core/templates/stages/`.
 - A stage-version helper that creates `v<N>/gate.json` safely.
 - A client-facing redaction checklist generator.

@@ -8,8 +8,8 @@ The framework is operated through [OpenCode](https://opencode.ai) and is designe
 client production work, not a design experiment.
 
 > **Status: foundation.** The repository structure, contracts, schemas, workspace
-> scaffolding, and `/b2d` router exist. Stage skills and the full interactive workflow are
-> intentionally not implemented yet.
+> scaffolding, global `/b2d` command, and `b2d-orchestrator` skill exist. Individual stage
+> skills and the full interactive workflow are intentionally not implemented yet.
 
 ## Why B2D exists
 
@@ -50,10 +50,12 @@ B2D/
 ├── AGENTS.md                     # Rules for AI agents working in this repo
 ├── PIPELINE_CONTRACT.md          # Canonical P0–P7 contracts and gates
 ├── README.md
-├── opencode.json                 # OpenCode project configuration
+├── opencode.json                 # Minimal OpenCode project configuration
 ├── .opencode/
-│   ├── commands/b2d.md           # Thin /b2d router
-│   └── skills/                   # Reserved for future stage skills
+│   └── commands/b2d.md           # Versioned source of the /b2d router
+├── skills/
+│   └── b2d-orchestrator/         # Global routing skill loaded by /b2d
+├── projects/                     # Client workspaces (Git-ignored)
 ├── core/
 │   ├── schemas/                  # JSON Schemas (project, finding, stage gate)
 │   └── templates/
@@ -64,13 +66,14 @@ B2D/
 │   ├── evidence-policy.md
 │   └── workflow.md
 └── scripts/
-    ├── new-client.mjs            # Creates a client workspace outside this repo
+    ├── install-global.mjs        # Installs the global command and registers skills
+    ├── new-client.mjs            # Creates a client workspace under projects/
     └── validate.mjs              # Validates workspace JSON and gate consistency
 ```
 
-Client workspaces are **not** stored in this repository. By default they are created in
-`../b2d-clients/<slug>` relative to this repository. Override with `B2D_CLIENTS_ROOT` or
-`--root`.
+Client workspaces live under `projects/`, which is Git-ignored, so the framework never ships
+client data. The default is `~/Developer/business-to-design/projects/<slug>`. Override with
+`B2D_CLIENTS_ROOT` or `--root`.
 
 ## Quick start
 
@@ -80,26 +83,31 @@ Requirements: Node.js 20 or newer, Git, and OpenCode.
 npm install
 npm run validate -- --schemas
 npm run new-client -- acme-studio "Acme Studio"
-npm run validate -- ../b2d-clients/acme-studio
+npm run validate -- projects/acme-studio
 ```
 
-Then open OpenCode in the repository and run:
+Install the global OpenCode integration once:
+
+```bash
+npm run install:global
+opencode reload
+```
+
+This copies the command to `~/.config/opencode/commands/b2d.md` and registers
+`~/Developer/business-to-design/skills` in the global config without touching unrelated
+settings. Then `/b2d` works from any working directory:
 
 ```text
 /b2d
 ```
 
-For a client project, open OpenCode in that client workspace and provide the framework
-location if needed:
-
-```bash
-export B2D_HOME="$HOME/Documents/PROJECT/B2D"
-```
+If the framework checkout is not at `~/Developer/business-to-design`, make that path a symlink
+to the checkout, or set `B2D_SKILLS_PATH` to its skills directory before running the installer.
 
 ## Client workspace layout
 
 ```text
-<clients-root>/<slug>/
+<projects-root>/<slug>/
 ├── project.json                  # Stage status and workspace paths
 ├── AGENTS.md                     # Workspace operating rules
 ├── CHANGELOG.md
@@ -147,7 +155,7 @@ The validator checks:
 
 ```bash
 npm run validate -- <workspace>
-npm run validate -- --all <clients-root>
+npm run validate -- --all <projects-root>
 ```
 
 ## Scope

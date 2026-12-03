@@ -1,47 +1,36 @@
 ---
-description: Start or resume a B2D client project at the correct pipeline stage
+description: Business-to-Design entry point for new or existing client projects
 ---
 
-# B2D Router
+# B2D entry point
 
-You are operating the Business-to-Design (B2D) workflow: an evidence-driven, file-based
-process for client website work.
+Before doing anything else, load the **`b2d-orchestrator`** skill with the skill tool.
 
-Request: `$ARGUMENTS`
+If the skill cannot be loaded, read
+`~/Developer/business-to-design/skills/b2d-orchestrator/SKILL.md` and follow it exactly.
+If that file is unavailable, stop and report that the B2D framework cannot be located.
 
-## Load the framework rules first
+Treat the following as the requested operation:
 
-Read these files before taking action:
+`$ARGUMENTS`
 
-1. `AGENTS.md`
-2. `PIPELINE_CONTRACT.md`
-3. `docs/workflow.md`
-4. `docs/evidence-policy.md`
+If no arguments were supplied, use the orchestrator's no-argument behavior: detect whether the
+session is already associated with a B2D project, offer to continue it, or begin new-project
+onboarding.
 
-If those files are not in the current directory tree, the framework root is `$B2D_HOME`.
-If `$B2D_HOME` is unset, ask the user for the B2D framework location. Do not guess.
+Canonical paths:
 
-## Then determine intent
+- Framework: `~/Developer/business-to-design` (or `$B2D_HOME`)
+- Projects: `~/Developer/business-to-design/projects` (or `$B2D_PROJECTS_ROOT`)
+- Contract: `~/Developer/business-to-design/PIPELINE_CONTRACT.md`
 
-- **New project** — Collect the client's real name and a lowercase kebab-case slug.
-  Create the workspace with:
-  `node scripts/new-client.mjs <slug> "<Client Name>"`
-  Never create a client workspace inside the framework repository.
-- **Resume project** — Ask for the workspace path or use the active one. Read its
-  `project.json`, summarize stage status, and confirm the stage to work on.
-- **Status only** — Report the current stage, approved versions, blockers, and next gate.
+Rules for this entry point:
 
-## Operating rules
-
-- Work on one stage at a time. Never skip a stage or a gate.
-- Do not start stage `Pn` until every prior stage has an approved gate, unless the user
-  explicitly reopens an earlier stage; reopening invalidates downstream approvals.
-- Keep internal working material in `internal/`, client-facing material in `client/`, and
-  final output in `deliverables/`.
-- Record business findings in `internal/findings.json` with evidence status and confidence.
-- Never turn an inference into a verified fact and never invent client information.
-- Ask the user for approval at each gate. Approval is explicit, not implied.
-- If a required skill or template for the requested stage does not exist yet, stop and say
-  so instead of improvising a complete stage.
-
-Start by reading the rules and reporting which mode you are in.
+- Do not implement the workflow in this command. Delegate to the orchestrator skill and the
+  pipeline contract.
+- Do not assume the current working directory is a B2D project.
+- Ask one question at a time; accept incomplete answers and uploaded attachments.
+- Never ask the user to write or edit JSON.
+- Never skip a stage or a human approval gate.
+- Never invent client information.
+- Report the resolved operation and project before proceeding.

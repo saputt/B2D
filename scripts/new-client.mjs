@@ -14,8 +14,8 @@ function usage() {
   console.error(`Usage:
   node scripts/new-client.mjs <slug> "<Client Name>" [--root <clients-root>]
 
-Creates a client workspace outside the B2D framework repository.
-Defaults to B2D_CLIENTS_ROOT, or ../b2d-clients next to this repository.`);
+Creates a client workspace under the projects/ directory (or an explicit --root).
+Defaults to B2D_CLIENTS_ROOT, or projects/ inside this repository.`);
 }
 
 function parseArgs(argv) {
@@ -89,13 +89,18 @@ async function main() {
   }
 
   const clientsRoot = path.resolve(
-    args.root ?? process.env.B2D_CLIENTS_ROOT ?? path.join(FRAMEWORK_ROOT, "..", "b2d-clients")
+    args.root ?? process.env.B2D_CLIENTS_ROOT ?? path.join(FRAMEWORK_ROOT, "projects")
   );
   const target = path.join(clientsRoot, slug);
+  const projectsRoot = path.join(FRAMEWORK_ROOT, "projects");
+  const insideFramework =
+    path.resolve(target) === FRAMEWORK_ROOT ||
+    target.startsWith(`${FRAMEWORK_ROOT}${path.sep}`);
+  const insideProjects = target.startsWith(`${projectsRoot}${path.sep}`);
 
-  if (path.resolve(target) === FRAMEWORK_ROOT || target.startsWith(`${FRAMEWORK_ROOT}${path.sep}`)) {
-    console.error("Refusing to create a client workspace inside the B2D framework repository.");
-    console.error("Client workspaces must remain separate from framework files.");
+  if (insideFramework && !insideProjects) {
+    console.error("Refusing to create a client workspace inside the framework source tree.");
+    console.error(`Use the dedicated projects directory instead: ${projectsRoot}`);
     process.exit(1);
   }
   if (await pathExists(target)) {

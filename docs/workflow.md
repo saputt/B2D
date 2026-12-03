@@ -18,19 +18,25 @@ The agent may recommend. It may not approve, invent, or skip.
 ## 2. One-time setup
 
 ```bash
-cd /path/to/B2D
+cd ~/Developer/business-to-design   # or your checkout
 npm install
 npm run validate -- --schemas
+npm run install:global
+opencode reload
 ```
 
-Set a clients root if you do not want the default `../b2d-clients`:
+The installer copies the global command and registers the global skills directory. Existing
+model, provider, agent, plugin, and permission settings are preserved.
+
+Client projects default to `~/Developer/business-to-design/projects`. Override the projects
+root with `B2D_PROJECTS_ROOT` or `--root`:
 
 ```bash
-export B2D_CLIENTS_ROOT="$HOME/Documents/B2D-Clients"
+export B2D_PROJECTS_ROOT="$HOME/Documents/B2D-Clients"
 ```
 
-For use outside the framework repository, install the command globally and set `B2D_HOME` as
-described in [`architecture.md`](architecture.md#8-opencode-integration).
+Set `B2D_HOME` only if the framework is not at `~/Developer/business-to-design`. See
+[`architecture.md`](architecture.md#8-opencode-integration).
 
 ## 3. Start a project
 
@@ -42,8 +48,7 @@ described in [`architecture.md`](architecture.md#8-opencode-integration).
 npm run new-client -- acme-studio "Acme Studio"
 ```
 
-4. Open OpenCode in the client workspace.
-5. Run `/b2d` and choose **Resume project**, or state the workspace path.
+4. Run `/b2d` from any directory and choose the project, or name the slug/path explicitly.
 
 The workspace starts at P0 with empty stage directories and no approved gate. Create the
 stage's `v1/` directory when the stage starts, not before.
@@ -261,22 +266,30 @@ At the end of P7:
 npm run validate -- --schemas
 
 # Validate one workspace
-npm run validate -- ../b2d-clients/acme-studio
+npm run validate -- projects/acme-studio
 
-# Validate every workspace under a clients root
-npm run validate -- --all ../b2d-clients
+# Validate every workspace under the projects root
+npm run validate -- --all projects
 
 # Create a workspace
 npm run new-client -- acme-studio "Acme Studio"
+
+# Reinstall the global command and skills registration
+npm run install:global
 ```
 
-In OpenCode:
+In OpenCode, from any working directory:
 
 ```text
 /b2d
+/b2d new
 /b2d status
-/b2d resume ../b2d-clients/acme-studio
-/b2d new acme-studio "Acme Studio"
+/b2d continue
+/b2d research
+/b2d design
+/b2d help
 ```
 
-The router interprets arguments; it does not bypass the contracts.
+`/b2d research` means P2 Business Research and `/b2d design` means P4 Art Direction. Explicit
+stage forms (`/b2d p0` … `/b2d p7`) and stage aliases are also accepted. The router interprets
+arguments; it does not bypass the contracts.

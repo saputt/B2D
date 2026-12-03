@@ -47,8 +47,9 @@ configuration. Prefer files and JSON over new dependencies.
   one untouched, and point `project.json` at the new approved version.
 - **Never expose internal notes automatically.** Client-facing documents are curated copies,
   not directory dumps.
-- **Never create a client workspace inside this repository.** The creator script enforces
-  this; do not work around it.
+- **Never create a client workspace inside the framework source tree.** The only permitted
+  location inside the repository is the Git-ignored `projects/` directory; the creator script
+  enforces this. Do not work around it.
 
 ## 4. Stage gate protocol
 
@@ -130,12 +131,29 @@ npm run validate -- --schemas
 npm run validate -- <workspace>
 ```
 
-## 9. Current foundation status
+## 9. Global OpenCode integration
+
+The canonical framework path is `~/Developer/business-to-design` (override with `B2D_HOME`);
+client projects live in `projects/` under it (override with `B2D_PROJECTS_ROOT`). If the
+checkout is elsewhere, the canonical path may be a symlink to it.
+
+Global integration is installed with `npm run install:global`, which:
+
+- copies `.opencode/commands/b2d.md` to `~/.config/opencode/commands/b2d.md`;
+- registers `~/Developer/business-to-design/skills` in the global OpenCode config;
+- preserves unrelated model, provider, agent, plugin, and permission settings;
+- does not duplicate an existing skills entry.
+
+The command is a thin entry point. It loads `b2d-orchestrator` from `skills/`; detailed
+procedure lives in the skill and the pipeline contract, not in the command file.
+
+## 10. Current foundation status
 
 Implemented: directory structure, contracts, evidence policy, schemas, client workspace
-template, `new-client` script, validator, docs, and the `/b2d` router command.
+template, `new-client` script, validator, docs, the global `/b2d` command, and the
+`b2d-orchestrator` skill.
 
-Not implemented: stage skills, stage-specific interview flows, document templates beyond the
-workspace scaffold, and the full interactive workflow. Do not pretend they exist. If asked
-for a missing stage implementation, treat it as the next implementation stage and confirm
+Not implemented: individual stage skills, stage-specific interview flows, document templates
+beyond the workspace scaffold, and the full interactive workflow. Do not pretend they exist. If
+asked for a missing stage implementation, treat it as the next implementation stage and confirm
 scope first.
