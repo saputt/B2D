@@ -153,9 +153,9 @@ procedure lives in the skill and the pipeline contract, not in the command file.
 
 Implemented: directory structure, contracts, evidence policy, schemas, client workspace
 template, `new-client` script, validator, docs, the global `/b2d` command, the
-`b2d-orchestrator` skill, and the P0 `b2d-intake` and P1 `b2d-discovery` stage skills with
-scenario tests.
+`b2d-orchestrator` skill, and the P0 `b2d-intake`, P1 `b2d-discovery`, and P2 `b2d-research`
+stage skills with scenario tests.
 
-Not implemented: P2–P7 stage skills, document templates beyond the workspace scaffold, and the
+Not implemented: P3–P7 stage skills, document templates beyond the workspace scaffold, and the
 full interactive workflow. Do not pretend they exist. If asked for a missing stage
 implementation, treat it as the next implementation stage and confirm scope first.

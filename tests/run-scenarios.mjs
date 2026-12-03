@@ -344,7 +344,7 @@ async function writeP1(workspace, scenario, now) {
     stage: "P1",
     version: 1,
     revisionOf: null,
-    status: "in_review",
+    status: "approved",
     inputs: [
       { path: "project.json", kind: "project_manifest" },
       { path: "internal/stages/P0-intake/v1/gate.json", kind: "approval" }
@@ -370,9 +370,9 @@ async function writeP1(workspace, scenario, now) {
     },
     approval: {
       required: true,
-      approvedBy: null,
-      approvedAt: null,
-      notes: null
+      approvedBy: "Synthetic test approver",
+      approvedAt: now,
+      notes: "Test fixture only; not a real client approval."
     },
     openIssues: scenario.profile.unknowns ?? scenario.unknowns,
     nextStage: "P2"
@@ -384,6 +384,372 @@ async function writeP1(workspace, scenario, now) {
     `> **Status:** DRAFT — for client review\n> **Version:** 1\n> **Based on:** P1 discovery v1\n> **Prepared:** ${now.slice(0, 10)}\n\n# Discovery Summary — ${scenario.businessName}\n\nPlease confirm the business model, offer, audience, positioning, website objectives, and open questions.\n`,
     "utf8"
   );
+}
+
+async function writeP2(workspace, scenario, projectId, now) {
+  const stageDir = path.join(workspace, "internal", "stages", "P2-research", "v1");
+  await mkdir(stageDir, { recursive: true });
+
+  const hasPhoto = scenario.assets.some((asset) =>
+    ["business_photo", "product_photo"].includes(asset.category)
+  );
+  const hasLogo = scenario.assets.some((asset) => asset.category === "logo");
+  const offer = scenario.profile.productsServices?.[0]?.name ?? null;
+  const audience = scenario.profile.targetAudience?.[0]?.segment ?? null;
+  const conversion = scenario.profile.primaryConversion ?? null;
+
+  const source = (type, reference, note = null) => ({ type, reference, accessedAt: now, note });
+  const findings = [];
+  const add = (finding) => {
+    findings.push({ id: `R-${String(findings.length + 1).padStart(3, "0")}`, ...finding });
+    return findings[findings.length - 1].id;
+  };
+
+  const offerId = offer
+    ? add({
+        dimension: "products_services",
+        finding: `The primary offer is ${offer}.`,
+        evidence_status: "observed",
+        source: source(
+          "interview",
+          "internal/stages/P1-discovery/v1/discovery-notes.md#offer",
+          "Client statement; not independently verified."
+        ),
+        confidence: "medium",
+        reasoning:
+          "The client named this offer during discovery. No independent menu or price source was supplied.",
+        design_implication:
+          "The offer should be understandable from the first screen, with supporting detail available nearby."
+      })
+    : add({
+        dimension: "products_services",
+        finding: "The primary offer is not yet known.",
+        evidence_status: "unknown",
+        source: source("unavailable", "No product or service information was supplied"),
+        confidence: "low",
+        reasoning: "Neither the client nor any supplied material identified a primary offer.",
+        design_implication: "Content structure cannot be decided until the offer is confirmed."
+      });
+
+  const audienceId = audience
+    ? add({
+        dimension: "audience_culture",
+        finding: `The client identifies ${audience} as a primary audience.`,
+        evidence_status: "observed",
+        source: source(
+          "interview",
+          "internal/stages/P1-discovery/v1/discovery-notes.md#audience",
+          "Client description; no audience research supplied."
+        ),
+        confidence: "medium",
+        reasoning:
+          "This is a client-stated segment. Its size, needs, and behaviour are not independently measured.",
+        design_implication:
+          "Content should address this segment's stated needs, while avoiding invented demographics."
+      })
+    : add({
+        dimension: "audience_culture",
+        finding: "No audience segment has been confirmed.",
+        evidence_status: "unknown",
+        source: source("unavailable", "No audience information was supplied"),
+        confidence: "low",
+        reasoning: "No client statement or independent source identifies an audience.",
+        design_implication: "Messaging and prioritisation must wait for a confirmed audience."
+      });
+
+  const experienceId = conversion
+    ? add({
+        dimension: "customer_experience",
+        finding: `The intended primary conversion is: ${conversion}.`,
+        evidence_status: "observed",
+        source: source(
+          "interview",
+          "internal/stages/P1-discovery/v1/discovery-notes.md#conversion",
+          "Client-stated objective."
+        ),
+        confidence: "medium",
+        reasoning:
+          "The client named this action, but no journey data or analytics confirms current behaviour.",
+        design_implication:
+          "The conversion path should be identifiable and reachable, without prescribing a specific component."
+      })
+    : add({
+        dimension: "customer_experience",
+        finding: "The intended primary conversion is not yet known.",
+        evidence_status: "unknown",
+        source: source("unavailable", "No conversion objective was supplied"),
+        confidence: "low",
+        reasoning: "Without a stated objective, the current and desired journeys cannot be compared.",
+        design_implication: "Journey decisions must wait for a confirmed objective."
+      });
+
+  const physicalId = hasPhoto
+    ? add({
+        dimension: "physical_environment",
+        finding:
+          "Supplied photographs show part of the physical environment, including the atmosphere the client chose to present.",
+        evidence_status: "observed",
+        source: source(
+          "supplied_asset",
+          "inputs/asset-inventory.json#business_photo",
+          "Only the framed contents of the supplied photographs are visible."
+        ),
+        confidence: "medium",
+        reasoning:
+          "The photographs are client-supplied and show selected views, not the whole premises or typical conditions.",
+        design_implication:
+          "The site can reflect the presented atmosphere, but should not claim features that were not photographed."
+      })
+    : add({
+        dimension: "physical_environment",
+        finding: "No physical environment evidence was supplied.",
+        evidence_status: "unknown",
+        source: source("unavailable", "No interior, exterior, or storefront photographs"),
+        confidence: "low",
+        reasoning: "Without photographs or a site description, the physical environment cannot be assessed.",
+        design_implication: "The physical setting cannot inform content or imagery yet."
+      });
+
+  const identityId = hasLogo
+    ? add({
+        dimension: "existing_visual_identity",
+        finding: "A logo file was supplied and is the only confirmed identity asset.",
+        evidence_status: "observed",
+        source: source(
+          "supplied_asset",
+          "inputs/asset-inventory.json#logo",
+          "The file exists; no brand guidelines were supplied."
+        ),
+        confidence: "high",
+        reasoning:
+          "The asset inventory records a copied logo file. Typography, colour usage, and guidelines remain unverified.",
+        design_implication:
+          "The logo must be preserved as supplied; broader identity decisions belong to a later stage."
+      })
+    : add({
+        dimension: "existing_visual_identity",
+        finding: "No logo or brand guideline file was supplied.",
+        evidence_status: "unknown",
+        source: source("unavailable", "No logo or identity asset in the inventory"),
+        confidence: "low",
+        reasoning: "The absence of a supplied file does not prove no identity exists elsewhere.",
+        design_implication: "Identity work must not assume an existing mark or invent one."
+      });
+
+  const marketId = add({
+    dimension: "market_competitors",
+    finding: "No competitor was researched because the fixtures supply no identifying details.",
+    evidence_status: "unknown",
+    source: source(
+      "unavailable",
+      "No competitor names, locations, or URLs were supplied",
+      "Fixture limitation, not a finding about the market."
+    ),
+    confidence: "low",
+    reasoning:
+      "Competitor research requires identifying information. Inventing comparables would violate the evidence policy.",
+    design_implication: "Positioning cannot be benchmarked against competitors yet."
+  });
+
+  const dimensionSummary = (summary, ids) => ({ summary, findingIds: ids });
+
+  const analysis = {
+    schemaVersion: "1.0.0",
+    projectId,
+    researchedAt: now,
+    executiveSummary: `${scenario.businessName} has a client-stated offer and audience, but independent market evidence is limited to supplied materials. Competitor research was not possible without identifying details, so conclusions remain provisional.`,
+    dimensions: {
+      physical_environment: dimensionSummary(
+        hasPhoto ? "Partially observed through supplied photographs." : null,
+        [physicalId]
+      ),
+      products_services: dimensionSummary(offer ? `Primary offer: ${offer}.` : null, [offerId]),
+      customer_experience: dimensionSummary(
+        conversion ? `Intended conversion: ${conversion}.` : null,
+        [experienceId]
+      ),
+      existing_visual_identity: dimensionSummary(
+        hasLogo ? "A logo file was supplied; other identity elements are unverified." : null,
+        [identityId]
+      ),
+      market_competitors: dimensionSummary(null, [marketId]),
+      audience_culture: dimensionSummary(
+        audience ? `Client-stated audience: ${audience}.` : null,
+        [audienceId]
+      )
+    },
+    findings,
+    unknownInformation: [
+      {
+        dimension: "market_competitors",
+        item: "Competitor set, positioning, and pricing",
+        impact: "Differentiation cannot be evidence-based yet."
+      },
+      {
+        dimension: "audience_culture",
+        item: "Audience size, behaviour, and needs beyond the client statement",
+        impact: "Messaging priorities remain provisional."
+      }
+    ],
+    opportunities: [
+      {
+        opportunity: "Make the confirmed offer and audience immediately legible.",
+        findingIds: [offerId, audienceId],
+        designImplication:
+          "Information architecture should answer what is offered and for whom before secondary detail."
+      },
+      {
+        opportunity: "Clarify the single intended conversion path.",
+        findingIds: [experienceId, offerId],
+        designImplication:
+          "The conversion action should be reachable from the pages where the decision is made."
+      }
+    ],
+    designConstraints: [
+      {
+        constraint: "Do not assume competitor positioning.",
+        findingIds: [marketId],
+        reason: "No competitor identifiers were supplied, so comparisons would be fabricated."
+      },
+      {
+        constraint: "Do not invent brand identity elements.",
+        findingIds: [identityId],
+        reason: hasLogo
+          ? "Only a logo file exists; no guidelines confirm typography or colour rules."
+          : "No identity asset was supplied."
+      }
+    ],
+    limitations: [
+      "Fixture data is synthetic and represents no real client.",
+      "No competitor identifiers were available, so market research was not performed.",
+      "No analytics, reviews, or independent audience data were supplied.",
+      "Source access dates reflect fixture generation, not live retrieval."
+    ]
+  };
+
+  await writeFile(
+    path.join(workspace, "research", "business_analysis.json"),
+    `${JSON.stringify(analysis, null, 2)}\n`,
+    "utf8"
+  );
+
+  await writeFile(
+    path.join(workspace, "research", "research-report.md"),
+    `# Business Research — ${scenario.businessName}
+
+## Executive summary
+${analysis.executiveSummary}
+
+## Business observations
+- Physical environment: ${analysis.dimensions.physical_environment.summary ?? "Unknown"}
+- Products and services: ${analysis.dimensions.products_services.summary ?? "Unknown"}
+- Customer experience: ${analysis.dimensions.customer_experience.summary ?? "Unknown"}
+- Existing visual identity: ${analysis.dimensions.existing_visual_identity.summary ?? "Unknown"}
+- Market and competitors: Unknown; no comparable was supplied.
+- Audience and culture: ${analysis.dimensions.audience_culture.summary ?? "Unknown"}
+
+## Evidence-backed findings
+${findings
+  .map(
+    (item) =>
+      `- **${item.id}** (${item.dimension}, ${item.evidence_status}, confidence ${item.confidence}): ${item.finding}`
+  )
+  .join("\n")}
+
+## Unknown information
+${analysis.unknownInformation.map((item) => `- ${item.dimension}: ${item.item} — ${item.impact}`).join("\n")}
+
+## Business opportunities
+${analysis.opportunities.map((item) => `- ${item.opportunity} (${item.findingIds.join(", ")})`).join("\n")}
+
+## Design constraints
+${analysis.designConstraints.map((item) => `- ${item.constraint} (${item.findingIds.join(", ")})`).join("\n")}
+
+## Research limitations
+${analysis.limitations.map((item) => `- ${item}`).join("\n")}
+`,
+    "utf8"
+  );
+
+  await writeFile(
+    path.join(stageDir, "research-plan.md"),
+    `# Research Plan — ${scenario.businessName}\n\nQuestions are tied to content and conversion decisions. Sources: supplied assets, P1 discovery notes, and (where identifiers exist) public competitor sites. No competitor identifiers were supplied in this fixture.\n`,
+    "utf8"
+  );
+  await writeFile(
+    path.join(stageDir, "source-inventory.md"),
+    `# Source Inventory — ${scenario.businessName}\n\n| Source | Reference | Accessed | Reliability | Use |\n| --- | --- | --- | --- | --- |\n| P1 interview notes | internal/stages/P1-discovery/v1/discovery-notes.md | ${now} | Client statement | Offer, audience, conversion |\n| Supplied assets | inputs/asset-inventory.json | ${now} | Client-supplied | Physical and identity observations |\n`,
+    "utf8"
+  );
+  await writeFile(
+    path.join(stageDir, "research-log.md"),
+    `# Research Log — ${scenario.businessName}\n\n- Reviewed P1 notes and supplied assets.\n- No competitor identifiers were available; competitor research skipped.\n- No contradictions were found between sources.\n`,
+    "utf8"
+  );
+  await writeFile(
+    path.join(stageDir, "competitor-analysis.md"),
+    `# Competitor Analysis — ${scenario.businessName}\n\nNo competitors were researched because no names, locations, or URLs were supplied. Recording the gap rather than inventing comparables.\n`,
+    "utf8"
+  );
+  await writeFile(
+    path.join(stageDir, "market-and-audience.md"),
+    `# Market and Audience — ${scenario.businessName}\n\nAudience is limited to the client-stated segment. No independent demand, geographic, or cultural data was supplied, so those conclusions are withheld.\n`,
+    "utf8"
+  );
+
+  const gate = {
+    schemaVersion: "1.0.0",
+    stage: "P2",
+    version: 1,
+    revisionOf: null,
+    status: "in_review",
+    inputs: [
+      { path: "project.json", kind: "project_manifest" },
+      { path: "internal/stages/P1-discovery/v1/gate.json", kind: "approval" },
+      { path: "research/client_profile.json", kind: "research_source" },
+      { path: "research/business_profile.json", kind: "research_source" }
+    ],
+    outputs: [
+      { path: "research/business_analysis.json", audience: "internal" },
+      { path: "research/research-report.md", audience: "internal" },
+      { path: "internal/stages/P2-research/v1/research-plan.md", audience: "internal" },
+      { path: "internal/stages/P2-research/v1/source-inventory.md", audience: "internal" },
+      { path: "internal/stages/P2-research/v1/research-log.md", audience: "internal" },
+      { path: "internal/stages/P2-research/v1/competitor-analysis.md", audience: "internal" },
+      { path: "internal/stages/P2-research/v1/market-and-audience.md", audience: "internal" },
+      { path: "client/brief/research-summary.md", audience: "client" }
+    ],
+    validation: {
+      passed: true,
+      validatedAt: now,
+      validatedBy: "scenario test fixture",
+      checks: [
+        { id: "schema", status: "pass" },
+        { id: "sources-have-access-dates", status: "pass" },
+        { id: "evidence-status-honest", status: "pass" },
+        { id: "no-fabricated-competitors", status: "pass" },
+        { id: "no-premature-design-decisions", status: "pass" },
+        { id: "dimensions-addressed-or-unknown", status: "pass" }
+      ]
+    },
+    approval: {
+      required: true,
+      approvedBy: null,
+      approvedAt: null,
+      notes: null
+    },
+    openIssues: analysis.unknownInformation.map((item) => item.item),
+    nextStage: "P3"
+  };
+  await writeFile(path.join(stageDir, "gate.json"), `${JSON.stringify(gate, null, 2)}\n`, "utf8");
+
+  await writeFile(
+    path.join(workspace, "client", "brief", "research-summary.md"),
+    `> **Status:** DRAFT — for client review\n> **Version:** 1\n> **Based on:** P2 research v1\n> **Prepared:** ${now.slice(0, 10)}\n\n# Research Summary — ${scenario.businessName}\n\nThis summary contains only sourced findings. Competitor and audience research were limited by the information supplied; the full report records those limitations.\n`,
+    "utf8"
+  );
+
+  return analysis;
 }
 
 async function runScenario(scenario) {
@@ -484,11 +850,12 @@ async function runScenario(scenario) {
 
   await writeP0(workspace, scenario, projectId, now);
   await writeP1(workspace, scenario, now);
+  const analysis = await writeP2(workspace, scenario, projectId, now);
 
   const projectFile = path.join(workspace, "project.json");
   const project = await readJson(projectFile);
   project.updatedAt = now;
-  project.currentStage = "P1";
+  project.currentStage = "P2";
   project.stages.P0 = {
     status: "approved",
     currentVersion: 1,
@@ -497,6 +864,13 @@ async function runScenario(scenario) {
     approvedAt: now
   };
   project.stages.P1 = {
+    status: "approved",
+    currentVersion: 1,
+    approvedVersion: 1,
+    startedAt: now,
+    approvedAt: now
+  };
+  project.stages.P2 = {
     status: "in_review",
     currentVersion: 1,
     approvedVersion: 0,
@@ -593,6 +967,64 @@ async function runScenario(scenario) {
     business.unknowns.length > 0,
     `${scenario.id}: business profile should record at least one unknown`
   );
+
+  const analysisFile = await readJson(path.join(workspace, "research", "business_analysis.json"));
+  assert(analysisFile.projectId === projectId, `${scenario.id}: analysis projectId mismatch`);
+  const dimensionIds = [
+    "physical_environment",
+    "products_services",
+    "customer_experience",
+    "existing_visual_identity",
+    "market_competitors",
+    "audience_culture"
+  ];
+  for (const dimension of dimensionIds) {
+    assert(
+      analysisFile.dimensions[dimension],
+      `${scenario.id}: analysis is missing dimension ${dimension}`
+    );
+  }
+  const findingIds = new Set(analysisFile.findings.map((item) => item.id));
+  assert(findingIds.size === analysisFile.findings.length, `${scenario.id}: duplicate finding IDs`);
+  for (const finding of analysisFile.findings) {
+    assert(
+      ["verified", "observed", "inferred", "unknown"].includes(finding.evidence_status),
+      `${scenario.id}: invalid evidence status for ${finding.id}`
+    );
+    assert(
+      ["high", "medium", "low"].includes(finding.confidence),
+      `${scenario.id}: invalid confidence for ${finding.id}`
+    );
+    assert(finding.source?.accessedAt, `${scenario.id}: ${finding.id} has no source access date`);
+    assert(
+      !("color" in finding) && !("font" in finding) && !("layout" in finding),
+      `${scenario.id}: ${finding.id} prematurely selects design attributes`
+    );
+  }
+  const referenced = [
+    ...Object.values(analysisFile.dimensions).flatMap((item) => item.findingIds),
+    ...analysisFile.opportunities.flatMap((item) => item.findingIds),
+    ...analysisFile.designConstraints.flatMap((item) => item.findingIds)
+  ];
+  for (const id of referenced) {
+    assert(findingIds.has(id), `${scenario.id}: unknown finding referenced: ${id}`);
+  }
+  assert(
+    analysisFile.limitations.length > 0,
+    `${scenario.id}: analysis must record its limitations`
+  );
+  assert(
+    analysisFile.findings.some((item) => item.dimension === "market_competitors"),
+    `${scenario.id}: market dimension must be recorded even when unknown`
+  );
+  const marketFinding = analysisFile.findings.find(
+    (item) => item.dimension === "market_competitors"
+  );
+  assert(
+    marketFinding.evidence_status === "unknown",
+    `${scenario.id}: competitor finding must stay unknown without identifiers`
+  );
+  assert(analysis.limitations.length > 0, `${scenario.id}: P2 fixture returned no limitations`);
 
   console.log(`PASS ${scenario.id} (${scenario.businessName})`);
   if (!KEEP) await rm(tmpRoot, { recursive: true, force: true });

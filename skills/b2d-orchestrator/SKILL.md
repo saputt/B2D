@@ -148,7 +148,7 @@ Never say a stage is approved unless its approved gate exists and has valid appr
 5. Load the stage skill if installed:
    - P0: `b2d-intake`
    - P1: `b2d-discovery`
-   - P2: `b2d-p2-research`
+   - P2: `b2d-research`
    - P3: `b2d-p3-brand`
    - P4: `b2d-p4-art-direction`
    - P5: `b2d-p5-ux-ia`

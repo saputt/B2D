@@ -377,6 +377,8 @@ P2 requires the approved P1 gate, the synthesis, and a list of research question
 
 | Output | Audience | Minimum content |
 | --- | --- | --- |
+| `research/business_analysis.json` | internal | Six-dimension analysis, sourced findings, unknowns, opportunities, constraints, limits |
+| `research/research-report.md` | internal | Readable research report with the seven required sections |
 | `internal/stages/P2-research/v<N>/research-plan.md` | internal | Questions, sources, limits |
 | `internal/stages/P2-research/v<N>/source-inventory.md` | internal | Source, date, reliability, use |
 | `internal/stages/P2-research/v<N>/research-log.md` | internal | Checks, results, contradictions |
@@ -388,6 +390,7 @@ P2 requires the approved P1 gate, the synthesis, and a list of research question
 **Validation requirements**
 
 - Every external claim has a source and access date.
+- `research/business_analysis.json` validates against its schema and covers all six dimensions.
 - Unavailable or paywalled sources are marked unavailable, not guessed.
 - No fabricated reviews, ratings, rankings, traffic figures, or competitor claims.
 - Competitor analysis does not recommend copying protected material.

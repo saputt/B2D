@@ -1,0 +1,192 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://b2d.local/schemas/business-analysis.schema.json",
+  "title": "B2D Business Analysis",
+  "description": "Structured P2 research record across six business dimensions. Every important finding carries an evidence status, source, confidence, reasoning, and design implication. Analysis must not select colors, fonts, layouts, or components.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "projectId",
+    "researchedAt",
+    "executiveSummary",
+    "dimensions",
+    "findings",
+    "unknownInformation",
+    "opportunities",
+    "designConstraints",
+    "limitations"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "projectId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "researchedAt": { "$ref": "#/definitions/isoDateTime" },
+    "executiveSummary": { "type": "string", "minLength": 1 },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "physical_environment",
+        "products_services",
+        "customer_experience",
+        "existing_visual_identity",
+        "market_competitors",
+        "audience_culture"
+      ],
+      "properties": {
+        "physical_environment": { "$ref": "#/definitions/dimensionSummary" },
+        "products_services": { "$ref": "#/definitions/dimensionSummary" },
+        "customer_experience": { "$ref": "#/definitions/dimensionSummary" },
+        "existing_visual_identity": { "$ref": "#/definitions/dimensionSummary" },
+        "market_competitors": { "$ref": "#/definitions/dimensionSummary" },
+        "audience_culture": { "$ref": "#/definitions/dimensionSummary" }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/finding" }
+    },
+    "unknownInformation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["dimension", "item", "impact"],
+        "properties": {
+          "dimension": { "$ref": "#/definitions/dimensionId" },
+          "item": { "type": "string", "minLength": 1 },
+          "impact": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "opportunities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["opportunity", "findingIds", "designImplication"],
+        "properties": {
+          "opportunity": { "type": "string", "minLength": 1 },
+          "findingIds": {
+            "type": "array",
+            "items": { "$ref": "#/definitions/findingId" }
+          },
+          "designImplication": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "designConstraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["constraint", "findingIds", "reason"],
+        "properties": {
+          "constraint": { "type": "string", "minLength": 1 },
+          "findingIds": {
+            "type": "array",
+            "items": { "$ref": "#/definitions/findingId" }
+          },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "definitions": {
+    "isoDateTime": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "dimensionId": {
+      "type": "string",
+      "enum": [
+        "physical_environment",
+        "products_services",
+        "customer_experience",
+        "existing_visual_identity",
+        "market_competitors",
+        "audience_culture"
+      ]
+    },
+    "findingId": {
+      "type": "string",
+      "pattern": "^R-[0-9]{3,}$"
+    },
+    "dimensionSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "findingIds"],
+      "properties": {
+        "summary": { "type": ["string", "null"] },
+        "findingIds": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/findingId" }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "reference", "accessedAt"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "client_document",
+            "supplied_asset",
+            "website",
+            "social_media",
+            "public_profile",
+            "competitor_website",
+            "interview",
+            "observation",
+            "third_party",
+            "analytics",
+            "unavailable",
+            "other"
+          ]
+        },
+        "reference": { "type": "string", "minLength": 1 },
+        "accessedAt": { "$ref": "#/definitions/isoDateTime" },
+        "note": { "type": ["string", "null"] }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "dimension",
+        "finding",
+        "evidence_status",
+        "source",
+        "confidence",
+        "reasoning",
+        "design_implication"
+      ],
+      "properties": {
+        "id": { "$ref": "#/definitions/findingId" },
+        "dimension": { "$ref": "#/definitions/dimensionId" },
+        "finding": { "type": "string", "minLength": 1 },
+        "evidence_status": {
+          "type": "string",
+          "enum": ["verified", "observed", "inferred", "unknown"]
+        },
+        "source": { "$ref": "#/definitions/source" },
+        "confidence": {
+          "type": "string",
+          "enum": ["high", "medium", "low"]
+        },
+        "reasoning": { "type": "string", "minLength": 1 },
+        "design_implication": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

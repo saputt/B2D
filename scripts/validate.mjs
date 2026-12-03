@@ -53,7 +53,8 @@ const SCHEMA_NAMES = [
   "stage-gate",
   "client-profile",
   "asset-inventory",
-  "business-profile"
+  "business-profile",
+  "business-analysis"
 ];
 
 async function buildValidator() {
@@ -68,7 +69,8 @@ async function buildValidator() {
     gate: ajv.getSchema("https://b2d.local/schemas/stage-gate.schema.json"),
     clientProfile: ajv.getSchema("https://b2d.local/schemas/client-profile.schema.json"),
     assetInventory: ajv.getSchema("https://b2d.local/schemas/asset-inventory.schema.json"),
-    businessProfile: ajv.getSchema("https://b2d.local/schemas/business-profile.schema.json")
+    businessProfile: ajv.getSchema("https://b2d.local/schemas/business-profile.schema.json"),
+    businessAnalysis: ajv.getSchema("https://b2d.local/schemas/business-analysis.schema.json")
   };
 }
 
@@ -139,7 +141,8 @@ async function validateWorkspace(workspace, validators) {
   const optionalProfiles = [
     ["research/client_profile.json", validators.clientProfile, "client_profile.json"],
     ["inputs/asset-inventory.json", validators.assetInventory, "asset-inventory.json"],
-    ["research/business_profile.json", validators.businessProfile, "business_profile.json"]
+    ["research/business_profile.json", validators.businessProfile, "business_profile.json"],
+    ["research/business_analysis.json", validators.businessAnalysis, "business_analysis.json"]
   ];
   for (const [relativePath, validator, label] of optionalProfiles) {
     const file = path.join(workspace, relativePath);

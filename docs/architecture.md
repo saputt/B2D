@@ -37,8 +37,8 @@ Architectural constraints:
 ### Layer 1: OpenCode interface
 
 - `.opencode/commands/b2d.md` is the versioned source of the thin router invoked as `/b2d`.
-- `skills/` holds reusable skills: `b2d-orchestrator`, `b2d-intake` (P0), and
-  `b2d-discovery` (P1).
+- `skills/` holds reusable skills: `b2d-orchestrator`, `b2d-intake` (P0),
+  `b2d-discovery` (P1), and `b2d-research` (P2).
 - `scripts/install-global.mjs` copies the command to `~/.config/opencode/commands/b2d.md`
   and registers `~/Developer/business-to-design/skills` in the global config.
 - `AGENTS.md` is auto-discovered project instruction.
@@ -174,8 +174,8 @@ safety net.
 `scripts/validate.mjs` combines schema and cross-file checks:
 
 - Schema validation: `project.json`, `findings.json`, every `gate.json`,
-  `research/client_profile.json`, `inputs/asset-inventory.json`, and
-  `research/business_profile.json`.
+  `research/client_profile.json`, `inputs/asset-inventory.json`,
+  `research/business_profile.json`, and `research/business_analysis.json`.
 - Referential checks: findings `projectId` matches project; gate stage/version matches path.
 - Approval checks: approved gates must have passed validation and approval fields.
 - Output checks: declared outputs exist, do not escape the workspace, and match their audience
@@ -248,7 +248,7 @@ and keeps client workspaces portable.
 
 Future implementation stages should add:
 
-- `skills/b2d-p2-research/` … `skills/b2d-p7-build-qa/` — remaining stage instructions.
+- `skills/b2d-p3-brand/` … `skills/b2d-p7-build-qa/` — remaining stage instructions.
 - Stage document templates under `core/templates/stages/`.
 - A stage-version helper that creates `v<N>/gate.json` safely.
 - A client-facing redaction checklist generator.
