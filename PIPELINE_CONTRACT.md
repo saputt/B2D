@@ -39,6 +39,8 @@ live at any path outside the framework tree. A workspace contains:
 ├── client/                      # curated client-facing material
 ├── inputs/                      # internal intake brief, assets, inventory
 ├── research/                    # internal structured profiles and discovery report
+├── strategy/                    # internal brand interpretation and messaging platform
+├── design/                      # internal art direction concepts and selection
 ├── internal/
 │   ├── findings.json            # evidence register
 │   ├── sources/                 # supplied and captured source material
@@ -141,7 +143,7 @@ Every output has exactly one audience:
 
 | Audience | Location | Sharing |
 | --- | --- | --- |
-| `internal` | `internal/`, `inputs/`, `research/` | Never shared directly. |
+| `internal` | `internal/`, `inputs/`, `research/`, `strategy/`, `design/` | Never shared directly. |
 | `client` | `client/` | Client-safe only after approval or when clearly marked draft. |
 | `deliverable` | `deliverables/` | Final output, released only when approved. |
 
@@ -451,6 +453,8 @@ P3 requires the approved P2 gate, the evidence register, and a clear separation 
 
 | Output | Audience | Minimum content |
 | --- | --- | --- |
+| `strategy/brand_interpretation.json` | internal | Structured essence, personality, perception, positioning, identities, opportunities, constraints |
+| `strategy/brand-strategy.md` | internal | Evidence base, interpretation, positioning, voice, visual opportunities and constraints |
 | `internal/stages/P3-brand/v<N>/brand-interpretation.md` | internal | Evidence-based positioning and personality |
 | `internal/stages/P3-brand/v<N>/messaging-platform.md` | internal | Audience, promise, hierarchy, voice |
 | `internal/stages/P3-brand/v<N>/visual-audit.md` | internal | Current cues, assets, constraints, licensing |
@@ -460,6 +464,7 @@ P3 requires the approved P2 gate, the evidence register, and a clear separation 
 **Validation requirements**
 
 - Every brand attribute links to a finding or is explicitly `inferred`.
+- `strategy/brand_interpretation.json` validates and references only existing research findings.
 - Current and desired brand are separated.
 - No invented values, history, awards, or proof.
 - Claims that cannot be substantiated are marked prohibited for content.
@@ -517,6 +522,8 @@ P4 requires the approved P3 gate, the brand interpretation, and the messaging pl
 
 | Output | Audience | Minimum content |
 | --- | --- | --- |
+| `design/art-direction.json` | internal | Three concepts, references, recommendation, pending/human decision |
+| `design/art-direction-proposal.md` | internal | Readable concept proposal, comparison, recommendation, open questions |
 | `internal/stages/P4-art-direction/v<N>/direction-options.md` | internal | Alternatives and trade-offs |
 | `internal/stages/P4-art-direction/v<N>/art-direction.md` | internal | Recommended direction and rules |
 | `internal/stages/P4-art-direction/v<N>/moodboard.md` | internal | References, credits, rationale |
@@ -527,6 +534,7 @@ P4 requires the approved P3 gate, the brand interpretation, and the messaging pl
 **Validation requirements**
 
 - At least two genuinely distinct directions are documented, or a single direction is explicitly justified.
+- `design/art-direction.json` validates, contains three distinct concepts, and references only existing research findings.
 - Every direction links back to brand and audience evidence.
 - Accessibility implications are considered.
 - Asset licences and credits are recorded.

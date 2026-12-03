@@ -8,7 +8,7 @@ The framework is operated through [OpenCode](https://opencode.ai) and is designe
 client production work, not a design experiment.
 
 > **Status: foundation.** The repository structure, contracts, schemas, workspace
-> scaffolding, global `/b2d` command, orchestrator, and P0–P2 stage skills exist. P3–P7 stage
+> scaffolding, global `/b2d` command, orchestrator, and P0–P4 stage skills exist. P5–P7 stage
 > skills and the full interactive workflow are intentionally not implemented yet.
 
 ## Why B2D exists
@@ -57,10 +57,12 @@ B2D/
 │   ├── b2d-orchestrator/         # Global routing skill loaded by /b2d
 │   ├── b2d-intake/               # P0 intake procedure
 │   ├── b2d-discovery/            # P1 discovery procedure
-│   └── b2d-research/             # P2 business research procedure
+│   ├── b2d-research/             # P2 business research procedure
+│   ├── b2d-brand-interpretation/ # P3 brand interpretation procedure
+│   └── b2d-art-direction/        # P4 art direction procedure
 ├── projects/                     # Client workspaces (Git-ignored)
 ├── core/
-│   ├── schemas/                  # JSON Schemas (project, findings, gate, profiles, assets)
+│   ├── schemas/                  # JSON Schemas (project, findings, gates, profiles, research, strategy, design)
 │   └── templates/
 │       └── client-workspace/     # Scaffold copied into each client workspace
 ├── docs/
@@ -130,13 +132,19 @@ to the checkout, or set `B2D_SKILLS_PATH` to its skills directory before running
 │   ├── discovery-report.md       # Written during P1
 │   ├── business_analysis.json    # Written during P2
 │   └── research-report.md        # Written during P2
+├── strategy/                     # Internal brand strategy
+│   ├── brand_interpretation.json # Written during P3
+│   └── brand-strategy.md         # Written during P3
+├── design/                       # Internal art direction
+│   ├── art-direction.json        # Written during P4
+│   └── art-direction-proposal.md # Written during P4
 ├── internal/                     # Freelancer-only
 │   ├── findings.json             # Structured evidence findings
 │   ├── sources/                  # Supplied and captured source material
 │   ├── stages/
 │   │   ├── P0-intake/v1/         # created when P0 starts
 │   │   ├── P1-discovery/v1/      # created when P1 starts
-│   │   └── ...                   # P2–P7
+│   │   └── ...                   # P5–P7
 │   └── approvals/
 ├── client/                       # Approved or clearly labelled client-facing docs
 │   ├── brief/
@@ -168,8 +176,10 @@ The validator checks:
 - `project.json` against the project schema;
 - `internal/findings.json` against the finding schema;
 - `research/client_profile.json`, `inputs/asset-inventory.json`,
-  `research/business_profile.json`, and `research/business_analysis.json` against their schemas
+  `research/business_profile.json`, `research/business_analysis.json`,
+  `strategy/brand_interpretation.json`, and `design/art-direction.json` against their schemas
   when present;
+- brand and art-direction finding references resolve to existing research findings;
 - every `internal/stages/*/v*/gate.json` against the stage-gate schema;
 - gate stage/version consistency, approval completeness, output existence, output audience
   placement, and `currentStage` sequencing.

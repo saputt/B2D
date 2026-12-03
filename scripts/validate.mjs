@@ -54,7 +54,9 @@ const SCHEMA_NAMES = [
   "client-profile",
   "asset-inventory",
   "business-profile",
-  "business-analysis"
+  "business-analysis",
+  "brand-interpretation",
+  "art-direction"
 ];
 
 async function buildValidator() {
@@ -70,7 +72,11 @@ async function buildValidator() {
     clientProfile: ajv.getSchema("https://b2d.local/schemas/client-profile.schema.json"),
     assetInventory: ajv.getSchema("https://b2d.local/schemas/asset-inventory.schema.json"),
     businessProfile: ajv.getSchema("https://b2d.local/schemas/business-profile.schema.json"),
-    businessAnalysis: ajv.getSchema("https://b2d.local/schemas/business-analysis.schema.json")
+    businessAnalysis: ajv.getSchema("https://b2d.local/schemas/business-analysis.schema.json"),
+    brandInterpretation: ajv.getSchema(
+      "https://b2d.local/schemas/brand-interpretation.schema.json"
+    ),
+    artDirection: ajv.getSchema("https://b2d.local/schemas/art-direction.schema.json")
   };
 }
 
@@ -142,7 +148,13 @@ async function validateWorkspace(workspace, validators) {
     ["research/client_profile.json", validators.clientProfile, "client_profile.json"],
     ["inputs/asset-inventory.json", validators.assetInventory, "asset-inventory.json"],
     ["research/business_profile.json", validators.businessProfile, "business_profile.json"],
-    ["research/business_analysis.json", validators.businessAnalysis, "business_analysis.json"]
+    ["research/business_analysis.json", validators.businessAnalysis, "business_analysis.json"],
+    [
+      "strategy/brand_interpretation.json",
+      validators.brandInterpretation,
+      "brand_interpretation.json"
+    ],
+    ["design/art-direction.json", validators.artDirection, "art-direction.json"]
   ];
   for (const [relativePath, validator, label] of optionalProfiles) {
     const file = path.join(workspace, relativePath);
@@ -158,6 +170,41 @@ async function validateWorkspace(workspace, validators) {
       }
     } catch (error) {
       errors.push(`${label} is not valid JSON: ${error.message}`);
+    }
+  }
+
+  const analysisPath = path.join(workspace, "research", "business_analysis.json");
+  if (await pathExists(analysisPath)) {
+    const analysis = await readJson(analysisPath);
+    const knownFindingIds = new Set((analysis.findings ?? []).map((item) => item.id));
+    const collectRefs = (value, refs) => {
+      if (Array.isArray(value)) {
+        for (const item of value) collectRefs(item, refs);
+        return;
+      }
+      if (!value || typeof value !== "object") return;
+      for (const [key, item] of Object.entries(value)) {
+        if (key === "findingIds" || key === "businessEvidence") {
+          if (Array.isArray(item)) refs.push(...item.filter((id) => typeof id === "string"));
+        } else {
+          collectRefs(item, refs);
+        }
+      }
+    };
+
+    for (const relativePath of [
+      "strategy/brand_interpretation.json",
+      "design/art-direction.json"
+    ]) {
+      const file = path.join(workspace, relativePath);
+      if (!(await pathExists(file))) continue;
+      const refs = [];
+      collectRefs(await readJson(file), refs);
+      for (const id of refs) {
+        if (!knownFindingIds.has(id)) {
+          errors.push(`${relativePath}: references unknown research finding ${id}`);
+        }
+      }
     }
   }
 
@@ -262,13 +309,13 @@ async function validateWorkspace(workspace, validators) {
           errors.push(`${stageId} v${version}: output does not exist: ${output.path}`);
         }
         const relative = path.relative(workspace, resolved).split(path.sep).join("/");
-        const internalPrefixes = ["internal/", "inputs/", "research/"];
+        const internalPrefixes = ["internal/", "inputs/", "research/", "strategy/", "design/"];
         if (
           output.audience === "internal" &&
           !internalPrefixes.some((prefix) => relative.startsWith(prefix))
         ) {
           errors.push(
-            `${stageId} v${version}: internal output is outside internal/, inputs/, or research/: ${output.path}`
+            `${stageId} v${version}: internal output is outside internal/, inputs/, research/, strategy/, or design/: ${output.path}`
           );
         }
         if (output.audience === "client" && !relative.startsWith("client/")) {

@@ -51,13 +51,21 @@ npm run new-client -- acme-studio "Acme Studio"
 4. Run `/b2d` from any directory and choose the project, or name the slug/path explicitly.
 
 `/b2d new` loads the `b2d-intake` skill for P0. After P0 is approved, `/b2d continue`
-loads `b2d-discovery` for P1, then `b2d-research` for P2. The skills write structured profiles
-under `research/`, intake material under `inputs/`, and the contract's stage records under
-`internal/stages/`. No stage skill approves its own gate or starts the next stage.
+loads `b2d-discovery` for P1, `b2d-research` for P2, `b2d-brand-interpretation` for P3, and
+`b2d-art-direction` for P4. The skills write structured profiles under `research/`, strategy
+under `strategy/`, art direction under `design/`, intake material under `inputs/`, and the
+contract's stage records under `internal/stages/`. No stage skill approves its own gate or
+starts the next stage.
 
 P2 research records findings in `research/business_analysis.json` and a readable
 `research/research-report.md`. It may identify business opportunities and design constraints,
 but it must not choose colors, fonts, layouts, or components.
+
+P3 brand interpretation records `strategy/brand_interpretation.json` and
+`strategy/brand-strategy.md`, keeping existing identity, client-desired identity, and the B2D
+proposal separate. P4 art direction records three distinct concepts in
+`design/art-direction.json` and `design/art-direction-proposal.md`, recommends one, and stops
+for human selection. P4 defines direction only; exact tokens and component styles remain P6.
 
 The workspace starts at P0 with empty stage directories and no approved gate. Create the
 stage's `v1/` directory when the stage starts, not before.
@@ -291,7 +299,7 @@ node scripts/asset-add.mjs projects/acme-studio ./logo.png \
 node scripts/interview-plan.mjs --category cafe \
   --known business_model,products_services
 
-# Run the P0/P1 scenario tests
+# Run the P0–P4 scenario tests
 npm run test:scenarios
 
 # Reinstall the global command and skills registration

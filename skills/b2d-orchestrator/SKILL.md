@@ -149,8 +149,8 @@ Never say a stage is approved unless its approved gate exists and has valid appr
    - P0: `b2d-intake`
    - P1: `b2d-discovery`
    - P2: `b2d-research`
-   - P3: `b2d-p3-brand`
-   - P4: `b2d-p4-art-direction`
+   - P3: `b2d-brand-interpretation`
+   - P4: `b2d-art-direction`
    - P5: `b2d-p5-ux-ia`
    - P6: `b2d-p6-design-system`
    - P7: `b2d-p7-build-qa`

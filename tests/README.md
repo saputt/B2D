@@ -1,7 +1,8 @@
 # Scenario Tests
 
-These fixtures exercise the P0 intake, P1 discovery, and P2 research outputs, schemas, and
-adaptive interview planner without contacting a real client.
+These fixtures exercise the P0 intake, P1 discovery, P2 research, P3 brand interpretation, and
+P4 art direction outputs, schemas, and adaptive interview planner without contacting a real
+client.
 
 ```bash
 npm run test:scenarios
@@ -9,8 +10,8 @@ npm run test:scenarios -- --keep   # keep generated workspaces for inspection
 ```
 
 Each scenario creates a temporary workspace, imports its supplied assets through
-`scripts/asset-add.mjs`, writes valid P0/P1/P2 outputs and gates, and runs `scripts/validate.mjs`.
-The P0 and P1 gates in a fixture are approved by a clearly labelled synthetic approver solely so
+`scripts/asset-add.mjs`, writes valid P0–P4 outputs and gates, and runs `scripts/validate.mjs`.
+The P0–P3 gates in a fixture are approved by a clearly labelled synthetic approver solely so
 later stages can be validated. They are not real approvals and must never be copied into client
 work.
 
@@ -18,6 +19,14 @@ For P2 the runner also checks that all six dimensions are present, that evidence
 confidence stay separate and valid, that every finding has a source access date, that
 `market_competitors` remains `unknown` when no competitor identifiers exist, that referenced
 finding IDs resolve, and that findings do not contain premature colour, font, or layout choices.
+
+For P3 it checks that existing, client-desired, and B2D-proposed identity remain separate, that
+desired perception declares its source, that prohibited claims are recorded, and that every
+brand reference resolves to a research finding.
+
+For P4 it checks that exactly three concepts exist, that names and theses are distinct, that each
+concept has all ten required elements plus trade-offs, that references carry licence and
+copying-risk notes, and that the decision remains `pending` with no approver until a human acts.
 
 ## Scenarios
 

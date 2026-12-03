@@ -22,6 +22,8 @@ Read these from the framework root recorded in `project.json` (or `B2D_HOME` if 
 - Stage work belongs in `internal/stages/<stage>/v<N>/`.
 - `inputs/` holds the intake brief, asset inventory, and original supplied files; it is internal only.
 - `research/` holds structured client and business profiles; it is internal only.
+- `strategy/` holds the brand interpretation and messaging platform; it is internal only.
+- `design/` holds art direction concepts and the selected direction; it is internal only.
 - Client-facing material belongs in `client/`.
 - Final outputs belong in `deliverables/`.
 - Approved stage versions remain in their stage directory; `archive/` holds retired material kept for audit.

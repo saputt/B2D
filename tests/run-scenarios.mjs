@@ -702,7 +702,7 @@ ${analysis.limitations.map((item) => `- ${item}`).join("\n")}
     stage: "P2",
     version: 1,
     revisionOf: null,
-    status: "in_review",
+    status: "approved",
     inputs: [
       { path: "project.json", kind: "project_manifest" },
       { path: "internal/stages/P1-discovery/v1/gate.json", kind: "approval" },
@@ -734,9 +734,9 @@ ${analysis.limitations.map((item) => `- ${item}`).join("\n")}
     },
     approval: {
       required: true,
-      approvedBy: null,
-      approvedAt: null,
-      notes: null
+      approvedBy: "Synthetic test approver",
+      approvedAt: now,
+      notes: "Test fixture only; not a real client approval."
     },
     openIssues: analysis.unknownInformation.map((item) => item.item),
     nextStage: "P3"
@@ -750,6 +750,458 @@ ${analysis.limitations.map((item) => `- ${item}`).join("\n")}
   );
 
   return analysis;
+}
+
+async function writeP3(workspace, scenario, projectId, now, analysis) {
+  const stageDir = path.join(workspace, "internal", "stages", "P3-brand", "v1");
+  await mkdir(stageDir, { recursive: true });
+
+  const findingId = (dimension) =>
+    analysis.findings.find((item) => item.dimension === dimension)?.id ??
+    analysis.findings[0].id;
+  const offerId = findingId("products_services");
+  const audienceId = findingId("audience_culture");
+  const experienceId = findingId("customer_experience");
+  const physicalId = findingId("physical_environment");
+  const identityId = findingId("existing_visual_identity");
+
+  const hasLogo = scenario.assets.some((asset) => asset.category === "logo");
+  const desired = scenario.profile.brandPerception?.desired ?? null;
+  const current = scenario.profile.brandPerception?.current ?? null;
+  const offer = scenario.profile.productsServices?.[0]?.name ?? null;
+  const audience = scenario.profile.targetAudience?.[0]?.segment ?? null;
+
+  const interpretation = {
+    schemaVersion: "1.0.0",
+    projectId,
+    createdAt: now,
+    brandEssence: {
+      statement: offer
+        ? `The business should stand for ${offer.toLowerCase()} delivered with care.`
+        : "The brand essence cannot be defined until the offer is confirmed.",
+      evidenceStatus: offer ? "inferred" : "unknown",
+      findingIds: [offerId, audienceId],
+      reasoning:
+        "Derived from client-stated offer and audience; no independent brand research was supplied."
+    },
+    personality: {
+      dominant: [
+        {
+          attribute: "Attentive",
+          evidenceStatus: "inferred",
+          findingIds: [audienceId],
+          reasoning: "A proposed behaviour, not a measured customer perception."
+        }
+      ],
+      emotional: [
+        {
+          attribute: "Reassured",
+          evidenceStatus: "inferred",
+          findingIds: [experienceId],
+          reasoning: "Follows the stated conversion intent; remains a proposal."
+        }
+      ]
+    },
+    desiredPerception: {
+      statement: desired ?? "Desired perception has not been confirmed.",
+      source: desired ? "client_desired" : "b2d_proposed",
+      evidenceStatus: desired ? "observed" : "unknown",
+      findingIds: [audienceId],
+      reasoning: "The client stated this ambition; it is not independently verified."
+    },
+    positioning: {
+      category: scenario.category,
+      promise: scenario.profile.uniqueSellingProposition ?? "Promise not yet established.",
+      difference: scenario.profile.marketPositioning ?? "Differentiation not yet established.",
+      proofPoints: scenario.profile.productsServices?.map((item) => item.name) ?? [],
+      evidenceStatus: scenario.profile.marketPositioning ? "inferred" : "unknown",
+      findingIds: [offerId, audienceId],
+      reasoning:
+        "Positioning follows the discovery profile. No competitor measurement confirms the difference."
+    },
+    currentIdentity: {
+      summary: hasLogo
+        ? `${current ?? "A local business"} with a supplied logo and limited identity assets.`
+        : `${current ?? "A local business"} with no supplied logo or brand guidelines.`,
+      visualCues: hasLogo ? ["Supplied logo", "Client photography"] : ["Client photography only"],
+      assetReferences: ["inputs/asset-inventory.json"],
+      evidenceStatus: "observed",
+      findingIds: [identityId]
+    },
+    desiredIdentity: {
+      summary: desired,
+      relationshipToCurrent: desired ? "evolve" : "undetermined",
+      evidenceStatus: desired ? "observed" : "unknown",
+      findingIds: [identityId],
+      note: desired
+        ? "Client-stated ambition; confirm before P4 treats it as a constraint."
+        : "The client has not confirmed a desired identity."
+    },
+    b2dInterpretation: {
+      summary: offer
+        ? `B2D interprets the brand as a dependable local provider centred on ${offer.toLowerCase()}.`
+        : "B2D cannot propose a brand interpretation without a confirmed offer.",
+      rationale:
+        "Connects the client-stated offer and audience to a positioning that does not rely on invented proof.",
+      evidenceStatus: offer ? "inferred" : "unknown",
+      findingIds: [offerId, audienceId]
+    },
+    visualOpportunities: [
+      {
+        opportunity: "Let real product and place evidence carry the identity.",
+        findingIds: [physicalId, identityId],
+        designImplication:
+          "Photography and material detail may deserve more weight than decorative graphics."
+      }
+    ],
+    visualConstraints: [
+      {
+        constraint: "Do not imply a brand history or visual system that was not supplied.",
+        findingIds: [identityId],
+        reason: hasLogo
+          ? "Only a logo file exists; no guidelines confirm wider identity rules."
+          : "No identity asset was supplied."
+      }
+    ],
+    prohibitedClaims: [
+      "Do not claim customer numbers, awards, history, certifications, or results that are not evidenced."
+    ],
+    unknowns: [
+      {
+        item: "Whether the client will keep or replace the existing identity",
+        impact: "P4 must treat identity as an open constraint."
+      }
+    ],
+    limitations: [
+      "Fixture data is synthetic and represents no real client.",
+      "No customer interviews or competitor measurements were supplied."
+    ]
+  };
+
+  await writeFile(
+    path.join(workspace, "strategy", "brand_interpretation.json"),
+    `${JSON.stringify(interpretation, null, 2)}\n`,
+    "utf8"
+  );
+  await writeFile(
+    path.join(workspace, "strategy", "brand-strategy.md"),
+    `# Brand Strategy — ${scenario.businessName}
+
+## Evidence base
+- Research findings: ${[offerId, audienceId, identityId].join(", ")}
+- Limitations: synthetic fixture data; no independent brand research.
+
+## Brand interpretation
+- Essence: ${interpretation.brandEssence.statement}
+- Dominant personality: ${interpretation.personality.dominant.map((item) => item.attribute).join(", ")}
+- Emotional attributes: ${interpretation.personality.emotional.map((item) => item.attribute).join(", ")}
+- Desired perception: ${interpretation.desiredPerception.statement}
+
+## Positioning
+- Category: ${interpretation.positioning.category ?? "Unknown"}
+- Promise: ${interpretation.positioning.promise}
+- Difference: ${interpretation.positioning.difference}
+- Proof: ${interpretation.positioning.proofPoints.join("; ") || "None confirmed"}
+- What we cannot claim: ${interpretation.prohibitedClaims.join("; ")}
+
+## Current, desired, and proposed identity
+- Existing brand identity: ${interpretation.currentIdentity.summary}
+- Client's desired identity: ${interpretation.desiredIdentity.summary ?? "Unknown"}
+- B2D interpretation: ${interpretation.b2dInterpretation.summary}
+
+## Visual opportunities and constraints
+- Opportunities: ${interpretation.visualOpportunities.map((item) => item.opportunity).join("; ")}
+- Constraints: ${interpretation.visualConstraints.map((item) => item.constraint).join("; ")}
+
+## Unknowns and decisions needed
+- Unknowns: ${interpretation.unknowns.map((item) => item.item).join("; ")}
+`,
+    "utf8"
+  );
+
+  await writeFile(
+    path.join(stageDir, "brand-interpretation.md"),
+    `# Brand Interpretation — ${scenario.businessName}\n\nSee strategy/brand_interpretation.json. Every interpretation references ${[offerId, audienceId, identityId].join(", ")}.\n`,
+    "utf8"
+  );
+  await writeFile(
+    path.join(stageDir, "messaging-platform.md"),
+    `# Messaging Platform — ${scenario.businessName}\n\nAudience: ${audience ?? "Unknown"}.\n\nPromise: ${interpretation.positioning.promise}\n\nProhibited claims: ${interpretation.prohibitedClaims.join("; ")}\n`,
+    "utf8"
+  );
+  await writeFile(
+    path.join(stageDir, "visual-audit.md"),
+    `# Visual Audit — ${scenario.businessName}\n\n${hasLogo ? "A logo file was supplied." : "No logo or brand guideline was supplied."} Photography exists only where supplied. No visual identity is invented.\n`,
+    "utf8"
+  );
+
+  const gate = {
+    schemaVersion: "1.0.0",
+    stage: "P3",
+    version: 1,
+    revisionOf: null,
+    status: "approved",
+    inputs: [
+      { path: "project.json", kind: "project_manifest" },
+      { path: "internal/stages/P2-research/v1/gate.json", kind: "approval" },
+      { path: "research/business_analysis.json", kind: "research_source" }
+    ],
+    outputs: [
+      { path: "strategy/brand_interpretation.json", audience: "internal" },
+      { path: "strategy/brand-strategy.md", audience: "internal" },
+      { path: "internal/stages/P3-brand/v1/brand-interpretation.md", audience: "internal" },
+      { path: "internal/stages/P3-brand/v1/messaging-platform.md", audience: "internal" },
+      { path: "internal/stages/P3-brand/v1/visual-audit.md", audience: "internal" },
+      { path: "client/brief/brand-brief.md", audience: "client" }
+    ],
+    validation: {
+      passed: true,
+      validatedAt: now,
+      validatedBy: "scenario test fixture",
+      checks: [
+        { id: "schema", status: "pass" },
+        { id: "research-traceability", status: "pass" },
+        { id: "current-vs-desired-separated", status: "pass" },
+        { id: "evidence-status-honest", status: "pass" },
+        { id: "no-invented-proof", status: "pass" },
+        { id: "no-premature-visual-decisions", status: "pass" }
+      ]
+    },
+    approval: {
+      required: true,
+      approvedBy: "Synthetic test approver",
+      approvedAt: now,
+      notes: "Test fixture only; not a real client approval."
+    },
+    openIssues: interpretation.unknowns.map((item) => item.item),
+    nextStage: "P4"
+  };
+  await writeFile(path.join(stageDir, "gate.json"), `${JSON.stringify(gate, null, 2)}\n`, "utf8");
+
+  await writeFile(
+    path.join(workspace, "client", "brief", "brand-brief.md"),
+    `> **Status:** DRAFT — for client review\n> **Version:** 1\n> **Based on:** P3 brand interpretation v1\n> **Prepared:** ${now.slice(0, 10)}\n\n# Brand Brief — ${scenario.businessName}\n\nPlease confirm the brand interpretation, positioning, and current versus desired identity.\n`,
+    "utf8"
+  );
+
+  return interpretation;
+}
+
+async function writeP4(workspace, scenario, projectId, now, analysis) {
+  const stageDir = path.join(workspace, "internal", "stages", "P4-art-direction", "v1");
+  await mkdir(path.join(stageDir, "assets"), { recursive: true });
+
+  const findingIds = analysis.findings.map((item) => item.id);
+  const offerId = analysis.findings.find((item) => item.dimension === "products_services")?.id ??
+    findingIds[0];
+  const audienceId = analysis.findings.find((item) => item.dimension === "audience_culture")?.id ??
+    findingIds[0];
+  const physicalId = analysis.findings.find((item) => item.dimension === "physical_environment")?.id ??
+    findingIds[0];
+  const evidence = [offerId, audienceId, physicalId];
+
+  const concept = (id, name, thesis, rationale, distinctiveness) => ({
+    id,
+    name,
+    visualThesis: thesis,
+    designRationale: rationale,
+    emotionalDirection: `${name}: a controlled, evidence-led emotional register.`,
+    typographyDirection:
+      "A clear hierarchy with restrained display moments; final families and tokens deferred to P6.",
+    colorStrategy:
+      "A functional contrast strategy with one accent role; final values deferred to P6.",
+    photographyDirection:
+      "Real supplied subjects and places; no staged or stock imagery that implies unverified claims.",
+    layoutPhilosophy:
+      "An evidence-led layout rhythm with one primary reading path and deliberate secondary detail.",
+    signatureElement: `${name} uses a recurring structural device to mark sections.`,
+    risks: [`${name} depends on the photography and content actually being available.`],
+    strengths: [`${name} traces directly to the confirmed offer and audience.`],
+    weaknesses: [`${name} may need production discipline to stay coherent.`],
+    distinctiveness,
+    businessEvidence: evidence,
+    accessibilityConsiderations: ["Maintain readable contrast and predictable hierarchy."],
+    productionConsiderations: ["Confirm available photography and content before build."]
+  });
+
+  const artDirection = {
+    schemaVersion: "1.0.0",
+    projectId,
+    createdAt: now,
+    references: [
+      {
+        id: "REF-01",
+        source: "Synthetic fixture reference (not a real website)",
+        type: "other",
+        analysis: {
+          composition: "Fixture observation of composition.",
+          typography: "Fixture observation of typography.",
+          spacing: "Fixture observation of spacing.",
+          photography: "Fixture observation of photography.",
+          colorRelationships: "Fixture observation of colour relationships.",
+          interactionPatterns: "Fixture observation of interaction patterns.",
+          visualHierarchy: "Fixture observation of visual hierarchy."
+        },
+        use: "Exercises reference analysis; not used to copy any design.",
+        credit: null,
+        license: "Test fixture only; no real source or licence.",
+        copyingRisk: "Not applicable; the reference is synthetic."
+      }
+    ],
+    concepts: [
+      concept(
+        "C-01",
+        "Quiet Workshop",
+        "The site behaves like a calm work surface, not a promotional poster.",
+        "Connects the observed work-friendly atmosphere to the brand essence.",
+        "Content-first and spatial; the others use editorial density or a bold graphic device."
+      ),
+      concept(
+        "C-02",
+        "Editorial Table",
+        "The offer is presented like a considered publication with strong reading rhythm.",
+        "Uses the confirmed product detail to make the offer legible and credible.",
+        "Editorial pacing and typographic hierarchy; differs from C-01's spatial calm and C-03's graphic device."
+      ),
+      concept(
+        "C-03",
+        "Local Mark",
+        "A bold, repeatable graphic device turns the business name into a recognisable local sign.",
+        "Builds recognition from the client-stated local position without inventing history.",
+        "Graphic and sign-led; differs from C-01's spatial calm and C-02's editorial rhythm."
+      )
+    ],
+    recommendation: {
+      conceptId: "C-01",
+      rationale:
+        "Best matches the confirmed offer, audience, and observed physical environment while remaining buildable.",
+      tradeoffs: [
+        "Requires disciplined photography.",
+        "May feel understated without strong content."
+      ]
+    },
+    decision: {
+      status: "pending",
+      selectedConceptId: null,
+      combinedCharacteristics: [],
+      notes: null,
+      approvedBy: null,
+      approvedAt: null
+    },
+    limitations: [
+      "Fixture data is synthetic and represents no real client.",
+      "No real references were supplied or licensed."
+    ]
+  };
+
+  await writeFile(
+    path.join(workspace, "design", "art-direction.json"),
+    `${JSON.stringify(artDirection, null, 2)}\n`,
+    "utf8"
+  );
+  await writeFile(
+    path.join(workspace, "design", "art-direction-proposal.md"),
+    `# Art Direction Proposal — ${scenario.businessName}
+
+## Decision requested
+- Recommended concept: C-01 Quiet Workshop
+- Choose one concept, combine characteristics, or request a new direction.
+
+## Evidence base
+- Research findings: ${evidence.join(", ")}
+- Reference material: one synthetic fixture reference; no real licence.
+
+## The three directions
+${artDirection.concepts
+  .map(
+    (item) =>
+      `### ${item.name}\n- Visual thesis: ${item.visualThesis}\n- Rationale: ${item.designRationale}\n- Distinctiveness: ${item.distinctiveness}\n- Risks: ${item.risks.join("; ")}`
+  )
+  .join("\n\n")}
+
+## Recommendation
+C-01 is recommended because it best matches the confirmed offer, audience, and observed environment.
+
+## Open questions
+- Confirm available photography.
+- Confirm which identity assets will be retained.
+`,
+    "utf8"
+  );
+
+  await writeFile(
+    path.join(stageDir, "direction-options.md"),
+    `# Direction Options — ${scenario.businessName}\n\n${artDirection.concepts.map((item) => `- ${item.id} ${item.name}: ${item.visualThesis}`).join("\n")}\n\nEach concept differs in its underlying visual idea, not only in colour or type.\n`,
+    "utf8"
+  );
+  await writeFile(
+    path.join(stageDir, "art-direction.md"),
+    `# Art Direction — ${scenario.businessName}\n\nRecommended: C-01 Quiet Workshop.\n\nExact typography tokens, colour values, component styles, and page specifications are deferred to P6.\n`,
+    "utf8"
+  );
+  await writeFile(
+    path.join(stageDir, "moodboard.md"),
+    `# Moodboard — ${scenario.businessName}\n\n- REF-01: synthetic fixture reference. Licence: test fixture only. Not copied.\n`,
+    "utf8"
+  );
+  await writeFile(
+    path.join(stageDir, "assets", "README.md"),
+    "# Reference Assets\n\nNo real reference assets are stored in this fixture.\n",
+    "utf8"
+  );
+
+  const gate = {
+    schemaVersion: "1.0.0",
+    stage: "P4",
+    version: 1,
+    revisionOf: null,
+    status: "in_review",
+    inputs: [
+      { path: "project.json", kind: "project_manifest" },
+      { path: "internal/stages/P3-brand/v1/gate.json", kind: "approval" },
+      { path: "strategy/brand_interpretation.json", kind: "research_source" }
+    ],
+    outputs: [
+      { path: "design/art-direction.json", audience: "internal" },
+      { path: "design/art-direction-proposal.md", audience: "internal" },
+      { path: "internal/stages/P4-art-direction/v1/direction-options.md", audience: "internal" },
+      { path: "internal/stages/P4-art-direction/v1/art-direction.md", audience: "internal" },
+      { path: "internal/stages/P4-art-direction/v1/moodboard.md", audience: "internal" },
+      { path: "internal/stages/P4-art-direction/v1/assets/README.md", audience: "internal" },
+      { path: "client/reviews/art-direction-review.md", audience: "client" }
+    ],
+    validation: {
+      passed: true,
+      validatedAt: now,
+      validatedBy: "scenario test fixture",
+      checks: [
+        { id: "schema", status: "pass" },
+        { id: "three-distinct-concepts", status: "pass" },
+        { id: "evidence-traceability", status: "pass" },
+        { id: "reference-credits-and-licences", status: "pass" },
+        { id: "no-wholesale-copying", status: "pass" },
+        { id: "accessibility-considered", status: "pass" },
+        { id: "no-final-design-specifications", status: "pass" }
+      ]
+    },
+    approval: {
+      required: true,
+      approvedBy: null,
+      approvedAt: null,
+      notes: null
+    },
+    openIssues: ["Concept selection", "Available photography", "Identity assets to retain"],
+    nextStage: "P5"
+  };
+  await writeFile(path.join(stageDir, "gate.json"), `${JSON.stringify(gate, null, 2)}\n`, "utf8");
+
+  await writeFile(
+    path.join(workspace, "client", "reviews", "art-direction-review.md"),
+    `> **Status:** DRAFT — concept selection requested\n> **Version:** 1\n> **Based on:** P4 art direction v1\n> **Prepared:** ${now.slice(0, 10)}\n\n# Art Direction Review — ${scenario.businessName}\n\nThree concepts are presented. C-01 is recommended. Please approve one concept, combine characteristics, or request a new direction.\n`,
+    "utf8"
+  );
+
+  return artDirection;
 }
 
 async function runScenario(scenario) {
@@ -851,11 +1303,13 @@ async function runScenario(scenario) {
   await writeP0(workspace, scenario, projectId, now);
   await writeP1(workspace, scenario, now);
   const analysis = await writeP2(workspace, scenario, projectId, now);
+  const interpretation = await writeP3(workspace, scenario, projectId, now, analysis);
+  const artDirection = await writeP4(workspace, scenario, projectId, now, analysis);
 
   const projectFile = path.join(workspace, "project.json");
   const project = await readJson(projectFile);
   project.updatedAt = now;
-  project.currentStage = "P2";
+  project.currentStage = "P4";
   project.stages.P0 = {
     status: "approved",
     currentVersion: 1,
@@ -871,6 +1325,20 @@ async function runScenario(scenario) {
     approvedAt: now
   };
   project.stages.P2 = {
+    status: "approved",
+    currentVersion: 1,
+    approvedVersion: 1,
+    startedAt: now,
+    approvedAt: now
+  };
+  project.stages.P3 = {
+    status: "approved",
+    currentVersion: 1,
+    approvedVersion: 1,
+    startedAt: now,
+    approvedAt: now
+  };
+  project.stages.P4 = {
     status: "in_review",
     currentVersion: 1,
     approvedVersion: 0,
@@ -1025,6 +1493,83 @@ async function runScenario(scenario) {
     `${scenario.id}: competitor finding must stay unknown without identifiers`
   );
   assert(analysis.limitations.length > 0, `${scenario.id}: P2 fixture returned no limitations`);
+
+  const brandFile = await readJson(path.join(workspace, "strategy", "brand_interpretation.json"));
+  assert(brandFile.projectId === projectId, `${scenario.id}: brand interpretation projectId mismatch`);
+  assert(
+    ["existing_brand", "client_desired", "b2d_proposed"].includes(
+      brandFile.desiredPerception.source
+    ),
+    `${scenario.id}: desired perception source is not distinguished`
+  );
+  assert(
+    brandFile.currentIdentity && brandFile.desiredIdentity && brandFile.b2dInterpretation,
+    `${scenario.id}: existing, desired, and B2D interpretations must all exist`
+  );
+  const brandRefs = [];
+  JSON.stringify(brandFile, (key, value) => {
+    if ((key === "findingIds" || key === "businessEvidence") && Array.isArray(value)) {
+      brandRefs.push(...value);
+    }
+    return value;
+  });
+  for (const id of brandRefs) {
+    assert(findingIds.has(id), `${scenario.id}: brand interpretation references unknown ${id}`);
+  }
+  assert(
+    brandFile.prohibitedClaims.length > 0,
+    `${scenario.id}: brand interpretation must record prohibited claims`
+  );
+
+  const artFile = await readJson(path.join(workspace, "design", "art-direction.json"));
+  assert(artFile.projectId === projectId, `${scenario.id}: art direction projectId mismatch`);
+  assert(artFile.concepts.length === 3, `${scenario.id}: art direction must have three concepts`);
+  assert(
+    new Set(artFile.concepts.map((item) => item.name)).size === 3,
+    `${scenario.id}: concept names must be distinct`
+  );
+  assert(
+    new Set(artFile.concepts.map((item) => item.visualThesis)).size === 3,
+    `${scenario.id}: concept theses must be distinct`
+  );
+  const conceptFields = [
+    "name",
+    "visualThesis",
+    "designRationale",
+    "emotionalDirection",
+    "typographyDirection",
+    "colorStrategy",
+    "photographyDirection",
+    "layoutPhilosophy",
+    "signatureElement",
+    "risks"
+  ];
+  for (const concept of artFile.concepts) {
+    for (const field of conceptFields) {
+      assert(concept[field], `${scenario.id}: ${concept.id} is missing ${field}`);
+    }
+    for (const id of concept.businessEvidence) {
+      assert(findingIds.has(id), `${scenario.id}: ${concept.id} references unknown ${id}`);
+    }
+    assert(
+      concept.distinctiveness && concept.strengths.length && concept.weaknesses.length,
+      `${scenario.id}: ${concept.id} lacks distinctiveness or trade-offs`
+    );
+  }
+  for (const reference of artFile.references) {
+    assert(reference.license, `${scenario.id}: ${reference.id} has no licence note`);
+    assert(reference.copyingRisk, `${scenario.id}: ${reference.id} has no copying-risk note`);
+  }
+  assert(
+    artFile.decision.status === "pending" &&
+      artFile.decision.selectedConceptId === null &&
+      artFile.decision.approvedBy === null,
+    `${scenario.id}: art direction must remain pending until a human approves`
+  );
+  assert(
+    artFile.recommendation.conceptId === "C-01",
+    `${scenario.id}: art direction should record a recommendation without selecting it`
+  );
 
   console.log(`PASS ${scenario.id} (${scenario.businessName})`);
   if (!KEEP) await rm(tmpRoot, { recursive: true, force: true });
