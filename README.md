@@ -193,6 +193,8 @@ used, validation results, open issues, and human approval.
 | [docs/workflow.md](docs/workflow.md) | Operator playbook for running a client project |
 | [docs/evidence-policy.md](docs/evidence-policy.md) | Finding categories, confidence, anti-fabrication rules |
 | [docs/client-deliverables.md](docs/client-deliverables.md) | Internal vs client-facing vs final deliverables |
+| [docs/testing-report.md](docs/testing-report.md) | Integration and acceptance test results, including failures |
+| [docs/known-limitations.md](docs/known-limitations.md) | Current constraints and safe operating guidance |
 
 ## Utility scripts
 
