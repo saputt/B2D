@@ -1,0 +1,156 @@
+# Business-to-Design (B2D)
+
+B2D is a modular, file-based AI-assisted workflow for freelance website development. It
+starts with the client's actual business, records what is known and unknown, and only then
+moves into brand interpretation, art direction, UX, design systems, and implementation.
+
+The framework is operated through [OpenCode](https://opencode.ai) and is designed for real
+client production work, not a design experiment.
+
+> **Status: foundation.** The repository structure, contracts, schemas, workspace
+> scaffolding, and `/b2d` router exist. Stage skills and the full interactive workflow are
+> intentionally not implemented yet.
+
+## Why B2D exists
+
+Most website projects fail before visual design begins: nobody established what the
+business actually does, who it serves, what evidence supports its claims, or what the
+website must accomplish. B2D forces those questions into an explicit, auditable pipeline.
+
+B2D is built on these rules:
+
+- Modular stages with explicit inputs and outputs.
+- File-based project management, not a database or dashboard.
+- A human approval gate at every important decision.
+- Evidence-based findings with visible confidence.
+- No stage skipping and no autonomous multi-agent orchestration.
+- No invented client information.
+- One independent workspace per client.
+- Framework files and client project files never mix.
+
+## Pipeline
+
+| Stage | Name | Core question |
+| --- | --- | --- |
+| P0 | Intake | What are we doing, for whom, with what materials? |
+| P1 | Business discovery | How does the client describe the business and its goals? |
+| P2 | Business research | What does independent evidence show about the market and audience? |
+| P3 | Brand interpretation | What should the brand mean, and to whom? |
+| P4 | Art direction | What should it look, feel, and sound like? |
+| P5 | UX and information architecture | How should people understand and navigate the offer? |
+| P6 | Design system | What reusable rules turn direction into an interface? |
+| P7 | Website development and visual QA | Does the built site meet the approved direction and quality bar? |
+
+Each stage is defined in [`PIPELINE_CONTRACT.md`](PIPELINE_CONTRACT.md).
+
+## Repository layout
+
+```text
+B2D/
+├── AGENTS.md                     # Rules for AI agents working in this repo
+├── PIPELINE_CONTRACT.md          # Canonical P0–P7 contracts and gates
+├── README.md
+├── opencode.json                 # OpenCode project configuration
+├── .opencode/
+│   ├── commands/b2d.md           # Thin /b2d router
+│   └── skills/                   # Reserved for future stage skills
+├── core/
+│   ├── schemas/                  # JSON Schemas (project, finding, stage gate)
+│   └── templates/
+│       └── client-workspace/     # Scaffold copied into each client workspace
+├── docs/
+│   ├── architecture.md
+│   ├── client-deliverables.md
+│   ├── evidence-policy.md
+│   └── workflow.md
+└── scripts/
+    ├── new-client.mjs            # Creates a client workspace outside this repo
+    └── validate.mjs              # Validates workspace JSON and gate consistency
+```
+
+Client workspaces are **not** stored in this repository. By default they are created in
+`../b2d-clients/<slug>` relative to this repository. Override with `B2D_CLIENTS_ROOT` or
+`--root`.
+
+## Quick start
+
+Requirements: Node.js 20 or newer, Git, and OpenCode.
+
+```bash
+npm install
+npm run validate -- --schemas
+npm run new-client -- acme-studio "Acme Studio"
+npm run validate -- ../b2d-clients/acme-studio
+```
+
+Then open OpenCode in the repository and run:
+
+```text
+/b2d
+```
+
+For a client project, open OpenCode in that client workspace and provide the framework
+location if needed:
+
+```bash
+export B2D_HOME="$HOME/Documents/PROJECT/B2D"
+```
+
+## Client workspace layout
+
+```text
+<clients-root>/<slug>/
+├── project.json                  # Stage status and workspace paths
+├── AGENTS.md                     # Workspace operating rules
+├── CHANGELOG.md
+├── README.md
+├── internal/                     # Freelancer-only
+│   ├── findings.json             # Structured evidence findings
+│   ├── sources/                  # Supplied and captured source material
+│   ├── stages/
+│   │   ├── P0-intake/v1/         # created when P0 starts
+│   │   ├── P1-discovery/v1/      # created when P1 starts
+│   │   └── ...                   # P2–P7
+│   └── approvals/
+├── client/                       # Approved or clearly labelled client-facing docs
+│   ├── brief/
+│   └── reviews/
+├── deliverables/                 # Final website and design-system output
+│   ├── design-system/
+│   └── website/
+└── archive/                      # Preserved historical material
+```
+
+Every stage version directory contains its outputs plus a `gate.json` recording the inputs
+used, validation results, open issues, and human approval.
+
+## Document map
+
+| Document | Purpose |
+| --- | --- |
+| [PIPELINE_CONTRACT.md](PIPELINE_CONTRACT.md) | Canonical stage contracts, gates, repeatability, preservation |
+| [AGENTS.md](AGENTS.md) | Operating rules for AI agents |
+| [docs/architecture.md](docs/architecture.md) | System layers, data flow, OpenCode integration |
+| [docs/workflow.md](docs/workflow.md) | Operator playbook for running a client project |
+| [docs/evidence-policy.md](docs/evidence-policy.md) | Finding categories, confidence, anti-fabrication rules |
+| [docs/client-deliverables.md](docs/client-deliverables.md) | Internal vs client-facing vs final deliverables |
+
+## Validation
+
+The validator checks:
+
+- `project.json` against the project schema;
+- `internal/findings.json` against the finding schema;
+- every `internal/stages/*/v*/gate.json` against the stage-gate schema;
+- gate stage/version consistency, approval completeness, output existence, output audience
+  placement, and `currentStage` sequencing.
+
+```bash
+npm run validate -- <workspace>
+npm run validate -- --all <clients-root>
+```
+
+## Scope
+
+This foundation does not include a web dashboard, backend server, database, autonomous
+agent orchestration, or a complete set of stage skills. Those are out of scope by design.

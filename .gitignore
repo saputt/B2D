@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+*.log
+
+# Client workspaces must live outside this framework repository.
+# These ignores are a safety net, not the default location.
+/clients/
+/b2d-clients/
+*.local.json
+.env
+.env.*

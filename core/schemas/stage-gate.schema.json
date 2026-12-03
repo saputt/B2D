@@ -1,0 +1,122 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://b2d.local/schemas/stage-gate.schema.json",
+  "title": "B2D Stage Gate",
+  "description": "Validation and human approval record for one version of one pipeline stage.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "stage",
+    "version",
+    "status",
+    "inputs",
+    "outputs",
+    "validation",
+    "approval",
+    "openIssues",
+    "nextStage"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "stage": {
+      "type": "string",
+      "enum": ["P0", "P1", "P2", "P3", "P4", "P5", "P6", "P7"]
+    },
+    "version": { "type": "integer", "minimum": 1 },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "in_review", "approved", "rejected", "blocked", "superseded"]
+    },
+    "revisionOf": {
+      "anyOf": [{ "type": "integer", "minimum": 1 }, { "type": "null" }]
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "kind"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "project_manifest",
+              "stage_output",
+              "client_input",
+              "research_source",
+              "approval",
+              "other"
+            ]
+          },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "audience"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "audience": {
+            "type": "string",
+            "enum": ["internal", "client", "deliverable"]
+          },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["passed", "validatedAt", "validatedBy", "checks"],
+      "properties": {
+        "passed": { "type": "boolean" },
+        "validatedAt": { "type": ["string", "null"] },
+        "validatedBy": { "type": ["string", "null"] },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "status"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "status": {
+                "type": "string",
+                "enum": ["pass", "fail", "not_applicable"]
+              },
+              "notes": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "approvedBy", "approvedAt", "notes"],
+      "properties": {
+        "required": { "type": "boolean" },
+        "approvedBy": { "type": ["string", "null"] },
+        "approvedAt": { "type": ["string", "null"] },
+        "notes": { "type": ["string", "null"] }
+      }
+    },
+    "openIssues": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "nextStage": {
+      "anyOf": [
+        { "type": "string", "enum": ["P0", "P1", "P2", "P3", "P4", "P5", "P6", "P7"] },
+        { "type": "null" }
+      ]
+    }
+  }
+}

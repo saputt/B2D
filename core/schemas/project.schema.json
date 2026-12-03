@@ -1,0 +1,106 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://b2d.local/schemas/project.schema.json",
+  "title": "B2D Client Workspace Manifest",
+  "description": "State manifest for one isolated B2D client workspace. It mirrors stage status, current version, and approved version; the stage gate remains the authoritative approval record and this file must be corrected to match it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "projectId",
+    "clientName",
+    "createdAt",
+    "updatedAt",
+    "framework",
+    "paths",
+    "currentStage",
+    "stages"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "projectId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "clientName": { "type": "string", "minLength": 1 },
+    "createdAt": { "$ref": "#/definitions/isoDateTime" },
+    "updatedAt": { "$ref": "#/definitions/isoDateTime" },
+    "framework": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "contract"],
+      "properties": {
+        "name": { "const": "b2d" },
+        "version": { "type": "string", "minLength": 1 },
+        "root": { "type": "string" },
+        "contract": { "type": "string", "minLength": 1 }
+      }
+    },
+    "paths": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["client", "internal", "deliverables", "archive"],
+      "properties": {
+        "client": { "type": "string", "minLength": 1 },
+        "internal": { "type": "string", "minLength": 1 },
+        "deliverables": { "type": "string", "minLength": 1 },
+        "archive": { "type": "string", "minLength": 1 }
+      }
+    },
+    "currentStage": {
+      "oneOf": [
+        { "type": "string", "enum": ["P0", "P1", "P2", "P3", "P4", "P5", "P6", "P7"] },
+        { "type": "null" }
+      ]
+    },
+    "stages": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["P0", "P1", "P2", "P3", "P4", "P5", "P6", "P7"],
+      "properties": {
+        "P0": { "$ref": "#/definitions/stageState" },
+        "P1": { "$ref": "#/definitions/stageState" },
+        "P2": { "$ref": "#/definitions/stageState" },
+        "P3": { "$ref": "#/definitions/stageState" },
+        "P4": { "$ref": "#/definitions/stageState" },
+        "P5": { "$ref": "#/definitions/stageState" },
+        "P6": { "$ref": "#/definitions/stageState" },
+        "P7": { "$ref": "#/definitions/stageState" }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "definitions": {
+    "isoDateTime": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "stageState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "currentVersion", "approvedVersion"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_started",
+            "in_progress",
+            "in_review",
+            "approved",
+            "rejected",
+            "blocked",
+            "needs_review"
+          ]
+        },
+        "currentVersion": { "type": "integer", "minimum": 0 },
+        "approvedVersion": { "type": "integer", "minimum": 0 },
+        "startedAt": { "$ref": "#/definitions/isoDateTime" },
+        "approvedAt": { "$ref": "#/definitions/isoDateTime" },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

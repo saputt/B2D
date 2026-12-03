@@ -1,0 +1,260 @@
+# B2D Architecture
+
+## 1. Purpose and constraints
+
+B2D is a framework for running evidence-driven website projects. It must be usable in real
+freelance work through OpenCode, while keeping the framework reusable across clients.
+
+Architectural constraints:
+
+- Node.js and ES modules.
+- JSON for structured state; Markdown for human-readable documents.
+- JSON Schema draft-07 validated with Ajv.
+- Git for version control.
+- OpenCode commands, skills, and instructions for the agent interface.
+- No dashboard, backend server, database, queue, or autonomous agent swarm.
+
+## 2. Three layers
+
+```text
+┌─────────────────────────────────────────────────────────────┐
+│ OpenCode interface                                          │
+│ /b2d command · future stage skills · AGENTS.md · config     │
+└───────────────────────────┬─────────────────────────────────┘
+                            │ reads rules, runs scripts
+┌───────────────────────────▼─────────────────────────────────┐
+│ B2D framework repository                                    │
+│ contracts · schemas · templates · docs · scripts            │
+│ reusable, contains no client data                           │
+└───────────────────────────┬─────────────────────────────────┘
+                            │ creates / validates
+┌───────────────────────────▼─────────────────────────────────┐
+│ Client workspace (one per client, outside the repo)         │
+│ project.json · findings · stage outputs · client · final    │
+└─────────────────────────────────────────────────────────────┘
+```
+
+### Layer 1: OpenCode interface
+
+- `.opencode/commands/b2d.md` is the thin router invoked as `/b2d`.
+- `.opencode/skills/` is reserved for reusable stage skills.
+- `AGENTS.md` is auto-discovered project instruction.
+- `opencode.json` registers the local skills directory and schema.
+- No custom agent or plugin is required for the foundation.
+
+### Layer 2: Framework repository
+
+- `PIPELINE_CONTRACT.md` — normative stage behavior.
+- `core/schemas/` — machine-checkable contracts.
+- `core/templates/client-workspace/` — scaffold copied per client.
+- `scripts/` — workspace creation and validation.
+- `docs/` — operating, evidence, architecture, and delivery guidance.
+
+Framework files are versioned together and reused. They never contain a specific client's
+private data.
+
+### Layer 3: Client workspace
+
+One directory per client, created outside the framework repository:
+
+```text
+<clients-root>/<slug>/
+├── project.json
+├── internal/        # private working material
+├── client/          # curated client-facing material
+├── deliverables/    # final website and design system
+├── archive/
+└── CHANGELOG.md
+```
+
+This separation is the primary safety boundary. It allows the framework to be shared, copied,
+or globally installed without leaking client material.
+
+## 3. Directory responsibilities
+
+| Path | Responsibility | Mutable? |
+| --- | --- | --- |
+| `PIPELINE_CONTRACT.md` | Stage contracts and gates | Rarely, versioned |
+| `AGENTS.md` | Agent operating rules | Rarely, versioned |
+| `core/schemas/` | JSON contracts | Versioned |
+| `core/templates/` | Workspace scaffold | Versioned |
+| `scripts/` | Creation and validation | Versioned |
+| `docs/` | Human guidance | Versioned |
+| `.opencode/commands/` | Slash-command routers | Versioned |
+| `.opencode/skills/` | Reusable stage skills | Versioned |
+| Client `internal/` | Private research and drafts | Per project |
+| Client `client/` | Curated client documents | Per project |
+| Client `deliverables/` | Final output | Per release |
+
+## 4. Data model
+
+### `project.json`
+
+The root manifest. It records project identity, stage status, current and approved versions,
+and workspace paths. It is a navigation aid and state mirror, not the authoritative approval
+record.
+
+Key stage states:
+
+```text
+not_started → in_progress → in_review → approved
+                    │            │
+                    ├─ blocked   └─ rejected (revise)
+                    └─ needs_review (upstream changed)
+```
+
+### `internal/findings.json`
+
+The evidence register. Each finding carries a category, statement, sources, evidence status,
+confidence, design implication, client-facing permission, stage, and timestamp. This is what
+prevents design decisions from becoming detached from evidence.
+
+### `internal/stages/<stage>/v<N>/gate.json`
+
+The authoritative gate record for a stage version. It lists inputs, outputs, validation
+results, approval, open issues, and the next stage. It must validate against
+`core/schemas/stage-gate.schema.json`.
+
+### Stage output Markdown
+
+Human-readable deliverables for each stage. Internal outputs stay internal; curated client
+copies are written separately into `client/`.
+
+## 5. Stage flow and state transitions
+
+```text
+P0 intake
+  └─ gate approved + client scope confirmation
+P1 discovery
+  └─ gate approved + client discovery confirmation
+P2 research
+  └─ gate approved + client factual review
+P3 brand
+  └─ gate approved + client brand approval
+P4 art direction
+  └─ gate approved + client direction selection
+P5 UX/IA
+  └─ gate approved + client IA approval
+P6 design system
+  └─ gate approved + client system approval
+P7 build and QA
+  └─ gate approved + client launch/handoff acceptance
+```
+
+A new stage version never mutates an approved one. When an upstream output changes, downstream
+stages become `needs_review` and must be revalidated or re-approved.
+
+## 6. Workspace creation and path resolution
+
+`scripts/new-client.mjs`:
+
+1. Requires a real client name and kebab-case slug.
+2. Resolves the clients root from `--root`, then `B2D_CLIENTS_ROOT`, then `../b2d-clients`
+   beside the framework repository.
+3. Refuses to create a workspace inside the framework repository.
+4. Copies the template and replaces identity placeholders.
+5. Creates the eight stage directories without a version; the first `v1/` is created when a
+   stage actually starts.
+
+Client workspaces may be separate Git repositories. The framework's `.gitignore` also ignores
+`/clients/` and `/b2d-clients/` as a safety net.
+
+## 7. Validation architecture
+
+`scripts/validate.mjs` combines schema and cross-file checks:
+
+- Schema validation: `project.json`, `findings.json`, every `gate.json`.
+- Referential checks: findings `projectId` matches project; gate stage/version matches path.
+- Approval checks: approved gates must have passed validation and approval fields.
+- Output checks: declared outputs exist, do not escape the workspace, and match their audience
+  directory.
+- Manifest checks: `approvedVersion` and `currentVersion` align with actual directories.
+
+The validator does not judge research quality or design taste. Those remain human gates.
+
+## 8. OpenCode integration
+
+### Local use
+
+From the framework repository:
+
+```text
+/b2d
+```
+
+OpenCode discovers `.opencode/commands/b2d.md`, `AGENTS.md`, and `.opencode/skills/`.
+The `opencode.json` file explicitly registers `./.opencode/skills` so discovery does not depend
+on implicit defaults.
+
+### Use from a client workspace
+
+OpenCode project discovery walks ancestors, not sibling directories. A client workspace
+outside the framework repository will not see the framework's `.opencode` directory. Global
+integration is therefore required for `/b2d` and stage skills to work there.
+
+Recommended global setup:
+
+```bash
+export B2D_HOME="$HOME/Documents/PROJECT/B2D"
+
+mkdir -p "$HOME/.config/opencode/commands" "$HOME/.config/opencode/skills"
+ln -sf "$B2D_HOME/.opencode/commands/b2d.md" \
+  "$HOME/.config/opencode/commands/b2d.md"
+
+# When stage skills exist, link each skill directory individually:
+# ln -sfn "$B2D_HOME/.opencode/skills/b2d-p0-intake" \
+#   "$HOME/.config/opencode/skills/b2d-p0-intake"
+```
+
+Add the `B2D_HOME` export to the shell profile. The command instructs the agent to locate the
+framework through `B2D_HOME` when not running inside the repository.
+
+Design constraints for future skills:
+
+- Use unique lowercase kebab-case IDs prefixed with `b2d-`.
+- Keep each skill self-contained in its own directory with `SKILL.md`.
+- Reference framework docs with `B2D_HOME`-relative paths; do not hardcode a user's absolute
+  path.
+- Never embed client data in a skill.
+- Stop at approval gates; do not auto-approve.
+
+### Why not use a project-local `.opencode` symlink in every client workspace?
+
+A symlink would work, but it couples each client workspace to the framework's location and
+makes the boundary less obvious. Global command/skill installation plus `B2D_HOME` is simpler
+and keeps client workspaces portable.
+
+## 9. Extension points
+
+Future implementation stages should add:
+
+- `.opencode/skills/b2d-p0-intake/` … `b2d-p7-build-qa/` — stage-specific instructions.
+- Stage document templates under `core/templates/stages/`.
+- A stage-version helper that creates `v<N>/gate.json` safely.
+- A client-facing redaction checklist generator.
+- Optional reference assets, not a web application.
+
+These extend the file-based model. They must not introduce a server, database, or autonomous
+orchestration layer.
+
+## 10. Security and privacy
+
+- Client workspaces are private by default; only `client/` and `deliverables/` are shareable.
+- Never commit `.env`, API keys, credentials, or client secrets to the framework.
+- The validator refuses output paths that escape a workspace.
+- Client files remain in the client workspace; skills and framework files contain no client
+  data.
+- Deleting client data requires an explicit client or legal decision; archive before deletion.
+
+## 11. Trade-offs
+
+| Decision | Benefit | Cost |
+| --- | --- | --- |
+| Markdown + JSON files | Portable, diffable, AI-readable | No query UI or relational integrity |
+| Immutable stage versions | Auditable history | Duplicate files across revisions |
+| Human approval gates | Prevents autonomous drift | Slower, requires client availability |
+| Separate workspace root | Strong client isolation | Two directories to manage |
+| Ajv-only dependency | Minimal footprint | Hand-written scripts instead of a framework |
+
+The trade-offs are intentional for a small freelance operation that values auditability over
+throughput.

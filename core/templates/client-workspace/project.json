@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "__PROJECT_ID__",
+  "clientName": "__CLIENT_NAME__",
+  "createdAt": "__CREATED_AT__",
+  "updatedAt": "__CREATED_AT__",
+  "framework": {
+    "name": "b2d",
+    "version": "__FRAMEWORK_VERSION__",
+    "root": "__FRAMEWORK_ROOT__",
+    "contract": "PIPELINE_CONTRACT.md"
+  },
+  "paths": {
+    "client": "client",
+    "internal": "internal",
+    "deliverables": "deliverables",
+    "archive": "archive"
+  },
+  "currentStage": "P0",
+  "stages": {
+    "P0": { "status": "not_started", "currentVersion": 0, "approvedVersion": 0 },
+    "P1": { "status": "not_started", "currentVersion": 0, "approvedVersion": 0 },
+    "P2": { "status": "not_started", "currentVersion": 0, "approvedVersion": 0 },
+    "P3": { "status": "not_started", "currentVersion": 0, "approvedVersion": 0 },
+    "P4": { "status": "not_started", "currentVersion": 0, "approvedVersion": 0 },
+    "P5": { "status": "not_started", "currentVersion": 0, "approvedVersion": 0 },
+    "P6": { "status": "not_started", "currentVersion": 0, "approvedVersion": 0 },
+    "P7": { "status": "not_started", "currentVersion": 0, "approvedVersion": 0 }
+  }
+}

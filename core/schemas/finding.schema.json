@@ -1,0 +1,131 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://b2d.local/schemas/finding.schema.json",
+  "title": "B2D Evidence Register",
+  "description": "Central evidence register for a client workspace. Every business finding used in design, content, or build decisions must be recorded here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "projectId", "findings"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "projectId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "findings": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/finding" }
+    }
+  },
+  "definitions": {
+    "isoDateTime": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "stage",
+        "category",
+        "statement",
+        "sources",
+        "evidenceStatus",
+        "confidence",
+        "designImplication",
+        "clientFacing",
+        "recordedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^F-[0-9]{3,}$"
+        },
+        "stage": {
+          "type": "string",
+          "enum": ["P0", "P1", "P2", "P3", "P4", "P5", "P6", "P7"]
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Category such as offer, audience, positioning, operations, proof, constraint, or risk."
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "description": "One factual or interpretive statement. Do not combine unrelated claims."
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "reference"],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "client_statement",
+                  "client_document",
+                  "supplied_asset",
+                  "website",
+                  "interview",
+                  "observation",
+                  "third_party",
+                  "analytics",
+                  "unavailable",
+                  "other"
+                ]
+              },
+              "reference": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Workspace-relative path, URL, interview note ID, or precise description of the source."
+              },
+              "capturedAt": { "$ref": "#/definitions/isoDateTime" },
+              "excerpt": {
+                "type": "string",
+                "description": "Short supporting excerpt. Keep quotations minimal and lawful."
+              },
+              "retrievedBy": { "type": "string" }
+            }
+          }
+        },
+        "evidenceStatus": {
+          "type": "string",
+          "enum": ["verified", "observed", "inferred", "unknown"]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["high", "medium", "low"]
+        },
+        "designImplication": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What this finding means for content, UX, art direction, or build decisions."
+        },
+        "clientFacing": {
+          "type": "boolean",
+          "description": "Whether this finding may be used in an approved client-facing summary. It does not grant permission to share internal notes."
+        },
+        "recordedAt": {
+          "$ref": "#/definitions/isoDateTime",
+          "description": "When the finding was recorded in the register. Preserve this when superseding a finding."
+        },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "supersedes": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^F-[0-9]{3,}$" },
+          "uniqueItems": true
+        },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}
