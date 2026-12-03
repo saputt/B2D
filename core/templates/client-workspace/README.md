@@ -18,6 +18,7 @@ This workspace is managed with the [Business-to-Design (B2D)](__FRAMEWORK_ROOT__
 | `research/` | Structured client and business profiles, discovery report | Internal only |
 | `strategy/` | Brand interpretation and messaging platform | Internal only |
 | `design/` | Art direction concepts, references, and decision | Internal only |
+| `experience/` | Sitemap, user flows, page structure, content requirements | Internal only |
 | `internal/` | Evidence, notes, stage work, gates | Private by default |
 | `deliverables/` | Design system and website outputs | Final deliverables |
 | `archive/` | Retired historical material, preserved for audit | Internal record |

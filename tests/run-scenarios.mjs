@@ -1155,7 +1155,7 @@ C-01 is recommended because it best matches the confirmed offer, audience, and o
     stage: "P4",
     version: 1,
     revisionOf: null,
-    status: "in_review",
+    status: "approved",
     inputs: [
       { path: "project.json", kind: "project_manifest" },
       { path: "internal/stages/P3-brand/v1/gate.json", kind: "approval" },
@@ -1202,6 +1202,555 @@ C-01 is recommended because it best matches the confirmed offer, audience, and o
   );
 
   return artDirection;
+}
+
+async function approveP4ForP5(workspace, artDirection, now) {
+  const file = path.join(workspace, "design", "art-direction.json");
+  const data = await readJson(file);
+  data.decision = {
+    status: "approved",
+    selectedConceptId: artDirection.recommendation.conceptId,
+    combinedCharacteristics: [],
+    notes: "Synthetic fixture approval so P5 can be validated.",
+    approvedBy: "Synthetic test approver",
+    approvedAt: now
+  };
+  await writeFile(file, `${JSON.stringify(data, null, 2)}\n`, "utf8");
+
+  const gatePath = path.join(
+    workspace,
+    "internal",
+    "stages",
+    "P4-art-direction",
+    "v1",
+    "gate.json"
+  );
+  const gate = await readJson(gatePath);
+  gate.status = "approved";
+  gate.approval = {
+    required: true,
+    approvedBy: "Synthetic test approver",
+    approvedAt: now,
+    notes: "Test fixture only; not a real client approval."
+  };
+  await writeFile(gatePath, `${JSON.stringify(gate, null, 2)}\n`, "utf8");
+  return data;
+}
+
+async function writeP5(workspace, scenario, projectId, now, analysis, artDirection) {
+  const stageDir = path.join(workspace, "internal", "stages", "P5-ux-ia", "v1");
+  await mkdir(stageDir, { recursive: true });
+
+  const offerLabel =
+    {
+      cafe: "Menu",
+      restaurant: "Menu",
+      clinic: "Services",
+      retail: "Catalogue",
+      service: "Services"
+    }[scenario.categoryKey] ?? "Offer";
+  const audience =
+    scenario.profile.targetAudience?.[0]?.segment ?? "Audience to be confirmed";
+  const primaryConversion = scenario.profile.primaryConversion ?? "Make contact";
+  const offer = scenario.profile.productsServices?.[0]?.name ?? "the offer";
+  const findingId = (dimension) =>
+    analysis.findings.find((item) => item.dimension === dimension)?.id ??
+    analysis.findings[0].id;
+  const offerFinding = findingId("products_services");
+  const audienceFinding = findingId("audience_culture");
+  const experienceFinding = findingId("customer_experience");
+  const identityFinding = findingId("existing_visual_identity");
+
+  const cta = (label, type, target) => ({ label, type, target });
+  const section = (id, name, purpose, audienceNeed, contentRequirements, sectionCta, businessGoal) => ({
+    id,
+    name,
+    purpose,
+    audienceNeed,
+    contentRequirements,
+    cta: sectionCta,
+    businessGoal
+  });
+
+  const pages = [
+    {
+      id: "P-01",
+      path: "/",
+      title: "Home",
+      parentId: null,
+      purpose: "Explain the offer and route visitors to the right next step.",
+      audienceNeed: audience,
+      businessGoal: "Support the primary conversion without requiring prior knowledge.",
+      cta: cta("Contact", "primary", "/contact"),
+      sections: [
+        section(
+          "S-01",
+          "Offer summary",
+          "State what the business offers and for whom.",
+          audience,
+          ["Primary offer name", "One-sentence explanation", "Audience context"],
+          cta("View " + offerLabel, "secondary", "/offer"),
+          "Make the offer understandable immediately."
+        ),
+        section(
+          "S-02",
+          "Primary action",
+          "Give visitors a clear next step.",
+          "A visitor ready to act",
+          ["Primary CTA label", "Expected response or next step"],
+          cta("Contact", "primary", "/contact"),
+          "Create the primary conversion path."
+        )
+      ],
+      status: "proposed"
+    },
+    {
+      id: "P-02",
+      path: "/offer",
+      title: offerLabel,
+      parentId: "P-01",
+      purpose: `Explain ${offer} and what a visitor needs to know before acting.`,
+      audienceNeed: audience,
+      businessGoal: "Reduce uncertainty about the offer before contact.",
+      cta: cta("Contact", "secondary", "/contact"),
+      sections: [
+        section(
+          "S-01",
+          "Offer overview",
+          "Describe the offer and its relevant characteristics.",
+          audience,
+          ["Offer description", "Important customer-facing information", "Availability status"],
+          null,
+          "Answer the main offer question."
+        ),
+        section(
+          "S-02",
+          "Offer details",
+          "Present the specific items or services without inventing detail.",
+          audience,
+          ["Item or service names", "Confirmed prices or ranges", "Unknowns labelled"],
+          cta("Contact", "secondary", "/contact"),
+          "Help visitors decide whether the offer fits."
+        )
+      ],
+      status: "proposed"
+    },
+    {
+      id: "P-03",
+      path: "/about",
+      title: "About",
+      parentId: "P-01",
+      purpose: "Explain who the business serves and how it works.",
+      audienceNeed: "A visitor checking credibility and fit.",
+      businessGoal: "Build enough confidence to continue to contact.",
+      cta: cta("Contact", "secondary", "/contact"),
+      sections: [
+        section(
+          "S-01",
+          "Approach",
+          "Explain the business approach without inventing history or values.",
+          "A visitor checking fit",
+          ["Confirmed approach", "Who the business serves", "Any supplied credentials"],
+          null,
+          "Support trust with evidenced information."
+        )
+      ],
+      status: "proposed"
+    },
+    {
+      id: "P-04",
+      path: "/contact",
+      title: "Contact",
+      parentId: "P-01",
+      purpose: "Provide the information and action needed to make contact.",
+      audienceNeed: "A visitor ready to ask, book, visit, or order.",
+      businessGoal: "Complete the primary conversion.",
+      cta: cta("Send message", "primary", "#contact-form"),
+      sections: [
+        section(
+          "S-01",
+          "Contact details",
+          "Show confirmed contact channels and response expectations.",
+          "A visitor ready to act",
+          ["Confirmed phone, messaging, email, or address", "Response expectation"],
+          null,
+          "Remove friction from the final step."
+        ),
+        section(
+          "S-02",
+          "Contact form",
+          "Collect only the information needed to respond.",
+          "A visitor who prefers a form",
+          ["Required fields", "Privacy note", "Success and error states"],
+          cta("Send message", "primary", "#contact-form"),
+          "Complete the primary conversion."
+        )
+      ],
+      status: "proposed"
+    }
+  ];
+
+  const sitemap = {
+    schemaVersion: "1.0.0",
+    projectId,
+    createdAt: now,
+    primaryAudience: audience,
+    navigation: {
+      primary: pages.map((page, index) => ({
+        label: page.title,
+        pageId: page.id,
+        order: index + 1
+      })),
+      secondary: [],
+      utility: []
+    },
+    pages,
+    conversionPoints: [
+      {
+        pageId: "P-04",
+        action: primaryConversion,
+        type: "primary",
+        businessGoal: "Complete the intended conversion."
+      },
+      {
+        pageId: "P-02",
+        action: `View ${offerLabel.toLowerCase()} then contact`,
+        type: "secondary",
+        businessGoal: "Reduce uncertainty before contact."
+      }
+    ],
+    scopeNotes: ["Only pages with a distinct purpose are included."],
+    limitations: [
+      "Fixture data is synthetic and represents no real client.",
+      "No analytics or search-demand data were supplied."
+    ]
+  };
+
+  const pageStructure = {
+    schemaVersion: "1.0.0",
+    projectId,
+    createdAt: now,
+    pages: pages.map((page) => ({
+      pageId: page.id,
+      title: page.title,
+      pagePurpose: page.purpose,
+      sections: page.sections.map((item, index) => ({
+        order: index + 1,
+        sectionId: item.id,
+        heading: item.name,
+        purpose: item.purpose,
+        level: index === 0 ? "primary" : "secondary",
+        contentItems: item.contentRequirements,
+        cta: item.cta
+      })),
+      mobileNote: "Keep the primary purpose and CTA before secondary detail."
+    })),
+    mobilePriorities: [
+      "Offer and primary action appear before secondary detail.",
+      "Navigation remains understandable without hover."
+    ],
+    limitations: ["No usability testing was supplied."]
+  };
+
+  const userFlows = {
+    schemaVersion: "1.0.0",
+    projectId,
+    createdAt: now,
+    primaryFlowId: "UF-01",
+    flows: [
+      {
+        id: "UF-01",
+        name: "Understand the offer and make contact",
+        audience,
+        priority: "primary",
+        entryPoints: ["Search result", "Social profile link", "Direct visit"],
+        goal: primaryConversion,
+        steps: [
+          {
+            order: 1,
+            pageId: "P-01",
+            action: "Read the offer summary and choose a next step.",
+            expectation: "The offer and audience are clear immediately.",
+            frictionRisk: "Unclear offer wording.",
+            evidenceFindingIds: [offerFinding, audienceFinding]
+          },
+          {
+            order: 2,
+            pageId: "P-02",
+            action: "Review the offer detail.",
+            expectation: "Key questions are answered without contacting the business.",
+            frictionRisk: "Missing prices or availability.",
+            evidenceFindingIds: [offerFinding]
+          },
+          {
+            order: 3,
+            pageId: "P-04",
+            action: "Use a confirmed contact channel.",
+            expectation: "The next step and response expectation are clear.",
+            frictionRisk: "Unconfirmed contact details.",
+            evidenceFindingIds: [experienceFinding]
+          }
+        ],
+        conversionPoint: {
+          pageId: "P-04",
+          action: primaryConversion,
+          type: "primary"
+        },
+        successSignal: "A contact action is completed through a confirmed channel.",
+        accessibilityNotes: [
+          "Form fields have visible labels and keyboard-operable controls."
+        ],
+        evidenceFindingIds: [offerFinding, audienceFinding, experienceFinding]
+      },
+      {
+        id: "UF-02",
+        name: "Check how to visit",
+        audience,
+        priority: "secondary",
+        entryPoints: ["Search result for location", "Social profile"],
+        goal: "Find confirmed location and contact information.",
+        steps: [
+          {
+            order: 1,
+            pageId: "P-04",
+            action: "Read the confirmed location and contact details.",
+            expectation: "The visitor can identify whether and how to visit.",
+            frictionRisk: "Location or hours are unconfirmed.",
+            evidenceFindingIds: [experienceFinding]
+          }
+        ],
+        conversionPoint: {
+          pageId: "P-04",
+          action: "Open directions or a confirmed contact channel",
+          type: "secondary"
+        },
+        successSignal: "The visitor reaches a confirmed location or contact channel.",
+        accessibilityNotes: ["Directions are available as text, not only a map."],
+        evidenceFindingIds: [experienceFinding]
+      }
+    ],
+    limitations: ["Journey assumptions are not verified by analytics or usability testing."]
+  };
+
+  const contentRequirements = {
+    schemaVersion: "1.0.0",
+    projectId,
+    createdAt: now,
+    contentTypes: [
+      {
+        id: "CT-01",
+        name: "Page copy",
+        purpose: "Explain the offer, audience, and next step.",
+        pageIds: pages.map((page) => page.id),
+        fields: [
+          {
+            name: "title",
+            type: "text",
+            required: true,
+            owner: "client",
+            status: "missing"
+          },
+          {
+            name: "body",
+            type: "rich_text",
+            required: true,
+            owner: "freelancer",
+            status: "to_create"
+          }
+        ],
+        status: "to_create"
+      },
+      {
+        id: "CT-02",
+        name: "Contact details",
+        purpose: "Provide confirmed ways to make contact.",
+        pageIds: ["P-04"],
+        fields: [
+          {
+            name: "channel",
+            type: "text",
+            required: true,
+            owner: "client",
+            status: "missing"
+          },
+          {
+            name: "availability",
+            type: "text",
+            required: true,
+            owner: "client",
+            status: "unknown"
+          }
+        ],
+        status: "missing"
+      }
+    ],
+    pageContent: pages.map((page) => ({
+      pageId: page.id,
+      items: page.sections.map((item) => ({
+        contentItem: `${item.name} content`,
+        neededFor: item.purpose,
+        owner: item.id === "S-01" && page.id === "P-04" ? "client" : "freelancer",
+        status: item.id === "S-01" && page.id === "P-04" ? "missing" : "to_create",
+        sourceFindingIds: [offerFinding, identityFinding]
+      })),
+      gaps: [
+        {
+          item: `Confirmed content for ${page.title}`,
+          impact: "Page cannot be completed until supplied.",
+          owner: "client",
+          status: "missing"
+        }
+      ]
+    })),
+    contentRisks: [
+      {
+        risk: "Contact details are not confirmed.",
+        impact: "The primary conversion cannot be completed.",
+        mitigation: "Client supplies and confirms every channel before build."
+      }
+    ],
+    limitations: ["Content status reflects fixture generation, not a real client handoff."]
+  };
+
+  await writeFile(
+    path.join(workspace, "experience", "sitemap.json"),
+    `${JSON.stringify(sitemap, null, 2)}\n`,
+    "utf8"
+  );
+  await writeFile(
+    path.join(workspace, "experience", "user-flows.json"),
+    `${JSON.stringify(userFlows, null, 2)}\n`,
+    "utf8"
+  );
+  await writeFile(
+    path.join(workspace, "experience", "page-structure.json"),
+    `${JSON.stringify(pageStructure, null, 2)}\n`,
+    "utf8"
+  );
+  await writeFile(
+    path.join(workspace, "experience", "content-requirements.json"),
+    `${JSON.stringify(contentRequirements, null, 2)}\n`,
+    "utf8"
+  );
+  await writeFile(
+    path.join(workspace, "experience", "ux-proposal.md"),
+    `# UX and Information Architecture — ${scenario.businessName}
+
+## Decision requested
+- Pages proposed: ${pages.map((page) => page.title).join(", ")}
+- Confirm page scope, journeys, and content ownership.
+
+## Evidence and constraints
+- Audience: ${audience}
+- Primary conversion: ${primaryConversion}
+- Art direction: ${artDirection.recommendation.conceptId} ${artDirection.concepts.find((item) => item.id === artDirection.recommendation.conceptId)?.name ?? ""}
+- Research findings: ${[offerFinding, audienceFinding, experienceFinding].join(", ")}
+
+## Sitemap
+${pages.map((page) => `- ${page.id} ${page.title} (${page.path}): ${page.purpose}`).join("\n")}
+
+## User journeys
+- Primary: ${userFlows.flows[0].name} → ${userFlows.flows[0].conversionPoint.action}
+- Secondary: ${userFlows.flows[1].name}
+
+## Content requirements
+- Content types: ${contentRequirements.contentTypes.map((item) => item.name).join(", ")}
+- Critical gaps: ${contentRequirements.contentRisks.map((item) => item.risk).join("; ")}
+
+## Scope and open questions
+- Scope is limited to the pages above.
+- Content ownership and contact details must be confirmed.
+`,
+    "utf8"
+  );
+
+  await writeFile(
+    path.join(stageDir, "sitemap.md"),
+    `# Sitemap — ${scenario.businessName}\n\n${pages.map((page) => `- ${page.id} ${page.title} (${page.path})`).join("\n")}\n`,
+    "utf8"
+  );
+  await writeFile(
+    path.join(stageDir, "page-inventory.md"),
+    `# Page Inventory — ${scenario.businessName}\n\n${pages.map((page) => `- ${page.id} ${page.title}: ${page.purpose} Audience: ${page.audienceNeed} Goal: ${page.businessGoal}`).join("\n")}\n`,
+    "utf8"
+  );
+  await writeFile(
+    path.join(stageDir, "user-flows.md"),
+    `# User Flows — ${scenario.businessName}\n\n${userFlows.flows.map((flow) => `## ${flow.id} ${flow.name}\n${flow.steps.map((step) => `- ${step.order}. ${step.pageId}: ${step.action}`).join("\n")}`).join("\n\n")}\n`,
+    "utf8"
+  );
+  await writeFile(
+    path.join(stageDir, "content-model.md"),
+    `# Content Model — ${scenario.businessName}\n\n${contentRequirements.contentTypes.map((type) => `## ${type.id} ${type.name}\n${type.fields.map((field) => `- ${field.name} (${field.type}, ${field.status}, owner: ${field.owner})`).join("\n")}`).join("\n\n")}\n`,
+    "utf8"
+  );
+  await writeFile(
+    path.join(stageDir, "requirements.md"),
+    `# Requirements — ${scenario.businessName}\n\n- Functional: contact action only; no unconfirmed integrations.\n- SEO: semantic headings, descriptive titles, indexable pages.\n- Accessibility: keyboard operation, visible labels, text alternatives.\n- Mobile: primary purpose and CTA before secondary detail.\n`,
+    "utf8"
+  );
+
+  const gate = {
+    schemaVersion: "1.0.0",
+    stage: "P5",
+    version: 1,
+    revisionOf: null,
+    status: "in_review",
+    inputs: [
+      { path: "project.json", kind: "project_manifest" },
+      { path: "internal/stages/P4-art-direction/v1/gate.json", kind: "approval" },
+      { path: "design/art-direction.json", kind: "research_source" },
+      { path: "research/business_analysis.json", kind: "research_source" }
+    ],
+    outputs: [
+      { path: "experience/sitemap.json", audience: "internal" },
+      { path: "experience/user-flows.json", audience: "internal" },
+      { path: "experience/page-structure.json", audience: "internal" },
+      { path: "experience/content-requirements.json", audience: "internal" },
+      { path: "experience/ux-proposal.md", audience: "internal" },
+      { path: "internal/stages/P5-ux-ia/v1/sitemap.md", audience: "internal" },
+      { path: "internal/stages/P5-ux-ia/v1/page-inventory.md", audience: "internal" },
+      { path: "internal/stages/P5-ux-ia/v1/user-flows.md", audience: "internal" },
+      { path: "internal/stages/P5-ux-ia/v1/content-model.md", audience: "internal" },
+      { path: "internal/stages/P5-ux-ia/v1/requirements.md", audience: "internal" },
+      { path: "client/reviews/ia-review.md", audience: "client" }
+    ],
+    validation: {
+      passed: true,
+      validatedAt: now,
+      validatedBy: "scenario test fixture",
+      checks: [
+        { id: "schema", status: "pass" },
+        { id: "every-page-has-purpose-audience-goal", status: "pass" },
+        { id: "every-section-has-purpose-and-content", status: "pass" },
+        { id: "primary-journey-covers-conversion", status: "pass" },
+        { id: "page-and-section-references-resolve", status: "pass" },
+        { id: "content-gaps-owned", status: "pass" },
+        { id: "mobile-and-accessibility-addressed", status: "pass" }
+      ]
+    },
+    approval: {
+      required: true,
+      approvedBy: null,
+      approvedAt: null,
+      notes: null
+    },
+    openIssues: [
+      "Contact details must be confirmed.",
+      "Page copy must be supplied or written.",
+      "Journey assumptions need client confirmation."
+    ],
+    nextStage: "P6"
+  };
+  await writeFile(path.join(stageDir, "gate.json"), `${JSON.stringify(gate, null, 2)}\n`, "utf8");
+
+  await writeFile(
+    path.join(workspace, "client", "reviews", "ia-review.md"),
+    `> **Status:** DRAFT — structure review requested\n> **Version:** 1\n> **Based on:** P5 UX and IA v1\n> **Prepared:** ${now.slice(0, 10)}\n\n# IA Review — ${scenario.businessName}\n\nProposed pages: ${pages.map((page) => page.title).join(", ")}. Please confirm the sitemap, journeys, conversion points, and content ownership.\n`,
+    "utf8"
+  );
+
+  return { sitemap, userFlows, pageStructure, contentRequirements };
 }
 
 async function runScenario(scenario) {
@@ -1304,12 +1853,14 @@ async function runScenario(scenario) {
   await writeP1(workspace, scenario, now);
   const analysis = await writeP2(workspace, scenario, projectId, now);
   const interpretation = await writeP3(workspace, scenario, projectId, now, analysis);
-  const artDirection = await writeP4(workspace, scenario, projectId, now, analysis);
+  const pendingArtDirection = await writeP4(workspace, scenario, projectId, now, analysis);
+  const artDirection = await approveP4ForP5(workspace, pendingArtDirection, now);
+  const experience = await writeP5(workspace, scenario, projectId, now, analysis, artDirection);
 
   const projectFile = path.join(workspace, "project.json");
   const project = await readJson(projectFile);
   project.updatedAt = now;
-  project.currentStage = "P4";
+  project.currentStage = "P5";
   project.stages.P0 = {
     status: "approved",
     currentVersion: 1,
@@ -1339,6 +1890,13 @@ async function runScenario(scenario) {
     approvedAt: now
   };
   project.stages.P4 = {
+    status: "approved",
+    currentVersion: 1,
+    approvedVersion: 1,
+    startedAt: now,
+    approvedAt: now
+  };
+  project.stages.P5 = {
     status: "in_review",
     currentVersion: 1,
     approvedVersion: 0,
@@ -1561,15 +2119,100 @@ async function runScenario(scenario) {
     assert(reference.copyingRisk, `${scenario.id}: ${reference.id} has no copying-risk note`);
   }
   assert(
-    artFile.decision.status === "pending" &&
-      artFile.decision.selectedConceptId === null &&
-      artFile.decision.approvedBy === null,
-    `${scenario.id}: art direction must remain pending until a human approves`
+    pendingArtDirection.decision.status === "pending" &&
+      pendingArtDirection.decision.selectedConceptId === null &&
+      pendingArtDirection.decision.approvedBy === null,
+    `${scenario.id}: art direction must start pending until a human approves`
+  );
+  assert(
+    artFile.decision.status === "approved" &&
+      artFile.decision.selectedConceptId === artFile.recommendation.conceptId &&
+      artFile.decision.approvedBy &&
+      artFile.decision.approvedAt,
+    `${scenario.id}: approved art direction must record the selected concept and approver`
   );
   assert(
     artFile.recommendation.conceptId === "C-01",
-    `${scenario.id}: art direction should record a recommendation without selecting it`
+    `${scenario.id}: art direction should record a recommendation`
   );
+
+  const sitemap = await readJson(path.join(workspace, "experience", "sitemap.json"));
+  const flows = await readJson(path.join(workspace, "experience", "user-flows.json"));
+  const structure = await readJson(path.join(workspace, "experience", "page-structure.json"));
+  const content = await readJson(
+    path.join(workspace, "experience", "content-requirements.json")
+  );
+  assert(sitemap.pages.length >= 3, `${scenario.id}: sitemap is too thin`);
+  const pageIds = new Set(sitemap.pages.map((page) => page.id));
+  assert(pageIds.size === sitemap.pages.length, `${scenario.id}: duplicate page IDs`);
+  for (const page of sitemap.pages) {
+    assert(
+      page.purpose && page.audienceNeed && page.businessGoal && page.sections.length,
+      `${scenario.id}: ${page.id} lacks purpose, audience, goal, or sections`
+    );
+    for (const section of page.sections) {
+      assert(
+        section.purpose &&
+          section.audienceNeed &&
+          section.contentRequirements.length &&
+          section.businessGoal,
+        `${scenario.id}: ${page.id}/${section.id} is missing required fields`
+      );
+    }
+  }
+  assert(
+    sitemap.conversionPoints.some((point) => point.type === "primary"),
+    `${scenario.id}: sitemap must record a primary conversion point`
+  );
+  for (const point of sitemap.conversionPoints) {
+    assert(pageIds.has(point.pageId), `${scenario.id}: conversion point has unknown page`);
+  }
+  const flowIds = new Set(flows.flows.map((flow) => flow.id));
+  assert(flowIds.has(flows.primaryFlowId), `${scenario.id}: primary flow does not exist`);
+  const primaryFlow = flows.flows.find((flow) => flow.id === flows.primaryFlowId);
+  assert(primaryFlow.priority === "primary", `${scenario.id}: primary flow is not primary`);
+  assert(
+    primaryFlow.conversionPoint &&
+      pageIds.has(primaryFlow.conversionPoint.pageId) &&
+      primaryFlow.conversionPoint.type === "primary",
+    `${scenario.id}: primary flow does not cover a primary conversion`
+  );
+  for (const flow of flows.flows) {
+    for (const step of flow.steps) {
+      assert(pageIds.has(step.pageId), `${scenario.id}: ${flow.id} has unknown page step`);
+    }
+  }
+  assert(
+    structure.pages.length === sitemap.pages.length,
+    `${scenario.id}: page structure does not cover every page`
+  );
+  for (const page of structure.pages) {
+    const sourcePage = sitemap.pages.find((item) => item.id === page.pageId);
+    assert(sourcePage, `${scenario.id}: page structure has unknown page ${page.pageId}`);
+    const sectionIds = new Set(sourcePage.sections.map((item) => item.id));
+    for (const section of page.sections) {
+      assert(
+        sectionIds.has(section.sectionId),
+        `${scenario.id}: page structure references unknown section ${section.sectionId}`
+      );
+    }
+  }
+  for (const page of content.pageContent) {
+    assert(pageIds.has(page.pageId), `${scenario.id}: content requirements has unknown page`);
+    for (const gap of page.gaps) {
+      assert(gap.owner && gap.status, `${scenario.id}: content gap has no owner or status`);
+    }
+  }
+  for (const type of content.contentTypes) {
+    for (const field of type.fields) {
+      assert(field.owner && field.status, `${scenario.id}: content field has no owner or status`);
+    }
+  }
+  assert(
+    content.contentRisks.length > 0,
+    `${scenario.id}: content requirements must record content risks`
+  );
+  assert(experience.sitemap.pages.length === sitemap.pages.length, `${scenario.id}: P5 fixture mismatch`);
 
   console.log(`PASS ${scenario.id} (${scenario.businessName})`);
   if (!KEEP) await rm(tmpRoot, { recursive: true, force: true });

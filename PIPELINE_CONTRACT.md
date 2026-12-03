@@ -41,6 +41,7 @@ live at any path outside the framework tree. A workspace contains:
 ├── research/                    # internal structured profiles and discovery report
 ├── strategy/                    # internal brand interpretation and messaging platform
 ├── design/                      # internal art direction concepts and selection
+├── experience/                  # internal sitemap, journeys, page structure, content
 ├── internal/
 │   ├── findings.json            # evidence register
 │   ├── sources/                 # supplied and captured source material
@@ -143,7 +144,7 @@ Every output has exactly one audience:
 
 | Audience | Location | Sharing |
 | --- | --- | --- |
-| `internal` | `internal/`, `inputs/`, `research/`, `strategy/`, `design/` | Never shared directly. |
+| `internal` | `internal/`, `inputs/`, `research/`, `strategy/`, `design/`, `experience/` | Never shared directly. |
 | `client` | `client/` | Client-safe only after approval or when clearly marked draft. |
 | `deliverable` | `deliverables/` | Final output, released only when approved. |
 
@@ -594,6 +595,11 @@ P5 requires the approved P4 gate and the selected art direction. P6 may not star
 
 | Output | Audience | Minimum content |
 | --- | --- | --- |
+| `experience/sitemap.json` | internal | Page hierarchy, navigation, sections, conversion points |
+| `experience/user-flows.json` | internal | Priority journeys, steps, friction, evidence |
+| `experience/page-structure.json` | internal | Section order and content hierarchy |
+| `experience/content-requirements.json` | internal | Content model, ownership, gaps, risks |
+| `experience/ux-proposal.md` | internal | Readable UX, scope, and content proposal |
 | `internal/stages/P5-ux-ia/v<N>/sitemap.md` | internal | Hierarchy and navigation |
 | `internal/stages/P5-ux-ia/v<N>/page-inventory.md` | internal | Page, audience, goal, content, status |
 | `internal/stages/P5-ux-ia/v<N>/user-flows.md` | internal | Priority journeys and conversion |
@@ -605,6 +611,7 @@ P5 requires the approved P4 gate and the selected art direction. P6 may not star
 **Validation requirements**
 
 - Every page has an audience, purpose, and required content.
+- The four `experience/*.json` files validate, and page/section references resolve across them.
 - Primary journeys cover the main conversion or contact path.
 - Content gaps are marked, not filled with invented claims.
 - Scope changes are recorded as change requests.

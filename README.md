@@ -8,7 +8,7 @@ The framework is operated through [OpenCode](https://opencode.ai) and is designe
 client production work, not a design experiment.
 
 > **Status: foundation.** The repository structure, contracts, schemas, workspace
-> scaffolding, global `/b2d` command, orchestrator, and P0–P4 stage skills exist. P5–P7 stage
+> scaffolding, global `/b2d` command, orchestrator, and P0–P5 stage skills exist. P6–P7 stage
 > skills and the full interactive workflow are intentionally not implemented yet.
 
 ## Why B2D exists
@@ -59,7 +59,8 @@ B2D/
 │   ├── b2d-discovery/            # P1 discovery procedure
 │   ├── b2d-research/             # P2 business research procedure
 │   ├── b2d-brand-interpretation/ # P3 brand interpretation procedure
-│   └── b2d-art-direction/        # P4 art direction procedure
+│   ├── b2d-art-direction/        # P4 art direction procedure
+│   └── b2d-ux-architecture/      # P5 UX and information architecture procedure
 ├── projects/                     # Client workspaces (Git-ignored)
 ├── core/
 │   ├── schemas/                  # JSON Schemas (project, findings, gates, profiles, research, strategy, design)
@@ -138,13 +139,19 @@ to the checkout, or set `B2D_SKILLS_PATH` to its skills directory before running
 ├── design/                       # Internal art direction
 │   ├── art-direction.json        # Written during P4
 │   └── art-direction-proposal.md # Written during P4
+├── experience/                   # Internal UX and IA
+│   ├── sitemap.json              # Written during P5
+│   ├── user-flows.json           # Written during P5
+│   ├── page-structure.json       # Written during P5
+│   ├── content-requirements.json # Written during P5
+│   └── ux-proposal.md            # Written during P5
 ├── internal/                     # Freelancer-only
 │   ├── findings.json             # Structured evidence findings
 │   ├── sources/                  # Supplied and captured source material
 │   ├── stages/
 │   │   ├── P0-intake/v1/         # created when P0 starts
 │   │   ├── P1-discovery/v1/      # created when P1 starts
-│   │   └── ...                   # P5–P7
+│   │   └── ...                   # P6–P7
 │   └── approvals/
 ├── client/                       # Approved or clearly labelled client-facing docs
 │   ├── brief/
@@ -177,9 +184,12 @@ The validator checks:
 - `internal/findings.json` against the finding schema;
 - `research/client_profile.json`, `inputs/asset-inventory.json`,
   `research/business_profile.json`, `research/business_analysis.json`,
-  `strategy/brand_interpretation.json`, and `design/art-direction.json` against their schemas
-  when present;
-- brand and art-direction finding references resolve to existing research findings;
+  `strategy/brand_interpretation.json`, `design/art-direction.json`,
+  `experience/sitemap.json`, `experience/user-flows.json`,
+  `experience/page-structure.json`, and `experience/content-requirements.json` against their
+  schemas when present;
+- brand, art-direction, and UX finding references resolve to existing research findings;
+- page and section references resolve across the experience files;
 - every `internal/stages/*/v*/gate.json` against the stage-gate schema;
 - gate stage/version consistency, approval completeness, output existence, output audience
   placement, and `currentStage` sequencing.

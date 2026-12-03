@@ -62,6 +62,7 @@ Examples:
 | Internal | `research/` | Structured client/business profiles and discovery report; never shared directly. |
 | Internal | `strategy/` | Brand interpretation and messaging platform; never shared directly. |
 | Internal | `design/` | Art direction concepts, references, and selection; never shared directly. |
+| Internal | `experience/` | Sitemap, journeys, page structure, content requirements; never shared directly. |
 | Client-facing | `client/brief/` and `client/reviews/` | Curated, labelled, no raw notes. |
 | Final | `deliverables/website/` and `deliverables/design-system/` | Self-contained and approved. |
 | Retired | `archive/` | Preserved for audit, not current. |

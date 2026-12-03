@@ -38,8 +38,8 @@ Architectural constraints:
 
 - `.opencode/commands/b2d.md` is the versioned source of the thin router invoked as `/b2d`.
 - `skills/` holds reusable skills: `b2d-orchestrator`, `b2d-intake` (P0),
-  `b2d-discovery` (P1), `b2d-research` (P2), `b2d-brand-interpretation` (P3), and
-  `b2d-art-direction` (P4).
+  `b2d-discovery` (P1), `b2d-research` (P2), `b2d-brand-interpretation` (P3),
+  `b2d-art-direction` (P4), and `b2d-ux-architecture` (P5).
 - `scripts/install-global.mjs` copies the command to `~/.config/opencode/commands/b2d.md`
   and registers `~/Developer/business-to-design/skills` in the global config.
 - `AGENTS.md` is auto-discovered project instruction.
@@ -68,6 +68,7 @@ One directory per client, created under the projects root:
 ├── research/        # structured client and business profiles, discovery report
 ├── strategy/        # brand interpretation and messaging platform
 ├── design/          # art direction concepts, references, and selection
+├── experience/      # sitemap, user journeys, page structure, content requirements
 ├── internal/        # private working material
 ├── client/          # curated client-facing material
 ├── deliverables/    # final website and design system
@@ -90,12 +91,13 @@ the framework can be shared or globally installed without leaking client materia
 | `scripts/` | Creation and validation | Versioned |
 | `docs/` | Human guidance | Versioned |
 | `.opencode/commands/` | Source of the slash-command router | Versioned |
-| `skills/` | Reusable global skills (orchestrator, P0–P4) | Versioned |
+| `skills/` | Reusable global skills (orchestrator, P0–P5) | Versioned |
 | `projects/` | Local client workspaces, Git-ignored | Per project |
 | Client `inputs/` | Intake brief, asset inventory, original files | Per project |
 | Client `research/` | Structured client and business profiles | Per project |
 | Client `strategy/` | Brand interpretation and messaging platform | Per project |
 | Client `design/` | Art direction concepts and selection | Per project |
+| Client `experience/` | Sitemap, journeys, page structure, content requirements | Per project |
 | Client `internal/` | Private research and drafts | Per project |
 | Client `client/` | Curated client documents | Per project |
 | Client `deliverables/` | Final output | Per release |
@@ -181,8 +183,12 @@ safety net.
 - Schema validation: `project.json`, `findings.json`, every `gate.json`,
   `research/client_profile.json`, `inputs/asset-inventory.json`,
   `research/business_profile.json`, `research/business_analysis.json`,
-  `strategy/brand_interpretation.json`, and `design/art-direction.json`.
-- Referential checks: findings `projectId` matches project; gate stage/version matches path.
+  `strategy/brand_interpretation.json`, `design/art-direction.json`,
+  `experience/sitemap.json`, `experience/user-flows.json`,
+  `experience/page-structure.json`, and `experience/content-requirements.json`.
+- Referential checks: findings `projectId` matches project; gate stage/version matches path;
+  research finding references resolve; page and section references resolve across experience
+  files.
 - Approval checks: approved gates must have passed validation and approval fields.
 - Output checks: declared outputs exist, do not escape the workspace, and match their audience
   directory.
@@ -254,7 +260,7 @@ and keeps client workspaces portable.
 
 Future implementation stages should add:
 
-- `skills/b2d-p5-ux-ia/` … `skills/b2d-p7-build-qa/` — remaining stage instructions.
+- `skills/b2d-p6-design-system/` … `skills/b2d-p7-build-qa/` — remaining stage instructions.
 - Stage document templates under `core/templates/stages/`.
 - A stage-version helper that creates `v<N>/gate.json` safely.
 - A client-facing redaction checklist generator.
