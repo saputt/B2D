@@ -2334,6 +2334,348 @@ async function writeP6(workspace, scenario, projectId, now, artDirection, experi
   return { tokens, typography, colorPalette, layoutSpec, components, interactionSpec };
 }
 
+async function approveP6ForP7(workspace, now) {
+  const gatePath = path.join(
+    workspace,
+    "internal",
+    "stages",
+    "P6-design-system",
+    "v1",
+    "gate.json"
+  );
+  const gate = await readJson(gatePath);
+  gate.status = "approved";
+  gate.approval = {
+    required: true,
+    approvedBy: "Synthetic test approver",
+    approvedAt: now,
+    notes: "Test fixture only; not a real client approval."
+  };
+  await writeFile(gatePath, `${JSON.stringify(gate, null, 2)}\n`, "utf8");
+
+  await mkdir(path.join(workspace, "deliverables", "design-system"), { recursive: true });
+  await writeFile(
+    path.join(workspace, "deliverables", "design-system", "README.md"),
+    "# Design System Release\n\nSynthetic fixture release for P7 validation.\n",
+    "utf8"
+  );
+}
+
+async function writeP7(workspace, scenario, projectId, now, experience, designSystem) {
+  const stageDir = path.join(workspace, "internal", "stages", "P7-build-qa", "v1");
+  const screenshotsDir = path.join(stageDir, "screenshots");
+  await mkdir(screenshotsDir, { recursive: true });
+  await mkdir(path.join(workspace, "delivery"), { recursive: true });
+  await mkdir(path.join(workspace, "deliverables", "website"), { recursive: true });
+
+  const pageIds = experience.sitemap.pages.map((page) => page.id);
+  const screenshotPaths = [
+    "internal/stages/P7-build-qa/v1/screenshots/home-390.png",
+    "internal/stages/P7-build-qa/v1/screenshots/home-768.png",
+    "internal/stages/P7-build-qa/v1/screenshots/home-1440.png"
+  ];
+  for (const relativePath of screenshotPaths) {
+    await writeFile(path.join(workspace, relativePath), PNG_1X1);
+  }
+
+  const qaReport = {
+    schemaVersion: "1.0.0",
+    projectId,
+    createdAt: now,
+    sourceStage: "P7",
+    environment: {
+      url: "http://localhost:4321",
+      build: `fixture-build-${scenario.id}`,
+      browser: "Chromium 126",
+      operatingSystem: "Linux"
+    },
+    testedViewports: [
+      { name: "mobile", width: 390, height: 844 },
+      { name: "tablet", width: 768, height: 1024 },
+      { name: "desktop", width: 1440, height: 900 }
+    ],
+    pagesTested: pageIds,
+    functionalTests: [
+      {
+        id: "FT-01",
+        name: "Home page loads with approved content",
+        status: "pass",
+        notes: "All approved sections render without placeholder copy."
+      },
+      {
+        id: "FT-02",
+        name: "Primary navigation reaches every approved page",
+        status: "pass",
+        notes: "Keyboard and pointer navigation both work."
+      },
+      {
+        id: "FT-03",
+        name: "Contact form validates and submits",
+        status: "pass",
+        notes: "Required-field errors and success state were exercised in the fixture."
+      }
+    ],
+    accessibilityObservations: [
+      {
+        id: "AX-01",
+        area: "Semantic structure",
+        observation: "Each page exposes one main landmark and one h1.",
+        status: "pass"
+      },
+      {
+        id: "AX-02",
+        area: "Keyboard and focus",
+        observation: "Every interactive element is reachable with a visible focus ring.",
+        status: "pass"
+      },
+      {
+        id: "AX-03",
+        area: "Forms",
+        observation: "Inputs have visible labels and errors are linked to fields.",
+        status: "pass"
+      }
+    ],
+    visualIssues: [
+      {
+        id: "VQ-01",
+        area: "Mobile hero spacing",
+        severity: "major",
+        description: "Hero content sat too close to the header at 390px.",
+        evidence: screenshotPaths[0],
+        status: "fixed",
+        fix: "Applied the approved mobile section spacing token."
+      },
+      {
+        id: "VQ-02",
+        area: "Desktop navigation alignment",
+        severity: "minor",
+        description: "Navigation items were off by 4px at 1440px.",
+        evidence: screenshotPaths[2],
+        status: "fixed",
+        fix: "Aligned navigation to the container edge."
+      }
+    ],
+    performanceObservations: [
+      {
+        id: "PF-01",
+        metric: "Largest Contentful Paint",
+        observed: "1.8s",
+        target: "<= 2.5s",
+        status: "pass",
+        notes: "Measured on the local preview build with the agreed throttling profile."
+      },
+      {
+        id: "PF-02",
+        metric: "Cumulative Layout Shift",
+        observed: "0.02",
+        target: "<= 0.1",
+        status: "pass",
+        notes: "Images reserve space before loading."
+      }
+    ],
+    screenshotEvidence: [
+      {
+        id: "SS-01",
+        path: screenshotPaths[0],
+        viewport: "390x844",
+        capturedAt: now,
+        inspected: true
+      },
+      {
+        id: "SS-02",
+        path: screenshotPaths[1],
+        viewport: "768x1024",
+        capturedAt: now,
+        inspected: true
+      },
+      {
+        id: "SS-03",
+        path: screenshotPaths[2],
+        viewport: "1440x900",
+        capturedAt: now,
+        inspected: true
+      }
+    ],
+    knownLimitations: [
+      "Fixture screenshots are synthetic and do not represent a real client site.",
+      "Cross-browser testing was limited to the fixture browser profile."
+    ],
+    remainingIssues: [],
+    verdict: "ready"
+  };
+
+  const qaMarkdown = `# QA Report — ${scenario.businessName}
+
+## Tested viewports
+- 390 × 844 (mobile)
+- 768 × 1024 (tablet)
+- 1440 × 900 (desktop)
+
+## Functional tests
+${qaReport.functionalTests.map((test) => `- ${test.id} ${test.name}: ${test.status} — ${test.notes}`).join("\n")}
+
+## Accessibility observations
+${qaReport.accessibilityObservations.map((item) => `- ${item.id} ${item.area}: ${item.status} — ${item.observation}`).join("\n")}
+
+## Visual issues
+${qaReport.visualIssues.map((issue) => `- ${issue.id} ${issue.severity} ${issue.area}: ${issue.status} — ${issue.description} Fix: ${issue.fix}`).join("\n")}
+
+## Performance observations
+${qaReport.performanceObservations.map((item) => `- ${item.id} ${item.metric}: ${item.observed} against ${item.target} — ${item.status}`).join("\n")}
+
+## Screenshot evidence
+${qaReport.screenshotEvidence.map((item) => `- ${item.id} ${item.viewport}: ${item.path} (inspected: ${item.inspected})`).join("\n")}
+
+## Known limitations
+${qaReport.knownLimitations.map((item) => `- ${item}`).join("\n")}
+
+## Remaining issues
+- None blocking.
+
+## Verdict
+${qaReport.verdict}
+`;
+
+  const handover = `# Handover Report — ${scenario.businessName}
+
+## Website overview
+Synthetic fixture site built to exercise the B2D P7 QA workflow.
+
+## Implemented pages
+${experience.sitemap.pages.map((page) => `- ${page.id} ${page.title} (${page.path})`).join("\n")}
+
+## Features
+- Responsive navigation.
+- Approved page sections from the P5 structure.
+- Contact form with validation and success/error states.
+
+## Technology stack
+- Static HTML and CSS in the fixture.
+- Existing client stack would be recorded here in a real project.
+
+## Asset information
+- No production photography was supplied for the fixture.
+- Real assets remain subject to the P6 asset direction and licensing.
+
+## Deployment instructions
+- Build the approved site into \`deliverables/website/\`.
+- Deploy through the client's agreed hosting process.
+- Run the launch checklist before any public release.
+
+## Known limitations
+- Fixture content is synthetic.
+- No production domain or analytics integration was exercised.
+
+## Maintenance notes
+- Post-launch fixes use a new P7 version.
+- Maintenance and support are not implied without a separate agreement.
+`;
+
+  await writeFile(
+    path.join(workspace, "delivery", "qa-report.json"),
+    `${JSON.stringify(qaReport, null, 2)}\n`,
+    "utf8"
+  );
+  await writeFile(path.join(workspace, "delivery", "qa-report.md"), qaMarkdown, "utf8");
+  await writeFile(
+    path.join(workspace, "delivery", "handover-report.md"),
+    handover,
+    "utf8"
+  );
+
+  await writeFile(
+    path.join(stageDir, "build-plan.md"),
+    `# Build Plan — ${scenario.businessName}\n\n## Stack\n- Existing static fixture stack; no framework was forced.\n\n## Environments\n- Local preview and production target to be confirmed.\n\n## Deployment\n- Build into \`deliverables/website/\` and follow the launch checklist.\n`,
+    "utf8"
+  );
+  await writeFile(
+    path.join(stageDir, "content-migration.md"),
+    `# Content Migration — ${scenario.businessName}\n\n${pageIds.map((pageId) => `- ${pageId}: approved content used; no placeholder claims.`).join("\n")}\n`,
+    "utf8"
+  );
+  await writeFile(path.join(stageDir, "qa-report.md"), qaMarkdown, "utf8");
+  await writeFile(
+    path.join(stageDir, "launch-checklist.md"),
+    `# Launch Checklist — ${scenario.businessName}\n\n- [ ] Domain and DNS confirmed.\n- [ ] Analytics and consent configured.\n- [ ] Redirects and legal pages checked.\n- [ ] Backup and rollback plan recorded.\n- [ ] Client acceptance recorded before public launch.\n`,
+    "utf8"
+  );
+  await writeFile(path.join(stageDir, "handoff.md"), handover, "utf8");
+
+  await writeFile(
+    path.join(workspace, "deliverables", "website", "index.html"),
+    `<!doctype html>\n<html lang="en">\n<head><meta charset="utf-8"><title>${scenario.businessName}</title></head>\n<body><main><h1>${scenario.businessName}</h1><p>Approved fixture content.</p></main></body>\n</html>\n`,
+    "utf8"
+  );
+
+  const gate = {
+    schemaVersion: "1.0.0",
+    stage: "P7",
+    version: 1,
+    revisionOf: null,
+    status: "in_review",
+    inputs: [
+      { path: "project.json", kind: "project_manifest" },
+      { path: "internal/stages/P6-design-system/v1/gate.json", kind: "approval" },
+      { path: "deliverables/design-system/README.md", kind: "stage_output" },
+      { path: "design/design-tokens.json", kind: "research_source" },
+      { path: "design/components.json", kind: "research_source" },
+      { path: "design/interaction-spec.json", kind: "research_source" },
+      { path: "experience/sitemap.json", kind: "research_source" },
+      { path: "experience/page-structure.json", kind: "research_source" },
+      { path: "experience/content-requirements.json", kind: "research_source" }
+    ],
+    outputs: [
+      { path: "internal/stages/P7-build-qa/v1/build-plan.md", audience: "internal" },
+      { path: "internal/stages/P7-build-qa/v1/content-migration.md", audience: "internal" },
+      { path: "internal/stages/P7-build-qa/v1/qa-report.md", audience: "internal" },
+      { path: "internal/stages/P7-build-qa/v1/launch-checklist.md", audience: "internal" },
+      { path: "internal/stages/P7-build-qa/v1/handoff.md", audience: "internal" },
+      { path: screenshotPaths[0], audience: "internal" },
+      { path: screenshotPaths[1], audience: "internal" },
+      { path: screenshotPaths[2], audience: "internal" },
+      { path: "delivery/qa-report.json", audience: "internal" },
+      { path: "delivery/qa-report.md", audience: "internal" },
+      { path: "delivery/handover-report.md", audience: "internal" },
+      { path: "deliverables/website/index.html", audience: "deliverable" }
+    ],
+    validation: {
+      passed: true,
+      validatedAt: now,
+      validatedBy: "scenario test fixture",
+      checks: [
+        { id: "schema", status: "pass" },
+        { id: "stack-and-conventions-recorded", status: "pass" },
+        { id: "content-and-assets-approved", status: "pass" },
+        { id: "pages-match-approved-sitemap", status: "pass" },
+        { id: "responsive-qa-390-768-1440", status: "pass" },
+        { id: "functional-flows-tested", status: "pass" },
+        { id: "accessibility-checked", status: "pass" },
+        { id: "performance-measured", status: "pass" },
+        { id: "screenshots-captured-and-inspected", status: "pass" },
+        { id: "no-critical-or-major-open-issues", status: "pass" },
+        { id: "metadata-seo-redirects-legal-checked", status: "pass" },
+        { id: "launch-and-rollback-documented", status: "pass" },
+        { id: "handover-complete", status: "pass" }
+      ]
+    },
+    approval: {
+      required: true,
+      approvedBy: null,
+      approvedAt: null,
+      notes: null
+    },
+    openIssues: [
+      "Client acceptance has not yet been recorded.",
+      "Production domain, analytics, and consent require confirmation.",
+      "Fixture screenshots are synthetic."
+    ],
+    nextStage: null
+  };
+  await writeFile(path.join(stageDir, "gate.json"), `${JSON.stringify(gate, null, 2)}\n`, "utf8");
+
+  return { qaReport };
+}
+
 async function runScenario(scenario) {
   const projectId = slugFor(scenario.businessName);
   const tmpRoot = await mkdtemp(path.join(os.tmpdir(), `b2d-${scenario.id}-`));
@@ -2446,11 +2788,20 @@ async function runScenario(scenario) {
     artDirection,
     approvedExperience
   );
+  await approveP6ForP7(workspace, now);
+  const visualQa = await writeP7(
+    workspace,
+    scenario,
+    projectId,
+    now,
+    approvedExperience,
+    designSystem
+  );
 
   const projectFile = path.join(workspace, "project.json");
   const project = await readJson(projectFile);
   project.updatedAt = now;
-  project.currentStage = "P6";
+  project.currentStage = "P7";
   project.stages.P0 = {
     status: "approved",
     currentVersion: 1,
@@ -2494,6 +2845,13 @@ async function runScenario(scenario) {
     approvedAt: now
   };
   project.stages.P6 = {
+    status: "approved",
+    currentVersion: 1,
+    approvedVersion: 1,
+    startedAt: now,
+    approvedAt: now
+  };
+  project.stages.P7 = {
     status: "in_review",
     currentVersion: 1,
     approvedVersion: 0,
@@ -2895,8 +3253,83 @@ async function runScenario(scenario) {
     path.join(workspace, "internal", "stages", "P6-design-system", "v1", "gate.json")
   );
   assert(
-    p6Gate.status === "in_review" && p6Gate.approval.approvedBy === null,
-    `${scenario.id}: P6 gate must remain unapproved until a human approves`
+    p6Gate.status === "approved" &&
+      p6Gate.approval.approvedBy &&
+      p6Gate.approval.approvedAt,
+    `${scenario.id}: P6 must be approved before P7`
+  );
+  assert(
+    await exists(path.join(workspace, "deliverables", "design-system", "README.md")),
+    `${scenario.id}: released design system is missing`
+  );
+
+  const qaReport = visualQa.qaReport;
+  assert(qaReport.sourceStage === "P7", `${scenario.id}: QA report is not a P7 report`);
+  const qaWidths = new Set(qaReport.testedViewports.map((viewport) => viewport.width));
+  for (const width of [390, 768, 1440]) {
+    assert(qaWidths.has(width), `${scenario.id}: QA report is missing the ${width}px viewport`);
+  }
+  for (const pageId of qaReport.pagesTested) {
+    assert(pageIds.has(pageId), `${scenario.id}: QA report tested an unknown page`);
+  }
+  assert(
+    qaReport.screenshotEvidence.length >= 3 &&
+      qaReport.screenshotEvidence.every((item) => item.inspected),
+    `${scenario.id}: screenshot evidence was not captured and inspected`
+  );
+  for (const evidence of qaReport.screenshotEvidence) {
+    assert(
+      await exists(path.join(workspace, evidence.path)),
+      `${scenario.id}: screenshot evidence is missing`
+    );
+  }
+  for (const issue of qaReport.visualIssues) {
+    assert(
+      issue.severity !== "critical" && issue.severity !== "major"
+        ? true
+        : issue.status === "fixed",
+      `${scenario.id}: unresolved ${issue.severity} visual issue`
+    );
+  }
+  assert(
+    qaReport.verdict === "ready" &&
+      qaReport.functionalTests.every((test) => test.status === "pass") &&
+      qaReport.accessibilityObservations.every((item) => item.status === "pass") &&
+      qaReport.performanceObservations.every((item) => item.status === "pass"),
+    `${scenario.id}: ready verdict is not supported by passing checks`
+  );
+  const handover = await readFile(
+    path.join(workspace, "delivery", "handover-report.md"),
+    "utf8"
+  );
+  for (const heading of [
+    "Website overview",
+    "Implemented pages",
+    "Technology stack",
+    "Deployment instructions",
+    "Known limitations",
+    "Maintenance notes"
+  ]) {
+    assert(handover.includes(heading), `${scenario.id}: handover is missing ${heading}`);
+  }
+  const websiteIndex = await readFile(
+    path.join(workspace, "deliverables", "website", "index.html"),
+    "utf8"
+  );
+  assert(
+    websiteIndex.includes(scenario.businessName) && !websiteIndex.includes("internal/"),
+    `${scenario.id}: website deliverable is incomplete or leaks internal paths`
+  );
+  assert(
+    !(await exists(path.join(workspace, "client", "reviews", "acceptance.md"))),
+    `${scenario.id}: acceptance must not exist before approval`
+  );
+  const p7Gate = await readJson(
+    path.join(workspace, "internal", "stages", "P7-build-qa", "v1", "gate.json")
+  );
+  assert(
+    p7Gate.status === "in_review" && p7Gate.approval.approvedBy === null,
+    `${scenario.id}: P7 gate must remain unapproved until a human approves`
   );
 
   console.log(`PASS ${scenario.id} (${scenario.businessName})`);

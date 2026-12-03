@@ -25,6 +25,7 @@ Read these from the framework root recorded in `project.json` (or `B2D_HOME` if 
 - `strategy/` holds the brand interpretation and messaging platform; it is internal only.
 - `design/` holds art direction concepts and the selected direction plus the P6 typography, colour, layout, component, interaction, and asset specifications; it is internal only.
 - `experience/` holds the sitemap, user flows, page structure, and content requirements; it is internal only.
+- `delivery/` holds P7 QA and handover records; it is internal only.
 - Client-facing material belongs in `client/`.
 - Final outputs belong in `deliverables/`.
 - Approved stage versions remain in their stage directory; `archive/` holds retired material kept for audit.

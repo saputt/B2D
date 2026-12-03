@@ -42,6 +42,7 @@ live at any path outside the framework tree. A workspace contains:
 ├── strategy/                    # internal brand interpretation and messaging platform
 ├── design/                      # internal art direction concepts and selection
 ├── experience/                  # internal sitemap, journeys, page structure, content
+├── delivery/                    # internal P7 QA report, handover record, screenshots
 ├── internal/
 │   ├── findings.json            # evidence register
 │   ├── sources/                 # supplied and captured source material
@@ -144,7 +145,7 @@ Every output has exactly one audience:
 
 | Audience | Location | Sharing |
 | --- | --- | --- |
-| `internal` | `internal/`, `inputs/`, `research/`, `strategy/`, `design/`, `experience/` | Never shared directly. |
+| `internal` | `internal/`, `inputs/`, `research/`, `strategy/`, `design/`, `experience/`, `delivery/` | Never shared directly. |
 | `client` | `client/` | Client-safe only after approval or when clearly marked draft. |
 | `deliverable` | `deliverables/` | Final output, released only when approved. |
 
@@ -756,6 +757,9 @@ P7 requires the approved P6 gate and the released `deliverables/design-system/`.
 | `internal/stages/P7-build-qa/v<N>/qa-report.md` | internal | Checks, defects, fixes, evidence |
 | `internal/stages/P7-build-qa/v<N>/launch-checklist.md` | internal | DNS, analytics, consent, backups, rollback |
 | `internal/stages/P7-build-qa/v<N>/handoff.md` | internal | Access transfer and support boundaries |
+| `delivery/qa-report.json` | internal | Viewports, functional tests, accessibility, visual issues, performance, screenshot evidence, verdict |
+| `delivery/qa-report.md` | internal | Readable QA report with limitations and remaining issues |
+| `delivery/handover-report.md` | internal | Website overview, stack, assets, deployment, limitations, maintenance |
 | `internal/stages/P7-build-qa/v<N>/gate.json` | internal | Inputs, outputs, validation, approval |
 | `deliverables/website/` | deliverable | Production website source/export |
 | `client/reviews/acceptance.md` | client | Curated acceptance record, after approval |
@@ -768,6 +772,8 @@ P7 requires the approved P6 gate and the released `deliverables/design-system/`.
 - Forms validate, submit, and provide clear success/error states.
 - Metadata, canonical/indexing rules, redirects, and legal pages are present.
 - Performance is measured against agreed targets.
+- The QA report covers 390px, 768px, and 1440px, references existing pages, and points to captured screenshot evidence.
+- A ready verdict is not claimed while critical or major issues, or failing functional, accessibility, or performance checks, remain.
 - No internal notes, credentials, or draft material in the deployed output.
 - Launch and rollback steps are documented.
 

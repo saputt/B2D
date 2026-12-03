@@ -94,7 +94,8 @@ const SCHEMA_NAMES = [
   "color-palette",
   "layout-spec",
   "components",
-  "interaction-spec"
+  "interaction-spec",
+  "qa-report"
 ];
 
 async function buildValidator() {
@@ -128,7 +129,8 @@ async function buildValidator() {
     components: ajv.getSchema("https://b2d.local/schemas/components.schema.json"),
     interactionSpec: ajv.getSchema(
       "https://b2d.local/schemas/interaction-spec.schema.json"
-    )
+    ),
+    qaReport: ajv.getSchema("https://b2d.local/schemas/qa-report.schema.json")
   };
 }
 
@@ -220,7 +222,8 @@ async function validateWorkspace(workspace, validators) {
     ["design/color-palette.json", validators.colorPalette, "color-palette.json"],
     ["design/layout-spec.json", validators.layoutSpec, "layout-spec.json"],
     ["design/components.json", validators.components, "components.json"],
-    ["design/interaction-spec.json", validators.interactionSpec, "interaction-spec.json"]
+    ["design/interaction-spec.json", validators.interactionSpec, "interaction-spec.json"],
+    ["delivery/qa-report.json", validators.qaReport, "qa-report.json"]
   ];
   for (const [relativePath, validator, label] of optionalProfiles) {
     const file = path.join(workspace, relativePath);
@@ -457,6 +460,81 @@ async function validateWorkspace(workspace, validators) {
     }
   }
 
+  const qaReportPath = path.join(workspace, "delivery", "qa-report.json");
+  if (await pathExists(qaReportPath)) {
+    const qa = await readJson(qaReportPath);
+    if (knownPageIds) {
+      for (const pageId of qa.pagesTested) {
+        if (!knownPageIds.has(pageId)) {
+          errors.push(`delivery/qa-report.json: tested unknown page ${pageId}`);
+        }
+      }
+    }
+    const widths = new Set(qa.testedViewports.map((viewport) => viewport.width));
+    for (const requiredWidth of [390, 768, 1440]) {
+      if (!widths.has(requiredWidth)) {
+        errors.push(
+          `delivery/qa-report.json: required viewport width ${requiredWidth}px is missing`
+        );
+      }
+    }
+    for (const evidence of qa.screenshotEvidence) {
+      const file = resolveInside(workspace, evidence.path);
+      if (!file) {
+        errors.push(`delivery/qa-report.json: screenshot escapes the workspace: ${evidence.path}`);
+      } else if (!(await pathExists(file))) {
+        errors.push(`delivery/qa-report.json: screenshot does not exist: ${evidence.path}`);
+      }
+    }
+    if (qa.verdict !== "not_ready") {
+      if (qa.screenshotEvidence.length === 0) {
+        errors.push("delivery/qa-report.json: a ready verdict needs screenshot evidence");
+      }
+      for (const evidence of qa.screenshotEvidence) {
+        if (!evidence.inspected) {
+          errors.push(
+            `delivery/qa-report.json: ${evidence.id} is recorded but was not inspected`
+          );
+        }
+      }
+      for (const issue of qa.visualIssues) {
+        if (
+          (issue.severity === "critical" || issue.severity === "major") &&
+          issue.status !== "fixed"
+        ) {
+          errors.push(
+            `delivery/qa-report.json: ${issue.id} is ${issue.severity} and not fixed`
+          );
+        }
+      }
+      for (const issue of qa.remainingIssues) {
+        if (
+          (issue.severity === "critical" || issue.severity === "major") &&
+          issue.status !== "resolved"
+        ) {
+          errors.push(
+            `delivery/qa-report.json: ${issue.id} remains ${issue.severity}`
+          );
+        }
+      }
+      for (const test of qa.functionalTests) {
+        if (test.status === "fail") {
+          errors.push(`delivery/qa-report.json: ${test.id} functional test still fails`);
+        }
+      }
+      for (const observation of qa.accessibilityObservations) {
+        if (observation.status === "fail") {
+          errors.push(`delivery/qa-report.json: ${observation.id} accessibility check fails`);
+        }
+      }
+      for (const observation of qa.performanceObservations) {
+        if (observation.status === "fail") {
+          errors.push(`delivery/qa-report.json: ${observation.id} performance check fails`);
+        }
+      }
+    }
+  }
+
   const stagesRoot = path.join(workspace, "internal", "stages");
   for (const [stageId, stageDirName] of Object.entries(STAGE_NAMES)) {
     const stageDir = path.join(stagesRoot, stageDirName);
@@ -564,14 +642,15 @@ async function validateWorkspace(workspace, validators) {
           "research/",
           "strategy/",
           "design/",
-          "experience/"
+          "experience/",
+          "delivery/"
         ];
         if (
           output.audience === "internal" &&
           !internalPrefixes.some((prefix) => relative.startsWith(prefix))
         ) {
           errors.push(
-            `${stageId} v${version}: internal output is outside internal/, inputs/, research/, strategy/, design/, or experience/: ${output.path}`
+            `${stageId} v${version}: internal output is outside internal/, inputs/, research/, strategy/, design/, experience/, or delivery/: ${output.path}`
           );
         }
         if (output.audience === "client" && !relative.startsWith("client/")) {

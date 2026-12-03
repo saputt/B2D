@@ -1,7 +1,7 @@
 # Scenario Tests
 
 These fixtures exercise the P0 intake, P1 discovery, P2 research, P3 brand interpretation,
-P4 art direction, P5 UX/IA, and P6 design-system outputs, schemas, and adaptive interview
+P4 art direction, P5 UX/IA, P6 design-system, and P7 QA outputs, schemas, and adaptive interview
 planner without contacting a real client.
 
 ```bash
@@ -10,8 +10,8 @@ npm run test:scenarios -- --keep   # keep generated workspaces for inspection
 ```
 
 Each scenario creates a temporary workspace, imports its supplied assets through
-`scripts/asset-add.mjs`, writes valid P0–P6 outputs and gates, and runs `scripts/validate.mjs`.
-The P0–P5 gates in a fixture are approved by a clearly labelled synthetic approver solely so
+`scripts/asset-add.mjs`, writes valid P0–P7 outputs and gates, and runs `scripts/validate.mjs`.
+The P0–P6 gates in a fixture are approved by a clearly labelled synthetic approver solely so
 later stages can be validated. They are not real approvals and must never be copied into client
 work.
 
@@ -38,6 +38,12 @@ typography, colour roles, layout, and breakpoints are complete, that recorded co
 pass, that components are limited to approved pages, that interactions reference real
 components, that asset direction covers purpose, ratio, and crop, and that the P6 gate remains
 unapproved until a human acts.
+
+For P7 it checks that the design system was released, the QA report covers 390px, 768px, and
+1440px, tested pages exist, screenshot evidence exists and was inspected, no critical or major
+issue remains open in a ready verdict, functional/accessibility/performance checks pass, the
+handover covers the required sections, the website deliverable exists without internal paths,
+no acceptance record is created early, and the P7 gate remains unapproved until a human acts.
 
 ## Scenarios
 

@@ -8,8 +8,8 @@ The framework is operated through [OpenCode](https://opencode.ai) and is designe
 client production work, not a design experiment.
 
 > **Status: foundation.** The repository structure, contracts, schemas, workspace
-> scaffolding, global `/b2d` command, orchestrator, and P0–P6 stage skills exist. The P7 stage
-> skill and the full interactive workflow are intentionally not implemented yet.
+> scaffolding, global `/b2d` command, orchestrator, and P0–P7 stage skills exist. The full
+> interactive workflow is intentionally not implemented yet.
 
 ## Why B2D exists
 
@@ -61,7 +61,8 @@ B2D/
 │   ├── b2d-brand-interpretation/ # P3 brand interpretation procedure
 │   ├── b2d-art-direction/        # P4 art direction procedure
 │   ├── b2d-ux-architecture/      # P5 UX and information architecture procedure
-│   └── b2d-design-system/        # P6 design system and asset direction procedure
+│   ├── b2d-design-system/        # P6 design system and asset direction procedure
+│   └── b2d-visual-qa/            # P7 development and visual QA procedure
 ├── projects/                     # Client workspaces (Git-ignored)
 ├── core/
 │   ├── schemas/                  # JSON Schemas (project, findings, gates, profiles, research, strategy, design)
@@ -153,6 +154,10 @@ to the checkout, or set `B2D_SKILLS_PATH` to its skills directory before running
 │   ├── page-structure.json       # Written during P5
 │   ├── content-requirements.json # Written during P5
 │   └── ux-proposal.md            # Written during P5
+├── delivery/                     # Internal P7 QA and handover records
+│   ├── qa-report.json            # Written during P7
+│   ├── qa-report.md              # Written during P7
+│   └── handover-report.md        # Written during P7
 ├── internal/                     # Freelancer-only
 │   ├── findings.json             # Structured evidence findings
 │   ├── sources/                  # Supplied and captured source material
@@ -196,14 +201,17 @@ The validator checks:
   `experience/sitemap.json`, `experience/user-flows.json`,
   `experience/page-structure.json`, `experience/content-requirements.json`,
   `design/design-tokens.json`, `design/typography.json`, `design/color-palette.json`,
-  `design/layout-spec.json`, `design/components.json`, and
-  `design/interaction-spec.json` against their schemas when present;
+  `design/layout-spec.json`, `design/components.json`, `design/interaction-spec.json`, and
+  `delivery/qa-report.json` against their schemas when present;
 - brand, art-direction, UX, and design-system finding references resolve to existing research
   findings;
 - page and section references resolve across the experience files;
 - design specifications trace to the selected art-direction concept, token file paths exist,
   recorded contrast ratios are recomputed and must pass, and component/interaction references
   resolve;
+- QA reports include 390px, 768px, and 1440px viewports, reference existing pages, point to
+  existing screenshot evidence, and do not claim a ready verdict while critical or major issues
+  remain;
 - every `internal/stages/*/v*/gate.json` against the stage-gate schema;
 - gate stage/version consistency, approval completeness, output existence, output audience
   placement, and `currentStage` sequencing.

@@ -52,11 +52,12 @@ npm run new-client -- acme-studio "Acme Studio"
 
 `/b2d new` loads the `b2d-intake` skill for P0. After P0 is approved, `/b2d continue`
 loads `b2d-discovery` for P1, `b2d-research` for P2, `b2d-brand-interpretation` for P3,
-`b2d-art-direction` for P4, `b2d-ux-architecture` for P5, and `b2d-design-system` for P6. The
-skills write structured profiles under `research/`, strategy under `strategy/`, art direction
-and design-system specifications under `design/`, UX structure under `experience/`, intake
-material under `inputs/`, and the contract's stage records under `internal/stages/`. No stage
-skill approves its own gate or starts the next stage.
+`b2d-art-direction` for P4, `b2d-ux-architecture` for P5, `b2d-design-system` for P6, and
+`b2d-visual-qa` for P7. The skills write structured profiles under `research/`, strategy under
+`strategy/`, art direction and design-system specifications under `design/`, UX structure under
+`experience/`, intake material under `inputs/`, QA and handover records under `delivery/`, and
+the contract's stage records under `internal/stages/`. No stage skill approves its own gate or
+starts the next stage.
 
 P2 research records findings in `research/business_analysis.json` and a readable
 `research/research-report.md`. It may identify business opportunities and design constraints,
@@ -78,6 +79,12 @@ P6 design system records `design/design-tokens.json`, `design/typography.json`,
 `design/interaction-spec.json`, and `design/asset-direction.md`. It converts the approved art
 direction and IA into implementable tokens, components, interaction rules, and asset briefs. It
 does not implement the website; that remains P7.
+
+P7 development and visual QA works in the client's existing website repository, implements the
+approved pages and system, and inspects rendered output at 390px, 768px, and 1440px. It records
+the structured QA verdict in `delivery/qa-report.json`, readable QA and handover reports in
+`delivery/`, build and launch records in `internal/stages/P7-build-qa/v<N>/`, and the production
+site in `deliverables/website/`. It does not declare completion before human approval.
 
 The workspace starts at P0 with empty stage directories and no approved gate. Create the
 stage's `v1/` directory when the stage starts, not before.
@@ -311,7 +318,7 @@ node scripts/asset-add.mjs projects/acme-studio ./logo.png \
 node scripts/interview-plan.mjs --category cafe \
   --known business_model,products_services
 
-# Run the P0–P6 scenario tests
+# Run the P0–P7 scenario tests
 npm run test:scenarios
 
 # Reinstall the global command and skills registration

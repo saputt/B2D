@@ -42,7 +42,7 @@ configuration. Prefer files and JSON over new dependencies.
   unless an earlier stage is deliberately reopened.
 - **Never self-approve.** Human approval is an explicit event recorded in `gate.json`.
 - **Never mix audiences.** Internal research and strategy stay in `internal/`, `inputs/`,
-  `research/`, `strategy/`, `design/`, or `experience/`;
+  `research/`, `strategy/`, `design/`, `experience/`, or `delivery/`;
   client-facing material goes in `client/`; final artifacts go in `deliverables/`.
 - **Never overwrite an approved version.** Create a new version directory, preserve the old
   one untouched, and point `project.json` at the new approved version.
@@ -86,6 +86,7 @@ must be revalidated or re-approved against the changed output.
 | `strategy/` | brand interpretation, messaging platform | No, not directly |
 | `design/` | art direction, design tokens, typography, colour, layout, components, interactions | No, not directly |
 | `experience/` | sitemap, user journeys, page structure, content requirements | No, not directly |
+| `delivery/` | P7 QA report, handover record, screenshot evidence | No, not directly |
 | `client/` | curated briefs, summaries, decks, review material | Yes, when approved or marked draft |
 | `deliverables/` | production site, assets, tokens, handoff docs | Yes, at delivery |
 
@@ -158,9 +159,9 @@ procedure lives in the skill and the pipeline contract, not in the command file.
 Implemented: directory structure, contracts, evidence policy, schemas, client workspace
 template, `new-client` script, validator, docs, the global `/b2d` command, the
 `b2d-orchestrator` skill, and the P0 `b2d-intake`, P1 `b2d-discovery`, P2 `b2d-research`,
-P3 `b2d-brand-interpretation`, P4 `b2d-art-direction`, P5 `b2d-ux-architecture`, and P6
-`b2d-design-system` stage skills with scenario tests.
+P3 `b2d-brand-interpretation`, P4 `b2d-art-direction`, P5 `b2d-ux-architecture`,
+P6 `b2d-design-system`, and P7 `b2d-visual-qa` stage skills with scenario tests.
 
-Not implemented: P7 stage skill, document templates beyond the workspace scaffold, and the
-full interactive workflow. Do not pretend they exist. If asked for a missing stage
-implementation, treat it as the next implementation stage and confirm scope first.
+Not implemented: document templates beyond the workspace scaffold, and the full interactive
+workflow. Do not pretend they exist. If asked for missing workflow tooling, confirm scope
+before implementing it.
