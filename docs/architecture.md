@@ -45,6 +45,11 @@ Architectural constraints:
   and registers `~/Developer/business-to-design/skills` in the global config.
 - `AGENTS.md` is auto-discovered project instruction.
 - `opencode.json` is intentionally minimal; skills are registered globally, not twice.
+- External specialist skills (`ui-ux-pro-max`, `frontend-design`, `web-design-guidelines`) are
+  integrated at P4–P7 as advisors. They never own a stage or approve a gate. See
+  [`docs/architecture/EXTERNAL_SKILL_INTEGRATION.md`](architecture/EXTERNAL_SKILL_INTEGRATION.md).
+- Every major design decision must be traceable from business evidence through implementation.
+  See [`docs/architecture/BUSINESS_TO_DESIGN_TRACEABILITY.md`](architecture/BUSINESS_TO_DESIGN_TRACEABILITY.md).
 - No custom agent or plugin is required for the foundation.
 
 ### Layer 2: Framework repository
@@ -100,7 +105,7 @@ the framework can be shared or globally installed without leaking client materia
 | Client `strategy/` | Brand interpretation and messaging platform | Per project |
 | Client `design/` | Art direction and P6 design-system specifications | Per project |
 | Client `experience/` | Sitemap, journeys, page structure, content requirements | Per project |
-| Client `delivery/` | P7 QA report, handover record, screenshots | Per project |
+| Client `delivery/` | P7 content-integrity register, QA report, handover record, screenshots | Per project |
 | Client `internal/` | Private research and drafts | Per project |
 | Client `client/` | Curated client documents | Per project |
 | Client `deliverables/` | Final output | Per release |
@@ -191,18 +196,24 @@ safety net.
   `experience/page-structure.json`, `experience/content-requirements.json`,
   `design/design-tokens.json`, `design/typography.json`, `design/color-palette.json`,
   `design/layout-spec.json`, `design/components.json`, `design/interaction-spec.json`, and
-  `delivery/qa-report.json`.
+  `delivery/qa-report.json`, and `delivery/content-integrity.json`.
 - Referential checks: findings `projectId` matches project; gate stage/version matches path;
   research finding references resolve; page and section references resolve across experience
   files; design files trace to the selected concept; token paths, contrast ratios, component
   page usage, and interaction references resolve; QA viewports, pages, and screenshot evidence
-  resolve; and ready verdicts do not hide blocking issues.
+  resolve; content-integrity items reference known pages and required categories; and ready
+  verdicts do not hide blocking issues.
+- Quality checks: content statuses obey publication rules, screenshot PNG dimensions match the
+  record and are not duplicated placeholders, issues are classified, responsive checks are
+  complete, functional tests cover navigation and CTA, and the six quality gates are consistent
+  with the evidence. See `docs/quality/`.
 - Approval checks: approved gates must have passed validation and approval fields.
 - Output checks: declared outputs exist, do not escape the workspace, and match their audience
   directory.
 - Manifest checks: `approvedVersion` and `currentVersion` align with actual directories.
 
-The validator does not judge research quality or design taste. Those remain human gates.
+The validator does not judge research quality, design taste, or whether a recorded verification is
+honest. Those remain human gates.
 
 ## 8. OpenCode integration
 

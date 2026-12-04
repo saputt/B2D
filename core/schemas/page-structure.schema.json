@@ -68,15 +68,22 @@
         "sectionId",
         "heading",
         "purpose",
+        "targetAudience",
+        "userObjective",
+        "informationPriority",
         "level",
         "contentItems",
-        "cta"
+        "cta",
+        "expectedUserAction"
       ],
       "properties": {
         "order": { "type": "integer", "minimum": 1 },
         "sectionId": { "$ref": "#/definitions/sectionId" },
         "heading": { "type": "string", "minLength": 1 },
         "purpose": { "type": "string", "minLength": 1 },
+        "targetAudience": { "type": "string", "minLength": 1 },
+        "userObjective": { "type": "string", "minLength": 1 },
+        "informationPriority": { "type": "string", "minLength": 1 },
         "level": {
           "type": "string",
           "enum": ["primary", "secondary", "supporting"]
@@ -88,7 +95,8 @@
         },
         "cta": {
           "oneOf": [{ "$ref": "#/definitions/cta" }, { "type": "null" }]
-        }
+        },
+        "expectedUserAction": { "type": "string", "minLength": 1 }
       }
     },
     "pageStructure": {

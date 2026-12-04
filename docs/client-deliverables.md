@@ -63,7 +63,7 @@ Examples:
 | Internal | `strategy/` | Brand interpretation and messaging platform; never shared directly. |
 | Internal | `design/` | Art direction plus P6 tokens, typography, colour, layout, components, interactions, and asset direction; never shared directly. |
 | Internal | `experience/` | Sitemap, journeys, page structure, content requirements; never shared directly. |
-| Internal | `delivery/` | P7 QA report, handover record, screenshot evidence; never shared directly. |
+| Internal | `delivery/` | P7 content-integrity register, QA report, handover record, screenshot evidence; never shared directly. |
 | Client-facing | `client/brief/` and `client/reviews/` | Curated, labelled, no raw notes. |
 | Final | `deliverables/website/` and `deliverables/design-system/` | Self-contained and approved. |
 | Retired | `archive/` | Preserved for audit, not current. |

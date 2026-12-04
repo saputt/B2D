@@ -169,6 +169,7 @@
         "source",
         "confidence",
         "reasoning",
+        "business_implication",
         "design_implication"
       ],
       "properties": {
@@ -185,6 +186,7 @@
           "enum": ["high", "medium", "low"]
         },
         "reasoning": { "type": "string", "minLength": 1 },
+        "business_implication": { "type": "string", "minLength": 1 },
         "design_implication": { "type": "string", "minLength": 1 }
       }
     }

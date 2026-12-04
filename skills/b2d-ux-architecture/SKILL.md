@@ -18,6 +18,9 @@ Load before acting:
 5. The approved P4 outputs: `design/art-direction.json`, `design/art-direction-proposal.md`,
    `internal/stages/P4-art-direction/v<N>/`, plus `strategy/brand_interpretation.json`,
    `research/business_analysis.json`, and `research/business_profile.json`.
+6. `$B2D_HOME/docs/architecture/EXTERNAL_SKILL_INTEGRATION.md` when using an external specialist
+   skill.
+7. `$B2D_HOME/docs/architecture/BUSINESS_TO_DESIGN_TRACEABILITY.md`.
 
 The pipeline contract wins if anything here conflicts with it.
 
@@ -31,6 +34,40 @@ The pipeline contract wins if anything here conflicts with it.
 - Confirm the decision maker for sitemap and scope. If unavailable, the gate is `blocked`.
 - Use the next unused `internal/stages/P5-ux-ia/v<N>/` directory.
 - Never assume an arbitrary working directory is the project; resolve the workspace first.
+
+## External specialist support (`ui-ux-pro-max`)
+
+`ui-ux-pro-max` is an optional UX-pattern advisor. Use it to test navigation, landing structure,
+forms, and interaction patterns against a local knowledge base. It does not decide the sitemap.
+
+**When to use it:** when a page, journey, navigation model, form, or conversion path needs a
+pattern check, or when the structure risks becoming a generic template.
+
+**What to provide:** approved business objectives and audience, the approved P4 concept, relevant
+`R-###` findings, existing page IDs and flows, platform (web/mobile), and constraints. Do not send
+secrets or personal data.
+
+**What to expect:** UX guideline references, landing/navigation patterns, and anti-patterns. These
+are candidates to evaluate, not requirements.
+
+**How to evaluate:** check each recommendation against the approved business goals, real audience
+needs, the existing page IDs and journeys, mobile priorities, accessibility, and content reality.
+Reject patterns that add pages or sections without evidence.
+
+**How to invoke:** load the skill by ID `ui-ux-pro-max`, resolve its directory, then run its search
+tool. See `$B2D_HOME/docs/architecture/EXTERNAL_SKILL_INTEGRATION.md` §5.1. Example:
+
+```bash
+python3 "<SKILL_DIR>/scripts/search.py" \
+  "<category> mobile navigation conversion" --domain landing
+```
+
+**What not to do:** do not add a page merely because the tool returns a common pattern; do not
+copy generic template structure; do not treat a guideline as client evidence.
+
+**If unavailable:** proceed from the approved business goals and the UX principles in this skill.
+Record `ui-ux-pro-max unavailable` in `internal/stages/P5-ux-ia/v<N>/external-skills.md` and, if it
+reduces confidence, in the gate open issues. Do not invent a pattern match.
 
 ## Determine the structure
 
@@ -60,15 +97,25 @@ examples only. The actual sitemap must follow the evidence and business objectiv
 7. Keep navigation understandable.
 8. Avoid unnecessary complexity.
 
+### Traceability check
+
+Before proposing the sitemap, confirm that each page can name the P1 audience or conversion it
+serves and the P2/P3 evidence that justifies it. Each section must name its user objective and
+business objective. If a page exists only because sites usually have one, remove it.
+
 ### Page and section requirements
 
 Every page and every major section must record:
 
 - **Purpose** — why it exists.
+- **Target audience** — who it is for.
+- **User objective** — what the visitor is trying to do.
 - **Audience need** — the real need it serves.
+- **Business objective** (`businessGoal`) — the objective it supports.
+- **Information priority** — what must be understood first.
 - **Content requirements** — what content must exist, not placeholder copy.
 - **CTA** — when relevant, with a label, type, and target.
-- **Business goal** — the objective the page or section supports.
+- **Expected user action** — what the visitor should do next.
 
 A page without a distinct purpose is either merged, removed, or explicitly deferred. Explain
 deferred pages instead of silently dropping them.
@@ -79,9 +126,10 @@ Map the current understanding from P1–P4 into intended journeys:
 
 - entry points;
 - steps, expectations, and friction risks;
+- navigation hierarchy and labels;
 - primary and secondary CTAs;
 - conversion points and success signals;
-- mobile and accessibility implications.
+- mobile priorities and accessibility implications.
 
 Distinguish a primary conversion from secondary actions. Do not invent analytics or claim
 measured behaviour. Label journey assumptions as assumptions.
@@ -89,11 +137,17 @@ measured behaviour. Label journey assumptions as assumptions.
 ### Content and scope
 
 - Use the client's language for navigation labels where evidence supports it.
-- Mark content as `confirmed`, `supplied`, `draft`, `missing`, `to_create`, or `unknown`.
+- Mark every content requirement with the shared status model: `verified`,
+  `pending_verification`, `sample`, `placeholder`, or `unknown`. The same five statuses govern
+  what may later be published, so do not use ad-hoc values such as `confirmed` or `missing`.
 - Record an owner for every missing content item.
-- Do not write final marketing copy or invent proof.
+- Do not write final marketing copy or invent proof. Sample content stays clearly `sample`;
+  unfinished values stay `placeholder`; unavailable facts stay `unknown`.
 - Record scope changes as change requests; do not silently expand the engagement.
 - Treat critical missing content as a dependency that can block build.
+- Record which content categories the approved scope actually requires (business name, address,
+  contact, hours, product names/prices, social and maps links, claims). P7 turns this into
+  `delivery/content-integrity.json`; see `$B2D_HOME/docs/quality/CONTENT_INTEGRITY.md`.
 
 ## Outputs
 
@@ -107,9 +161,10 @@ Schemas:
 
 ### `experience/sitemap.json`
 
-The page inventory and hierarchy. Every page and major section carries its purpose, audience
-need, content requirements, optional CTA, and business goal. `conversionPoints` names the
-important actions. Navigation references page IDs, not free-text guesses.
+The page inventory and hierarchy. Every page and major section carries its target audience, user
+objective, business goal, information priority, content requirements, optional CTA, and expected
+user action. `conversionPoints` names the important actions. Navigation references page IDs, not
+free-text guesses.
 
 Use stable IDs (`P-01`, `S-01`) and never reuse them within a version.
 
@@ -123,7 +178,8 @@ success signal, accessibility notes, and evidence references (`R-###`). One flow
 
 Section order and content hierarchy per page. This is **not** a visual layout: no grids, spacing
 values, component styles, or interaction specifications. It records which section comes first,
-its heading intent, its level, its content items, and its CTA.
+its heading intent, level, content items, CTA, target audience, user objective, information
+priority, and expected user action. Every sitemap page and section must appear here.
 
 ### `experience/content-requirements.json`
 
@@ -191,6 +247,8 @@ Create in `internal/stages/P5-ux-ia/v<N>/`:
 - `user-flows.md` — priority journeys and conversion.
 - `content-model.md` — types, fields, ownership, status.
 - `requirements.md` — functional, SEO, accessibility, and integration requirements.
+- `external-skills.md` — when an external skill was used or considered: skill ID, resolved path,
+  query, accepted/rejected output, evaluation, and limitations.
 - `gate.json` — inputs, outputs, validation, open issues, and approval.
 
 ### Client-facing review
@@ -242,6 +300,7 @@ Suggested gate checks:
 - `page-and-section-references-resolve`
 - `content-gaps-owned`
 - `mobile-and-accessibility-addressed`
+- `external-support-evaluated`
 - `scope-matches-engagement`
 - `client-review-curated`
 
@@ -275,3 +334,8 @@ feedback on a different artifact as approval.
 - **IA depends on unapproved brand or direction decisions:** return to P3/P4.
 - **No evidence for a page or section:** remove it or record why it remains a labelled
   assumption.
+- **`ui-ux-pro-max` unavailable or its search fails:** proceed from approved business goals and
+  this skill’s UX principles; report the missing external skill and record the limitation. Never
+  invent a pattern recommendation.
+- **External recommendation conflicts with approved goals or page IDs:** reject it and record why;
+  the approved structure and evidence win.

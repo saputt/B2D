@@ -17,6 +17,7 @@ Load before acting:
 4. `$B2D_HOME/docs/client-deliverables.md`
 5. The approved P0 outputs: `research/client_profile.json`, `inputs/client-brief.md`,
    `inputs/asset-inventory.json`, and `internal/stages/P0-intake/v1/`.
+6. `$B2D_HOME/docs/architecture/BUSINESS_TO_DESIGN_TRACEABILITY.md`.
 
 The pipeline contract wins if anything here conflicts with it.
 
@@ -35,18 +36,34 @@ The pipeline contract wins if anything here conflicts with it.
 Do **not** ask all ten dimensions mechanically. Plan by evidence gap and business type. A
 question is worth asking only if its answer changes the site, content, or conversion.
 
-### The ten dimensions
+### The discovery dimensions
 
-1. **Business model** — how money is made, which revenue stream matters most.
-2. **Products and services** — what is offered, what should be prioritized, what is not offered.
-3. **Unique selling proposition** — what customers actually value versus competitors.
-4. **Target audience** — primary and secondary segments, their situation and needs.
-5. **Customer problems and needs** — the problem, hesitation, or trigger that brings them.
-6. **Market positioning** — alternatives considered and how the business compares.
-7. **Brand perception** — how customers describe it now and how it should be perceived.
-8. **Website objectives** — what the site must achieve, for whom, by when.
-9. **Primary conversion** — the single most important action.
-10. **Functional requirements** — genuinely required functions, not habitual features.
+Cover what the business needs, not a fixed questionnaire:
+
+1. **Business model** — how money is made and which revenue stream matters most.
+2. **Revenue priorities** — which products, services, or periods the business most depends on.
+3. **Products and services** — what is offered, what should be prioritized, what is not offered.
+4. **Unique selling proposition and differentiation** — what customers actually value versus competitors, and which claims are proven.
+5. **Target audience** — primary and secondary segments, their situation and needs.
+6. **Customer behaviour** — how customers discover, decide, visit, buy, or book.
+7. **Customer problems and needs** — the problem, hesitation, or trigger that brings them.
+8. **Market positioning** — alternatives considered and how the business compares.
+9. **Brand perception** — how customers describe it now and how it should be perceived.
+10. **Website objectives** — what the site must achieve, for whom, by when.
+11. **Primary conversion** — the single most important action and the expected user action that follows it.
+12. **Operational constraints** — capacity, hours, staffing, fulfilment, booking, or service limits.
+13. **Content-management needs** — who updates content, how often, what must be editable, and what cannot be maintained.
+14. **Functional requirements** — genuinely required functions, not habitual features.
+
+Record verified facts, owner observations, and assumptions separately. A client statement is
+`observed`, an idea is `suggested`, and an assumption belongs in `assumptions` until confirmed.
+
+Capture the concrete business facts that will later need content verification: business name,
+address/service area, contact channels, opening hours, product names and prices, social and maps
+destinations, and any public claim. Record who supplied each and whether it is confirmed. These
+facts feed the P5 content requirements and the P7 `delivery/content-integrity.json` register. A
+statement the client makes is not automatically `verified` content; it becomes verified when the
+client confirms it as accurate and current, or a reliable source checks it.
 
 ### Category playbooks
 
@@ -128,13 +145,20 @@ Capture the ten dimensions in structured form. Use `null` when unknown, and list
       "status": "observed"
     }
   ],
+  "revenuePriorities": [
+    { "priority": "Walk-in café sales on weekday afternoons", "status": "observed" }
+  ],
   "uniqueSellingProposition": "A quiet, plant-filled workspace for remote workers",
+  "differentiation": "Work-friendly seating and long stays, less formal than a co-working space",
   "targetAudience": [
     {
       "segment": "Remote workers and students near the campus",
       "needs": "Quiet seating, reliable Wi-Fi, long opening hours",
       "status": "observed"
     }
+  ],
+  "customerBehavior": [
+    { "behavior": "Discover the café through Instagram and word of mouth", "status": "observed" }
   ],
   "customerProblems": ["Needs a calm place to work without buying a full meal"],
   "marketPositioning": "More work-friendly than nearby cafés, less formal than a co-working space",
@@ -144,6 +168,13 @@ Capture the ten dimensions in structured form. Use `null` when unknown, and list
   },
   "websiteObjectives": ["Increase weekday daytime visits", "Make the menu and location obvious"],
   "primaryConversion": "Get directions or reserve a table via WhatsApp",
+  "operationalConstraints": [
+    { "constraint": "Opening hours are not yet confirmed", "status": "unknown" }
+  ],
+  "contentManagement": {
+    "requirements": ["Owner must be able to update menu items and opening hours"],
+    "status": "observed"
+  },
   "functionalRequirements": [
     {
       "requirement": "Mobile-friendly menu page",
@@ -188,23 +219,27 @@ transcripts, internal scoring, and speculation. Sections:
 
 ## Offer
 - Products/services and priority:
+- Revenue priorities:
 - Pricing or range (only if supplied):
 
 ## Customers
 - Primary audience:
 - Secondary audience:
+- Customer behaviour and buying/visiting process:
 - Problems and needs:
-- Buying or visiting process:
+- How customers currently describe the business:
 
 ## Positioning
 - Alternatives considered:
-- Differentiators:
+- Differentiators (claimed vs proven):
 - Current and desired perception:
 
 ## Website
 - Objectives:
-- Primary conversion:
+- Primary conversion and expected user action:
 - Required functions:
+- Operational constraints:
+- Content-management needs:
 - Explicit non-goals:
 
 ## Facts, assumptions, and unknowns
@@ -260,6 +295,13 @@ Append material findings to `internal/findings.json`:
 - If sources contradict, record both and flag the contradiction. Do not average them into a
   fabricated middle.
 
+### Traceability
+
+Every P1 input that later stages depend on must be identifiable: audience, offer, revenue
+priority, conversion, operational constraint, and content-management need. P2 must be able to
+name the P1 gap each research question tests, and P5 must be able to name the P1 audience and
+conversion each page serves. If a later stage cannot name it, the discovery is incomplete.
+
 ## Validate
 
 While working, keep the gate `draft`. When outputs are complete:
@@ -276,10 +318,11 @@ Fix every error and re-run. Then set the gate to `in_review` with recorded check
 Because P1 follows P0, include a compact combined P0/P1 summary:
 
 - business name, category, location, and requested scope from P0;
-- business model and primary offer;
-- primary and secondary audience, with evidence status;
-- positioning and differentiators;
-- website objectives and primary conversion;
+- business model, revenue priorities, and primary offer;
+- primary and secondary audience, customer behaviour, with evidence status;
+- positioning, differentiation, and proof status;
+- website objectives, primary conversion, and expected user action;
+- operational constraints and content-management needs;
 - required functions and explicit non-goals;
 - confirmed facts, observed statements, assumptions, and unknowns across both stages;
 - contradictions and open issues;

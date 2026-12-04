@@ -29,6 +29,7 @@ export const REQUIRED_STAGE_ARTIFACTS = {
     "delivery/qa-report.json",
     "delivery/qa-report.md",
     "delivery/handover-report.md",
+    "delivery/content-integrity.json",
     "deliverables/website"
   ]
 };

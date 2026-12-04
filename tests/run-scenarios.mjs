@@ -6,6 +6,7 @@ import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import { deflateSync } from "node:zlib";
 
 const run = promisify(execFile);
 const FRAMEWORK_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -15,6 +16,65 @@ const PNG_1X1 = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl2nH0AAAAASUVORK5CYII=",
   "base64"
 );
+
+const CRC_TABLE = (() => {
+  const table = new Uint32Array(256);
+  for (let n = 0; n < 256; n += 1) {
+    let c = n;
+    for (let k = 0; k < 8; k += 1) {
+      c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    }
+    table[n] = c >>> 0;
+  }
+  return table;
+})();
+
+function crc32(buffer) {
+  let crc = 0xffffffff;
+  for (const byte of buffer) {
+    crc = CRC_TABLE[(crc ^ byte) & 0xff] ^ (crc >>> 8);
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+function pngChunk(type, data) {
+  const typeBuffer = Buffer.from(type, "ascii");
+  const length = Buffer.alloc(4);
+  length.writeUInt32BE(data.length, 0);
+  const crc = Buffer.alloc(4);
+  crc.writeUInt32BE(crc32(Buffer.concat([typeBuffer, data])), 0);
+  return Buffer.concat([length, typeBuffer, data, crc]);
+}
+
+function makePng(width, height, rgb) {
+  const rows = Buffer.alloc((width * 3 + 1) * height);
+  for (let y = 0; y < height; y += 1) {
+    const offset = y * (width * 3 + 1);
+    rows[offset] = 0;
+    for (let x = 0; x < width; x += 1) {
+      const pixel = offset + 1 + x * 3;
+      rows[pixel] = rgb[0];
+      rows[pixel + 1] = rgb[1];
+      rows[pixel + 2] = rgb[2];
+    }
+  }
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(width, 0);
+  ihdr.writeUInt32BE(height, 4);
+  ihdr[8] = 8;
+  ihdr[9] = 2;
+  ihdr[10] = 0;
+  ihdr[11] = 0;
+  ihdr[12] = 0;
+  const signature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  return Buffer.concat([
+    signature,
+    pngChunk("IHDR", ihdr),
+    pngChunk("IDAT", deflateSync(rows)),
+    pngChunk("IEND", Buffer.alloc(0))
+  ]);
+}
+
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -128,13 +188,18 @@ function buildBusinessProfile(scenario, projectId, now) {
   const defaults = {
     businessModel: null,
     productsServices: [],
+    revenuePriorities: [],
     uniqueSellingProposition: null,
+    differentiation: null,
     targetAudience: [],
+    customerBehavior: [],
     customerProblems: [],
     marketPositioning: null,
     brandPerception: { current: null, desired: null },
     websiteObjectives: [],
     primaryConversion: null,
+    operationalConstraints: [],
+    contentManagement: { requirements: [], status: "unknown" },
     functionalRequirements: [],
     currentState: null,
     desiredState: null
@@ -401,7 +466,13 @@ async function writeP2(workspace, scenario, projectId, now) {
   const source = (type, reference, note = null) => ({ type, reference, accessedAt: now, note });
   const findings = [];
   const add = (finding) => {
-    findings.push({ id: `R-${String(findings.length + 1).padStart(3, "0")}`, ...finding });
+    findings.push({
+      id: `R-${String(findings.length + 1).padStart(3, "0")}`,
+      business_implication:
+        finding.business_implication ??
+        "Informs the business decision this research question was meant to support.",
+      ...finding
+    });
     return findings[findings.length - 1].id;
   };
 
@@ -828,6 +899,16 @@ async function writeP3(workspace, scenario, projectId, now, analysis) {
       evidenceStatus: "observed",
       findingIds: [identityId]
     },
+    currentPerception: {
+      statement: current
+        ? `The client describes current customer perception as: ${current}.`
+        : null,
+      evidenceStatus: current ? "observed" : "unknown",
+      findingIds: [identityId, audienceId],
+      reasoning: current
+        ? "This is the client's account of customer perception. No customer interviews or review analysis confirm it."
+        : "No customer perception evidence was supplied; the gap is recorded rather than filled."
+    },
     desiredIdentity: {
       summary: desired,
       relationshipToCurrent: desired ? "evolve" : "undetermined",
@@ -1006,6 +1087,7 @@ async function writeP4(workspace, scenario, projectId, now, analysis) {
     visualThesis: thesis,
     designRationale: rationale,
     emotionalDirection: `${name}: a controlled, evidence-led emotional register.`,
+    visualPersonality: `${name}: a distinct visual personality expressed through composition, rhythm, and one signature device.`,
     typographyDirection:
       "A clear hierarchy with restrained display moments; final families and tokens deferred to P6.",
     colorStrategy:
@@ -1262,14 +1344,28 @@ async function writeP5(workspace, scenario, projectId, now, analysis, artDirecti
   const identityFinding = findingId("existing_visual_identity");
 
   const cta = (label, type, target) => ({ label, type, target });
-  const section = (id, name, purpose, audienceNeed, contentRequirements, sectionCta, businessGoal) => ({
+  const section = (
     id,
     name,
     purpose,
     audienceNeed,
     contentRequirements,
-    cta: sectionCta,
+    sectionCta,
     businessGoal
+  ) => ({
+    id,
+    name,
+    purpose,
+    audienceNeed,
+    targetAudience: audienceNeed,
+    userObjective: purpose,
+    informationPriority: contentRequirements[0],
+    contentRequirements,
+    cta: sectionCta,
+    businessGoal,
+    expectedUserAction: sectionCta
+      ? `Follow the "${sectionCta.label}" action`
+      : "Continue to the next section"
   });
 
   const pages = [
@@ -1390,6 +1486,15 @@ async function writeP5(workspace, scenario, projectId, now, analysis, artDirecti
     }
   ];
 
+  for (const page of pages) {
+    page.targetAudience ??= page.audienceNeed;
+    page.userObjective ??= page.purpose;
+    page.informationPriority ??= page.sections[0]?.name ?? "Primary purpose";
+    page.expectedUserAction ??= page.cta
+      ? `Use the "${page.cta.label}" action`
+      : "Continue exploring the page";
+  }
+
   const sitemap = {
     schemaVersion: "1.0.0",
     projectId,
@@ -1439,9 +1544,13 @@ async function writeP5(workspace, scenario, projectId, now, analysis, artDirecti
         sectionId: item.id,
         heading: item.name,
         purpose: item.purpose,
+        targetAudience: item.targetAudience,
+        userObjective: item.userObjective,
+        informationPriority: item.informationPriority,
         level: index === 0 ? "primary" : "secondary",
         contentItems: item.contentRequirements,
-        cta: item.cta
+        cta: item.cta,
+        expectedUserAction: item.expectedUserAction
       })),
       mobileNote: "Keep the primary purpose and CTA before secondary detail."
     })),
@@ -1548,17 +1657,17 @@ async function writeP5(workspace, scenario, projectId, now, analysis, artDirecti
             type: "text",
             required: true,
             owner: "client",
-            status: "missing"
+            status: "unknown"
           },
           {
             name: "body",
             type: "rich_text",
             required: true,
             owner: "freelancer",
-            status: "to_create"
+            status: "pending_verification"
           }
         ],
-        status: "to_create"
+        status: "pending_verification"
       },
       {
         id: "CT-02",
@@ -1571,7 +1680,7 @@ async function writeP5(workspace, scenario, projectId, now, analysis, artDirecti
             type: "text",
             required: true,
             owner: "client",
-            status: "missing"
+            status: "unknown"
           },
           {
             name: "availability",
@@ -1581,7 +1690,7 @@ async function writeP5(workspace, scenario, projectId, now, analysis, artDirecti
             status: "unknown"
           }
         ],
-        status: "missing"
+        status: "unknown"
       }
     ],
     pageContent: pages.map((page) => ({
@@ -1590,7 +1699,7 @@ async function writeP5(workspace, scenario, projectId, now, analysis, artDirecti
         contentItem: `${item.name} content`,
         neededFor: item.purpose,
         owner: item.id === "S-01" && page.id === "P-04" ? "client" : "freelancer",
-        status: item.id === "S-01" && page.id === "P-04" ? "missing" : "to_create",
+        status: item.id === "S-01" && page.id === "P-04" ? "unknown" : "pending_verification",
         sourceFindingIds: [offerFinding, identityFinding]
       })),
       gaps: [
@@ -1598,7 +1707,7 @@ async function writeP5(workspace, scenario, projectId, now, analysis, artDirecti
           item: `Confirmed content for ${page.title}`,
           impact: "Page cannot be completed until supplied.",
           owner: "client",
-          status: "missing"
+          status: "unknown"
         }
       ]
     })),
@@ -1985,6 +2094,7 @@ async function writeP6(workspace, scenario, projectId, now, artDirection, experi
         id: "CMP-01",
         name: "Site header",
         purpose: "Provide persistent identity and understandable navigation.",
+        rationale: "Implements the approved navigation hierarchy and keeps every page reachable.",
         usedOn: allPages,
         anatomy: ["Wordmark or business name", "Primary navigation", "Mobile menu trigger"],
         variants: ["default", "mobile"],
@@ -1997,6 +2107,7 @@ async function writeP6(workspace, scenario, projectId, now, artDirection, experi
         id: "CMP-02",
         name: "Button",
         purpose: "Trigger the primary or secondary action on a page or section.",
+        rationale: "Implements the section CTAs and expected user actions defined in P5.",
         usedOn: allPages,
         anatomy: ["Label", "Optional leading icon", "Focus indicator"],
         variants: ["primary", "secondary", "text"],
@@ -2009,6 +2120,7 @@ async function writeP6(workspace, scenario, projectId, now, artDirection, experi
         id: "CMP-03",
         name: "Offer hero",
         purpose: "State the offer and audience and expose the primary next step.",
+        rationale: "Carries the confirmed P1 offer and audience into the home-page information priority.",
         usedOn: ["P-01"],
         anatomy: ["Eyebrow", "Headline", "Supporting sentence", "Primary action", "Optional image"],
         variants: ["text-only", "image-supported"],
@@ -2021,6 +2133,7 @@ async function writeP6(workspace, scenario, projectId, now, artDirection, experi
         id: "CMP-04",
         name: "Offer card",
         purpose: "Present a single offer item or detail without inventing missing information.",
+        rationale: "Implements the offer-detail section and its requirement to label unknown prices.",
         usedOn: ["P-02"],
         anatomy: ["Title", "Description", "Optional price or availability", "Optional action"],
         variants: ["default", "compact"],
@@ -2033,6 +2146,7 @@ async function writeP6(workspace, scenario, projectId, now, artDirection, experi
         id: "CMP-05",
         name: "Contact form",
         purpose: "Collect the minimum information needed to respond.",
+        rationale: "Implements the primary conversion path and the approved contact content requirements.",
         usedOn: ["P-04"],
         anatomy: ["Field group", "Labels", "Helper text", "Submit action", "Status message"],
         variants: ["default", "compact"],
@@ -2045,6 +2159,7 @@ async function writeP6(workspace, scenario, projectId, now, artDirection, experi
         id: "CMP-06",
         name: "Site footer",
         purpose: "Repeat essential contact and navigation information.",
+        rationale: "Supports the contact and navigation objectives without adding unapproved information.",
         usedOn: allPages,
         anatomy: ["Business name", "Contact details", "Navigation or legal links"],
         variants: ["default"],
@@ -2369,13 +2484,29 @@ async function writeP7(workspace, scenario, projectId, now, experience, designSy
   await mkdir(path.join(workspace, "deliverables", "website"), { recursive: true });
 
   const pageIds = experience.sitemap.pages.map((page) => page.id);
-  const screenshotPaths = [
-    "internal/stages/P7-build-qa/v1/screenshots/home-390.png",
-    "internal/stages/P7-build-qa/v1/screenshots/home-768.png",
-    "internal/stages/P7-build-qa/v1/screenshots/home-1440.png"
+  const screenshotSpecs = [
+    {
+      path: "internal/stages/P7-build-qa/v1/screenshots/home-390.png",
+      width: 390,
+      height: 844,
+      rgb: [247, 243, 234]
+    },
+    {
+      path: "internal/stages/P7-build-qa/v1/screenshots/home-768.png",
+      width: 768,
+      height: 1024,
+      rgb: [239, 232, 218]
+    },
+    {
+      path: "internal/stages/P7-build-qa/v1/screenshots/home-1440.png",
+      width: 1440,
+      height: 900,
+      rgb: [231, 221, 203]
+    }
   ];
-  for (const relativePath of screenshotPaths) {
-    await writeFile(path.join(workspace, relativePath), PNG_1X1);
+  const screenshotPaths = screenshotSpecs.map((spec) => spec.path);
+  for (const spec of screenshotSpecs) {
+    await writeFile(path.join(workspace, spec.path), makePng(spec.width, spec.height, spec.rgb));
   }
 
   const qaReport = {
@@ -2398,40 +2529,90 @@ async function writeP7(workspace, scenario, projectId, now, experience, designSy
     functionalTests: [
       {
         id: "FT-01",
-        name: "Home page loads with approved content",
+        name: "Primary navigation reaches every approved page",
+        category: "navigation",
         status: "pass",
-        notes: "All approved sections render without placeholder copy."
+        method: "Clicked every primary navigation item in the preview build.",
+        evidence: screenshotPaths[0],
+        testedAt: now,
+        notes: "Keyboard and pointer navigation both reach the approved pages."
       },
       {
         id: "FT-02",
-        name: "Primary navigation reaches every approved page",
+        name: "Primary call to action works",
+        category: "cta",
         status: "pass",
-        notes: "Keyboard and pointer navigation both work."
+        method: "Activated the primary CTA on the home page and confirmed the target.",
+        evidence: screenshotPaths[2],
+        testedAt: now,
+        notes: "The primary action resolves to the approved contact destination."
       },
       {
         id: "FT-03",
-        name: "Contact form validates and submits",
+        name: "Mobile menu opens, closes, and navigates",
+        category: "mobile_menu",
         status: "pass",
-        notes: "Required-field errors and success state were exercised in the fixture."
+        method: "Opened and closed the mobile menu at 390px, then followed a link.",
+        evidence: screenshotPaths[0],
+        testedAt: now,
+        notes: "Menu is operable by touch and keyboard."
+      },
+      {
+        id: "FT-04",
+        name: "Contact form validates and submits",
+        category: "form",
+        status: "pass",
+        method: "Submitted empty, invalid, and valid form states in the fixture.",
+        evidence: screenshotPaths[1],
+        testedAt: now,
+        notes: "Required-field errors and the success state were exercised."
+      },
+      {
+        id: "FT-05",
+        name: "Images load without layout failure",
+        category: "image_loading",
+        status: "pass",
+        method: "Loaded every page at each viewport and inspected image rendering.",
+        evidence: screenshotPaths[1],
+        testedAt: now,
+        notes: "Approved images reserve space and render without broken placeholders."
       }
     ],
     accessibilityObservations: [
       {
         id: "AX-01",
         area: "Semantic structure",
+        category: "semantics",
         observation: "Each page exposes one main landmark and one h1.",
+        method: "Rendered DOM inspection at 390px and 1440px.",
+        evidence: screenshotPaths[2],
         status: "pass"
       },
       {
         id: "AX-02",
         area: "Keyboard and focus",
+        category: "keyboard",
         observation: "Every interactive element is reachable with a visible focus ring.",
+        method: "Keyboard-only traversal of each page in the preview build.",
+        evidence: screenshotPaths[0],
         status: "pass"
       },
       {
         id: "AX-03",
         area: "Forms",
+        category: "forms",
         observation: "Inputs have visible labels and errors are linked to fields.",
+        method: "Inspected labels and error associations after invalid submission.",
+        evidence: screenshotPaths[1],
+        status: "pass"
+      },
+      {
+        id: "AX-04",
+        area: "Colour contrast",
+        category: "contrast",
+        observation: "Text and interactive colours meet the approved contrast target.",
+        method: "Checked computed foreground and background values against the palette.",
+        evidence: screenshotPaths[2],
         status: "pass"
       }
     ],
@@ -2439,7 +2620,7 @@ async function writeP7(workspace, scenario, projectId, now, experience, designSy
       {
         id: "VQ-01",
         area: "Mobile hero spacing",
-        severity: "major",
+        severity: "high",
         description: "Hero content sat too close to the header at 390px.",
         evidence: screenshotPaths[0],
         status: "fixed",
@@ -2448,11 +2629,91 @@ async function writeP7(workspace, scenario, projectId, now, experience, designSy
       {
         id: "VQ-02",
         area: "Desktop navigation alignment",
-        severity: "minor",
+        severity: "low",
         description: "Navigation items were off by 4px at 1440px.",
         evidence: screenshotPaths[2],
         status: "fixed",
         fix: "Aligned navigation to the container edge."
+      }
+    ],
+    issues: [
+      {
+        id: "IS-01",
+        category: "responsive",
+        severity: "high",
+        pageId: pageIds[0],
+        viewport: "390x844",
+        description: "Hero content sat too close to the header at 390px.",
+        reproductionSteps: ["Open the home page at 390px.", "Observe the hero top spacing."],
+        evidence: screenshotPaths[0],
+        recommendedFix: "Apply the approved mobile section spacing token.",
+        status: "fixed",
+        acceptedBy: null,
+        acceptanceNote: null
+      },
+      {
+        id: "IS-02",
+        category: "visual",
+        severity: "low",
+        pageId: pageIds[0],
+        viewport: "1440x900",
+        description: "Navigation items were off by 4px at 1440px.",
+        reproductionSteps: ["Open the home page at 1440px.", "Compare navigation to the container edge."],
+        evidence: screenshotPaths[2],
+        recommendedFix: "Align navigation to the container edge.",
+        status: "fixed",
+        acceptedBy: null,
+        acceptanceNote: null
+      }
+    ],
+    responsiveChecks: [
+      {
+        id: "RC-01",
+        viewport: "mobile",
+        width: 390,
+        horizontalOverflow: false,
+        brokenLayout: false,
+        textClipping: false,
+        overlappingComponents: false,
+        unusableButtons: false,
+        navigationFailures: false,
+        incorrectImageCrops: false,
+        inappropriateContentOrder: false,
+        status: "pass",
+        evidence: screenshotPaths[0],
+        notes: "Mobile layout holds without overflow or unusable controls."
+      },
+      {
+        id: "RC-02",
+        viewport: "tablet",
+        width: 768,
+        horizontalOverflow: false,
+        brokenLayout: false,
+        textClipping: false,
+        overlappingComponents: false,
+        unusableButtons: false,
+        navigationFailures: false,
+        incorrectImageCrops: false,
+        inappropriateContentOrder: false,
+        status: "pass",
+        evidence: screenshotPaths[1],
+        notes: "Tablet layout holds and keeps the primary action visible."
+      },
+      {
+        id: "RC-03",
+        viewport: "desktop",
+        width: 1440,
+        horizontalOverflow: false,
+        brokenLayout: false,
+        textClipping: false,
+        overlappingComponents: false,
+        unusableButtons: false,
+        navigationFailures: false,
+        incorrectImageCrops: false,
+        inappropriateContentOrder: false,
+        status: "pass",
+        evidence: screenshotPaths[2],
+        notes: "Desktop layout holds and content order matches the approved structure."
       }
     ],
     performanceObservations: [
@@ -2477,31 +2738,230 @@ async function writeP7(workspace, scenario, projectId, now, experience, designSy
       {
         id: "SS-01",
         path: screenshotPaths[0],
+        pageId: pageIds[0],
         viewport: "390x844",
+        viewportWidth: 390,
+        viewportHeight: 844,
+        imageWidth: 390,
+        imageHeight: 844,
+        captureMethod: "playwright",
         capturedAt: now,
         inspected: true
       },
       {
         id: "SS-02",
         path: screenshotPaths[1],
+        pageId: pageIds[0],
         viewport: "768x1024",
+        viewportWidth: 768,
+        viewportHeight: 1024,
+        imageWidth: 768,
+        imageHeight: 1024,
+        captureMethod: "playwright",
         capturedAt: now,
         inspected: true
       },
       {
         id: "SS-03",
         path: screenshotPaths[2],
+        pageId: pageIds[0],
         viewport: "1440x900",
+        viewportWidth: 1440,
+        viewportHeight: 900,
+        imageWidth: 1440,
+        imageHeight: 900,
+        captureMethod: "playwright",
         capturedAt: now,
         inspected: true
       }
     ],
+    qualityGates: {
+      contentApproved: {
+        status: "passed",
+        assessedAt: now,
+        evidence: "delivery/content-integrity.json",
+        notes: "Every required content category is verified public content."
+      },
+      designApproved: {
+        status: "passed",
+        assessedAt: now,
+        evidence: "design/art-direction.json decision",
+        notes: "The human-selected art direction and the P6 system are approved."
+      },
+      visualQaPassed: {
+        status: "passed",
+        assessedAt: now,
+        evidence: "delivery/qa-report.json screenshots and visual issues",
+        notes: "Rendered screenshots were inspected at 390px, 768px, and 1440px."
+      },
+      functionalQaPassed: {
+        status: "passed",
+        assessedAt: now,
+        evidence: "delivery/qa-report.json functional tests",
+        notes: "Navigation, CTA, mobile menu, form, and image loading were tested."
+      },
+      accessibilityReviewPassed: {
+        status: "passed",
+        assessedAt: now,
+        evidence: "delivery/qa-report.json accessibility observations",
+        notes: "Semantics, keyboard, focus, forms, and contrast were reviewed."
+      },
+      publicationReady: {
+        status: "passed",
+        assessedAt: now,
+        evidence: "delivery/content-integrity.json and delivery/qa-report.json",
+        notes: "All quality gates pass and no critical or high issue remains open."
+      }
+    },
     knownLimitations: [
       "Fixture screenshots are synthetic and do not represent a real client site.",
       "Cross-browser testing was limited to the fixture browser profile."
     ],
     remainingIssues: [],
     verdict: "ready"
+  };
+
+  const contentItems = [
+    {
+      id: "CI-01",
+      category: "business_name",
+      label: "Business name",
+      value: scenario.businessName,
+      status: "verified",
+      source: {
+        type: "client_confirmation",
+        reference: "research/client_profile.json",
+        capturedAt: now
+      },
+      lastVerifiedAt: now,
+      notes: "Confirmed by the client in intake.",
+      intendedUsage: "public_content",
+      pageIds
+    },
+    {
+      id: "CI-02",
+      category: "contact",
+      label: "Public contact channel",
+      value: null,
+      status: "unknown",
+      source: {
+        type: "unavailable",
+        reference: "No public contact channel was supplied.",
+        capturedAt: now
+      },
+      lastVerifiedAt: null,
+      notes: "The fixture does not confirm a public phone number or email address.",
+      intendedUsage: "internal_reference",
+      pageIds: []
+    },
+    {
+      id: "CI-03",
+      category: "product_name",
+      label: "Product name",
+      value: "Sample menu item",
+      status: "sample",
+      source: {
+        type: "internal_observation",
+        reference: "Synthetic fixture content.",
+        capturedAt: now
+      },
+      lastVerifiedAt: null,
+      notes: "Sample content used only to exercise the demonstration path.",
+      intendedUsage: "demonstration_only",
+      pageIds: []
+    },
+    {
+      id: "CI-04",
+      category: "product_price",
+      label: "Product price",
+      value: "—",
+      status: "placeholder",
+      source: {
+        type: "internal_observation",
+        reference: "Synthetic fixture placeholder.",
+        capturedAt: now
+      },
+      lastVerifiedAt: null,
+      notes: "Placeholder price that must not be published as a real price.",
+      intendedUsage: "demonstration_only",
+      pageIds: []
+    },
+    {
+      id: "CI-05",
+      category: "opening_hours",
+      label: "Opening hours",
+      value: null,
+      status: "unknown",
+      source: {
+        type: "unavailable",
+        reference: "Opening hours are listed as an unknown in the scenario.",
+        capturedAt: now
+      },
+      lastVerifiedAt: null,
+      notes: "Opening hours must be supplied and confirmed before publication.",
+      intendedUsage: "internal_reference",
+      pageIds: []
+    },
+    {
+      id: "CI-06",
+      category: "claim",
+      label: "Business claim",
+      value: "A quiet place to work.",
+      status: "pending_verification",
+      source: {
+        type: "client_statement",
+        reference: "Synthetic fixture claim.",
+        capturedAt: now
+      },
+      lastVerifiedAt: null,
+      notes: "Claim is not yet supported by evidence and is not public content.",
+      intendedUsage: "demonstration_only",
+      pageIds: []
+    }
+  ];
+  if (scenario.location) {
+    contentItems.splice(1, 0, {
+      id: "CI-07",
+      category: "address",
+      label: "Business address",
+      value: scenario.location,
+      status: "verified",
+      source: {
+        type: "client_statement",
+        reference: "research/client_profile.json",
+        capturedAt: now
+      },
+      lastVerifiedAt: now,
+      notes: "Location confirmed in intake; a full street address may still be required.",
+      intendedUsage: "public_content",
+      pageIds
+    });
+  }
+
+  const contentIntegrity = {
+    schemaVersion: "1.0.0",
+    projectId,
+    createdAt: now,
+    sourceStage: "P7",
+    scope: {
+      requiredCategories: scenario.location
+        ? ["business_name", "address"]
+        : ["business_name"],
+      pages: pageIds,
+      notes:
+        "Required categories follow the confirmed project scope. Optional contact, product, hours, and claim items do not block publication while their status remains explicit."
+    },
+    items: contentItems,
+    publicationReadiness: {
+      status: "ready",
+      assessedAt: now,
+      blockingItemIds: [],
+      acceptedExceptionIds: [],
+      notes: "Every required category has verified public content in the fixture."
+    },
+    limitations: [
+      "Content items are synthetic and demonstrate the integrity mechanism, not a real client handoff."
+    ]
   };
 
   const qaMarkdown = `# QA Report — ${scenario.businessName}
@@ -2576,6 +3036,11 @@ ${experience.sitemap.pages.map((page) => `- ${page.id} ${page.title} (${page.pat
     `${JSON.stringify(qaReport, null, 2)}\n`,
     "utf8"
   );
+  await writeFile(
+    path.join(workspace, "delivery", "content-integrity.json"),
+    `${JSON.stringify(contentIntegrity, null, 2)}\n`,
+    "utf8"
+  );
   await writeFile(path.join(workspace, "delivery", "qa-report.md"), qaMarkdown, "utf8");
   await writeFile(
     path.join(workspace, "delivery", "handover-report.md"),
@@ -2635,6 +3100,7 @@ ${experience.sitemap.pages.map((page) => `- ${page.id} ${page.title} (${page.pat
       { path: screenshotPaths[2], audience: "internal" },
       { path: "delivery/qa-report.json", audience: "internal" },
       { path: "delivery/qa-report.md", audience: "internal" },
+      { path: "delivery/content-integrity.json", audience: "internal" },
       { path: "delivery/handover-report.md", audience: "internal" },
       { path: "deliverables/website/index.html", audience: "deliverable" }
     ],
@@ -2673,7 +3139,7 @@ ${experience.sitemap.pages.map((page) => `- ${page.id} ${page.title} (${page.pat
   };
   await writeFile(path.join(stageDir, "gate.json"), `${JSON.stringify(gate, null, 2)}\n`, "utf8");
 
-  return { qaReport };
+  return { qaReport, contentIntegrity };
 }
 
 async function runScenario(scenario) {
@@ -2948,6 +3414,23 @@ async function runScenario(scenario) {
     business.unknowns.length > 0,
     `${scenario.id}: business profile should record at least one unknown`
   );
+  for (const field of [
+    "revenuePriorities",
+    "customerBehavior",
+    "operationalConstraints"
+  ]) {
+    assert(Array.isArray(business[field]), `${scenario.id}: business profile is missing ${field}`);
+  }
+  assert(
+    business.contentManagement &&
+      Array.isArray(business.contentManagement.requirements) &&
+      business.contentManagement.status,
+    `${scenario.id}: business profile is missing content-management needs`
+  );
+  assert(
+    "differentiation" in business,
+    `${scenario.id}: business profile is missing differentiation`
+  );
 
   const analysisFile = await readJson(path.join(workspace, "research", "business_analysis.json"));
   assert(analysisFile.projectId === projectId, `${scenario.id}: analysis projectId mismatch`);
@@ -2977,6 +3460,10 @@ async function runScenario(scenario) {
       `${scenario.id}: invalid confidence for ${finding.id}`
     );
     assert(finding.source?.accessedAt, `${scenario.id}: ${finding.id} has no source access date`);
+    assert(
+      finding.reasoning && finding.business_implication && finding.design_implication,
+      `${scenario.id}: ${finding.id} lacks reasoning, business, or design implication`
+    );
     assert(
       !("color" in finding) && !("font" in finding) && !("layout" in finding),
       `${scenario.id}: ${finding.id} prematurely selects design attributes`
@@ -3019,6 +3506,12 @@ async function runScenario(scenario) {
     brandFile.currentIdentity && brandFile.desiredIdentity && brandFile.b2dInterpretation,
     `${scenario.id}: existing, desired, and B2D interpretations must all exist`
   );
+  assert(
+    brandFile.currentPerception &&
+      brandFile.currentPerception.evidenceStatus &&
+      brandFile.currentPerception.reasoning,
+    `${scenario.id}: current customer perception must be recorded separately`
+  );
   const brandRefs = [];
   JSON.stringify(brandFile, (key, value) => {
     if ((key === "findingIds" || key === "businessEvidence") && Array.isArray(value)) {
@@ -3050,6 +3543,7 @@ async function runScenario(scenario) {
     "visualThesis",
     "designRationale",
     "emotionalDirection",
+    "visualPersonality",
     "typographyDirection",
     "colorStrategy",
     "photographyDirection",
@@ -3102,16 +3596,27 @@ async function runScenario(scenario) {
   assert(pageIds.size === sitemap.pages.length, `${scenario.id}: duplicate page IDs`);
   for (const page of sitemap.pages) {
     assert(
-      page.purpose && page.audienceNeed && page.businessGoal && page.sections.length,
-      `${scenario.id}: ${page.id} lacks purpose, audience, goal, or sections`
+      page.purpose &&
+        page.audienceNeed &&
+        page.businessGoal &&
+        page.targetAudience &&
+        page.userObjective &&
+        page.informationPriority &&
+        page.expectedUserAction &&
+        page.sections.length,
+      `${scenario.id}: ${page.id} lacks a page objective, audience, priority, expected action, or sections`
     );
     for (const section of page.sections) {
       assert(
         section.purpose &&
           section.audienceNeed &&
+          section.targetAudience &&
+          section.userObjective &&
+          section.informationPriority &&
           section.contentRequirements.length &&
-          section.businessGoal,
-        `${scenario.id}: ${page.id}/${section.id} is missing required fields`
+          section.businessGoal &&
+          section.expectedUserAction,
+        `${scenario.id}: ${page.id}/${section.id} is missing required traceability fields`
       );
     }
   }
@@ -3149,6 +3654,13 @@ async function runScenario(scenario) {
       assert(
         sectionIds.has(section.sectionId),
         `${scenario.id}: page structure references unknown section ${section.sectionId}`
+      );
+      assert(
+        section.targetAudience &&
+          section.userObjective &&
+          section.informationPriority &&
+          section.expectedUserAction,
+        `${scenario.id}: page structure section ${section.sectionId} lacks traceability fields`
       );
     }
   }
@@ -3234,6 +3746,10 @@ async function runScenario(scenario) {
       component.anatomy.length && component.accessibility.length && component.contentRules.length,
       `${scenario.id}: ${component.id} lacks anatomy, accessibility, or content rules`
     );
+    assert(
+      component.rationale,
+      `${scenario.id}: ${component.id} lacks a traceable rationale`
+    );
   }
   for (const interaction of designSystem.interactionSpec.interactions) {
     assert(
@@ -3277,20 +3793,40 @@ async function runScenario(scenario) {
       qaReport.screenshotEvidence.every((item) => item.inspected),
     `${scenario.id}: screenshot evidence was not captured and inspected`
   );
+  const screenshotWidths = new Set();
   for (const evidence of qaReport.screenshotEvidence) {
     assert(
       await exists(path.join(workspace, evidence.path)),
       `${scenario.id}: screenshot evidence is missing`
     );
+    assert(
+      evidence.imageWidth > 1 && evidence.imageHeight > 1 && evidence.captureMethod,
+      `${scenario.id}: screenshot evidence lacks real dimensions or capture metadata`
+    );
+    screenshotWidths.add(evidence.viewportWidth);
+  }
+  for (const width of [390, 768, 1440]) {
+    assert(screenshotWidths.has(width), `${scenario.id}: no screenshot at ${width}px`);
   }
   for (const issue of qaReport.visualIssues) {
     assert(
-      issue.severity !== "critical" && issue.severity !== "major"
+      issue.severity !== "critical" && issue.severity !== "high"
         ? true
         : issue.status === "fixed",
       `${scenario.id}: unresolved ${issue.severity} visual issue`
     );
   }
+  for (const issue of qaReport.issues) {
+    assert(
+      issue.pageId && issue.severity && issue.reproductionSteps && issue.recommendedFix,
+      `${scenario.id}: ${issue.id} lacks classification fields`
+    );
+  }
+  assert(
+    qaReport.responsiveChecks.length >= 3 &&
+      qaReport.responsiveChecks.every((check) => check.status === "pass"),
+    `${scenario.id}: responsive QA did not pass at every required viewport`
+  );
   assert(
     qaReport.verdict === "ready" &&
       qaReport.functionalTests.every((test) => test.status === "pass") &&
@@ -3298,6 +3834,43 @@ async function runScenario(scenario) {
       qaReport.performanceObservations.every((item) => item.status === "pass"),
     `${scenario.id}: ready verdict is not supported by passing checks`
   );
+  for (const gateName of [
+    "contentApproved",
+    "designApproved",
+    "visualQaPassed",
+    "functionalQaPassed",
+    "accessibilityReviewPassed",
+    "publicationReady"
+  ]) {
+    assert(
+      qaReport.qualityGates[gateName].status === "passed",
+      `${scenario.id}: quality gate ${gateName} did not pass`
+    );
+  }
+
+  const contentIntegrity = visualQa.contentIntegrity;
+  assert(
+    contentIntegrity.publicationReadiness.status === "ready",
+    `${scenario.id}: content readiness is not ready`
+  );
+  assert(
+    contentIntegrity.items.some((item) => item.category === "business_name" && item.status === "verified"),
+    `${scenario.id}: business name is not verified public content`
+  );
+  for (const item of contentIntegrity.items) {
+    if (item.intendedUsage === "public_content") {
+      assert(item.status === "verified", `${scenario.id}: ${item.id} is public but not verified`);
+    }
+    if (item.status === "unknown") {
+      assert(item.value === null, `${scenario.id}: ${item.id} is unknown but has a value`);
+    }
+    if (item.status === "sample" || item.status === "placeholder") {
+      assert(
+        item.intendedUsage !== "public_content",
+        `${scenario.id}: ${item.id} is ${item.status} but public`
+      );
+    }
+  }
   const handover = await readFile(
     path.join(workspace, "delivery", "handover-report.md"),
     "utf8"

@@ -63,7 +63,13 @@
     },
     "status": {
       "type": "string",
-      "enum": ["confirmed", "supplied", "draft", "missing", "to_create", "unknown"]
+      "enum": [
+        "verified",
+        "pending_verification",
+        "sample",
+        "placeholder",
+        "unknown"
+      ]
     },
     "field": {
       "type": "object",

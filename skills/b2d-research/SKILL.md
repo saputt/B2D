@@ -19,6 +19,7 @@ Load before acting:
 5. The approved P1 outputs: `research/client_profile.json`,
    `research/business_profile.json`, `research/discovery-report.md`, and
    `internal/stages/P1-discovery/v<N>/`.
+6. `$B2D_HOME/docs/architecture/BUSINESS_TO_DESIGN_TRACEABILITY.md`.
 
 The pipeline contract wins if anything here conflicts with it.
 
@@ -161,6 +162,7 @@ Every important finding in `research/business_analysis.json` must contain exactl
 | `source` | Object with `type`, `reference`, `accessedAt`, and optional `note`. |
 | `confidence` | `high`, `medium`, or `low`. Separate from evidence status. |
 | `reasoning` | Why the evidence supports the finding, and what it does not prove. |
+| `business_implication` | What this means for the business decision, offer, audience, or conversion. |
 | `design_implication` | What this means for content, UX, or later design decisions — not a final design choice. |
 
 Do not promote an inference to a fact because it is useful or repeated. Confidence must not
@@ -211,6 +213,7 @@ Example finding:
   },
   "confidence": "medium",
   "reasoning": "The owner described the current journey. No analytics or customer interviews were supplied, so the frequency is unknown.",
+  "business_implication": "Price and location questions arrive before a visit, so the site must answer them without requiring contact.",
   "design_implication": "The menu and location should be reachable from the first screen, and the site should not assume visitors already know the offer."
 }
 ```
@@ -221,13 +224,20 @@ A readable report for the freelancer and, after curation, the client. It must co
 
 1. **Executive summary** — the decision-relevant conclusion.
 2. **Business observations** — what was observed, by dimension.
-3. **Evidence-backed findings** — the findings with status, confidence, and source.
+3. **Evidence-backed findings** — the findings with status, confidence, source, reasoning, business implication, and design implication.
 4. **Unknown information** — what is missing and why it matters.
 5. **Business opportunities** — evidence-based opportunities, not design prescriptions.
 6. **Design constraints** — limits the evidence imposes.
 7. **Research limitations** — inaccessible sources, missing data, and scope limits.
 
 Keep internal speculation and raw notes out of any client-facing version.
+
+### Traceability
+
+Every finding must connect a source to a business implication and a design implication. P3 may
+only cite `R-###` findings that exist here; P4 and P5 inherit those references. A finding whose
+design implication is already a colour, font, layout, or component belongs in a later stage, not
+in P2.
 
 ### Stage records
 

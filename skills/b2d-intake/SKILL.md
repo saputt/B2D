@@ -84,6 +84,12 @@ Collect the required information in this order, skipping anything already answer
 10. **Supplied materials** — existing website, social links, logo, brand guidelines, photos,
     menu/service list, documents, references, competitors, or none.
 
+Intake also captures the raw business facts that a website will eventually publish: public
+address, phone/WhatsApp/email, opening hours, product or service names and prices, social and map
+destinations, and any claim the client wants on the site. Record what is supplied, who supplied it,
+and what is still unknown. These are `observed` client statements, not `verified` content. Never
+invent a contact number, address, hour, price, handle, or claim to complete the record.
+
 Optional-but-useful, only when relevant:
 
 - preferred communication channel and review cadence;

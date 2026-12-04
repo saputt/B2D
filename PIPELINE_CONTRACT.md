@@ -195,6 +195,109 @@ Before revising an approved output:
 No approved gate, finding, source, or client confirmation is ever deleted. Approved versions
 are historical records, not drafts to be rewritten.
 
+### 3.8 External specialist skills
+
+B2D may use external OpenCode skills as specialist advisors at P4–P7:
+
+- `ui-ux-pro-max` at P4, P5, and P6;
+- `frontend-design` at P6 and P7;
+- `web-design-guidelines` at P7.
+
+External skills never own a stage, select a direction, create business evidence, or approve a
+gate. Their output is a recommendation that must be evaluated against the approved evidence,
+brand interpretation, art direction, UX structure, design system, stack, and accessibility
+requirements.
+
+When an external skill is used or considered, record the skill ID, invocation, accepted and
+rejected output, and limitations in `internal/stages/<stage>/v<N>/external-skills.md`, and list
+that file in the gate outputs. If a skill is unavailable, cannot load, or lacks its tool or data, say so explicitly,
+use the stage's internal fallback, and record the limitation. Do not claim the skill ran and do not
+invent its output. A stage may proceed without an optional advisor only when its required outputs
+and validation can still be completed honestly.
+
+The registry, invocation patterns, context bundle, and fallback rules are defined in
+`docs/architecture/EXTERNAL_SKILL_INTEGRATION.md`.
+
+### 3.9 Traceability chain
+
+Every stage must preserve the chain:
+
+```text
+Business → Evidence → Interpretation → Strategy → Experience → Design → Implementation
+```
+
+A major decision is traceable when it names its basis in the prior stage: a finding ID, a client
+decision recorded at a gate, or an explicit UX or accessibility requirement. A decision with no
+such basis is removed or recorded as a labelled assumption with an accepted risk.
+
+Rules:
+
+1. **Evidence before interpretation.** No brand, UX, design-system, or implementation decision may
+   precede the evidence or client decision that supports it.
+2. **Inference is labelled.** An interpretation that is not directly evidenced is recorded as
+   `inferred` with reasoning. It is never promoted to `verified` by repetition or usefulness.
+3. **References resolve.** Finding IDs, page IDs, section IDs, concept IDs, and component IDs must
+   refer to objects that exist in the referenced file.
+4. **Every page and section has a job.** P5 records a user objective, business objective, target
+   audience, information priority, content requirement, CTA, and expected user action.
+5. **Every component has a page and a rationale.** P6 components cannot exist without approved
+   pages, and must explain the UX or brand decision they implement.
+6. **The selected direction propagates.** P6 design specifications record the human-selected P4
+   concept as `sourceConceptId`.
+7. **Validation fails closed.** A missing required traceability field, an unresolved reference, or
+   an untested approved page prevents gate approval.
+
+Cross-file checks, the required stage fields, and a worked example are defined in
+`docs/architecture/BUSINESS_TO_DESIGN_TRACEABILITY.md`.
+
+### 3.10 Content integrity
+
+A finding's evidence status describes what is known about the business. A **content status**
+describes what may be published. They are separate and must not be conflated.
+
+Every important business content item records exactly one status:
+
+| Status | Meaning | Publication rule |
+| --- | --- | --- |
+| `verified` | Confirmed accurate and current by the client or a reliable source. | May be presented as real business information. |
+| `pending_verification` | Supplied or drafted but not confirmed. | Must not be presented as confirmed. |
+| `sample` | Illustrative content for demonstration or layout. | Allowed only in a clearly identified demonstration environment. |
+| `placeholder` | Temporary stand-in that is visibly unfinished. | Must remain visibly recognisable as unfinished. |
+| `unknown` | Not known or not supplied. | Must not be silently replaced with invented information; value stays `null`. |
+
+Each item records its value, status, source, last verification date where applicable, notes, and
+intended usage. P5 uses these statuses for content requirements. P7 consolidates them in
+`delivery/content-integrity.json` and assesses publication readiness across the categories the
+approved scope actually requires: business name (always), address, contact information, opening
+hours, product names, product prices, social media links, maps links, and important claims. A
+category that is not relevant does not block publication; a required category without verified
+public content does.
+
+Details: `docs/quality/CONTENT_INTEGRITY.md`.
+
+### 3.11 Quality gates and publication readiness
+
+P7 records six separate quality gates in `delivery/qa-report.json`: `contentApproved`,
+`designApproved`, `visualQaPassed`, `functionalQaPassed`, `accessibilityReviewPassed`, and
+`publicationReady`. They are not combined into a single generic success status, and none may be
+inferred from another.
+
+1. `contentApproved` requires a `ready` content-integrity register.
+2. `designApproved` requires the human-approved art direction and the approved P6 system.
+3. `visualQaPassed` requires inspected browser-rendered screenshots at 390px, 768px, and 1440px
+   and passing responsive checks.
+4. `functionalQaPassed` requires the real interactions to be tested; navigation and CTA tests are
+   mandatory, and no claimed-working feature may be untested.
+5. `accessibilityReviewPassed` requires a documented review of semantics, keyboard, focus,
+   contrast, forms, images, and motion.
+6. `publicationReady` requires all five gates above plus no open critical or high issue.
+
+Issues are classified `critical`, `high`, `medium`, `low`, or `informational` and record their
+page, viewport, reproduction steps, evidence, recommended fix, and status. **A site must not be
+declared publication-ready while a critical blocker remains.** Details:
+`docs/quality/VISUAL_QA.md`, `docs/quality/FUNCTIONAL_QA.md`, and
+`docs/quality/PUBLICATION_READINESS.md`.
+
 ---
 
 ## 4. Stage contracts
@@ -298,18 +401,23 @@ P1 requires the approved P0 gate, the engagement record, and the list of open qu
 
 1. Plan interviews by business area and evidence gap.
 2. Conduct interviews and capture notes with dates and speakers.
-3. Map the business model, offer, customer segments, buying process, and differentiators.
-4. Identify proof, objections, risks, and operational constraints.
-5. Separate current state from desired state.
-6. Synthesize findings and flag contradictions.
-7. Add findings to `internal/findings.json`; classify client statements as `observed` unless independently confirmed.
-8. Prepare a curated client summary for fact-checking.
+3. Map the business model and revenue priorities: how money is made and which stream matters most.
+4. Capture products and services, the primary offer, and what is not offered.
+5. Define target audiences, customer behaviour, and customer pain points in the client's language.
+6. Record differentiation and evidence for it, separating claimed advantage from proven advantage.
+7. Record website objectives, the primary conversion, and the expected user action.
+8. Identify operational constraints: capacity, opening hours, staffing, fulfilment, booking, or service limits.
+9. Record content-management needs: who updates content, how often, what must be editable, and what cannot be maintained.
+10. Separate current state from desired state.
+11. Synthesize findings and flag contradictions; separate verified facts, owner observations, and assumptions.
+12. Add findings to `internal/findings.json`; classify client statements as `observed` unless independently confirmed.
+13. Prepare a curated client summary for fact-checking.
 
 **Expected outputs**
 
 | Output | Audience | Minimum content |
 | --- | --- | --- |
-| `research/business_profile.json` | internal | Structured business model, offer, audience, positioning, objectives, conversion, requirements |
+| `research/business_profile.json` | internal | Business model, revenue priorities, offer, audiences, customer behaviour, pain points, differentiation, objectives, conversion, operational constraints, content-management needs, requirements, assumptions, unknowns |
 | `research/discovery-report.md` | internal | Readable discovery synthesis with facts, assumptions, unknowns, and sources |
 | `internal/stages/P1-discovery/v<N>/interview-plan.md` | internal | Participants, topics, evidence gaps |
 | `internal/stages/P1-discovery/v<N>/discovery-notes.md` | internal | Dated notes and source references |
@@ -319,11 +427,13 @@ P1 requires the approved P0 gate, the engagement record, and the list of open qu
 
 **Validation requirements**
 
-- Business model, primary offer, primary audience, and buying process are each addressed or explicitly `unknown`.
-- `research/business_profile.json` validates against its schema.
+- Business model, revenue priorities, primary offer, primary audience, customer behaviour, buying process, differentiation, primary conversion, operational constraints, and content-management needs are each addressed or explicitly `unknown`.
+- `research/business_profile.json` validates against its schema and records a status for every audience, behaviour, offer, and revenue entry.
+- Verified facts, owner observations, assumptions, and unknowns are separated and not merged.
 - Current state and desired state are separated.
 - Contradictions are recorded, not silently resolved.
 - Every material claim has a finding with a source.
+- Every later P2 research question can name the P1 gap or decision it tests.
 - Client statements are not presented as externally verified.
 - No invented customer demographics, testimonials, or revenue claims.
 - Client summary contains no raw internal notes.
@@ -339,11 +449,14 @@ P1 requires the approved P0 gate, the engagement record, and the list of open qu
 - Client is unavailable: gate is `blocked`; record the dependency.
 - Answers conflict: keep both, identify the decision maker, and record the resolution.
 - Client refuses a topic: record the refusal and its impact; mark affected findings `unknown`.
+- Content-management needs are unknown: record the gap and its impact on P5/P7; do not assume the client can maintain a CMS.
 - Discovery reveals the project is not viable: stop and recommend a scope reset rather than forcing P2.
 
 **Next-stage dependencies**
 
-P2 requires the approved P1 gate, the synthesis, and a list of research questions derived from open evidence gaps.
+P2 requires the approved P1 gate, the synthesis, and a list of research questions derived from
+open evidence gaps. P3–P5 consume the P1 audience, offer, conversion, and constraint decisions
+through the P2 evidence register.
 
 ---
 
@@ -371,17 +484,19 @@ P2 requires the approved P1 gate, the synthesis, and a list of research question
 1. Define research questions tied to decisions, not curiosity.
 2. Record every source with URL or path, access date, and reliability note.
 3. Verify client claims where feasible.
-4. Analyze competitors by positioning and evidence, not visual imitation.
-5. Identify audience and demand signals with limitations.
-6. Note legal, regulatory, reputational, or market risks.
-7. Update findings, including contradictions and unavailable evidence.
-8. Prepare a client-safe research summary using only approved, sourced material.
+4. Analyze the six dimensions: physical environment, products and services, customer experience, existing visual identity, market and competitors, and audience and culture.
+5. Analyze competitors by positioning and evidence, not visual imitation.
+6. Identify audience and demand signals with limitations.
+7. For every finding, record the reasoning, the business implication, and the design implication.
+8. Note legal, regulatory, reputational, or market risks.
+9. Update findings, including contradictions and unavailable evidence.
+10. Prepare a client-safe research summary using only approved, sourced material.
 
 **Expected outputs**
 
 | Output | Audience | Minimum content |
 | --- | --- | --- |
-| `research/business_analysis.json` | internal | Six-dimension analysis, sourced findings, unknowns, opportunities, constraints, limits |
+| `research/business_analysis.json` | internal | Six-dimension analysis, sourced findings with business and design implications, unknowns, opportunities, constraints, limits |
 | `research/research-report.md` | internal | Readable research report with the seven required sections |
 | `internal/stages/P2-research/v<N>/research-plan.md` | internal | Questions, sources, limits |
 | `internal/stages/P2-research/v<N>/source-inventory.md` | internal | Source, date, reliability, use |
@@ -395,6 +510,8 @@ P2 requires the approved P1 gate, the synthesis, and a list of research question
 
 - Every external claim has a source and access date.
 - `research/business_analysis.json` validates against its schema and covers all six dimensions.
+- Every finding includes a finding statement, source, evidence status, confidence, reasoning, business implication, and design implication.
+- No finding carries a design decision (colour, font, layout, component) as its implication.
 - Unavailable or paywalled sources are marked unavailable, not guessed.
 - No fabricated reviews, ratings, rankings, traffic figures, or competitor claims.
 - Competitor analysis does not recommend copying protected material.
@@ -417,7 +534,8 @@ P2 requires the approved P1 gate, the synthesis, and a list of research question
 
 **Next-stage dependencies**
 
-P3 requires the approved P2 gate, the evidence register, and a clear separation between verified, observed, inferred, and unknown findings.
+P3 requires the approved P2 gate, the evidence register, and a clear separation between verified,
+observed, inferred, and unknown findings. P4–P6 consume the six-dimension findings through P3.
 
 ---
 
@@ -425,7 +543,7 @@ P3 requires the approved P2 gate, the evidence register, and a clear separation 
 
 **Stage ID:** `P3-brand`
 
-**Purpose:** Interpret what the brand should mean to its audience, based on evidence. Define positioning, personality, voice, message hierarchy, and current visual cues. Separate the current brand from the desired brand.
+**Purpose:** Interpret what the brand should mean to its audience, based on evidence. Define positioning, personality, voice, message hierarchy, and current visual cues. Separate the current brand, current customer perception, desired perception, and the B2D proposal.
 
 **Required inputs**
 
@@ -447,15 +565,15 @@ P3 requires the approved P2 gate, the evidence register, and a clear separation 
 2. Synthesize positioning from evidence: audience, category, promise, proof, and difference.
 3. Define voice and personality with examples grounded in evidence.
 4. Build a message hierarchy and identify claims that cannot be made.
-5. Distinguish current brand, desired brand, and unsupported aspiration.
-6. Record every brand attribute as a finding or a labelled inference.
+5. Distinguish existing brand identity, current customer perception, desired perception, desired identity, and the B2D interpretation.
+6. Record every brand attribute as a finding or a labelled inference with reasoning.
 7. Prepare a client-facing brand brief for approval.
 
 **Expected outputs**
 
 | Output | Audience | Minimum content |
 | --- | --- | --- |
-| `strategy/brand_interpretation.json` | internal | Structured essence, personality, perception, positioning, identities, opportunities, constraints |
+| `strategy/brand_interpretation.json` | internal | Essence, personality, current identity, current perception, desired perception, desired identity, B2D interpretation, opportunities, constraints, prohibited claims |
 | `strategy/brand-strategy.md` | internal | Evidence base, interpretation, positioning, voice, visual opportunities and constraints |
 | `internal/stages/P3-brand/v<N>/brand-interpretation.md` | internal | Evidence-based positioning and personality |
 | `internal/stages/P3-brand/v<N>/messaging-platform.md` | internal | Audience, promise, hierarchy, voice |
@@ -465,9 +583,10 @@ P3 requires the approved P2 gate, the evidence register, and a clear separation 
 
 **Validation requirements**
 
-- Every brand attribute links to a finding or is explicitly `inferred`.
+- Every brand attribute links to a finding or is explicitly `inferred` / `unknown` with reasoning.
 - `strategy/brand_interpretation.json` validates and references only existing research findings.
-- Current and desired brand are separated.
+- Existing identity, current perception, desired perception, desired identity, and B2D interpretation are separated and labelled.
+- Desired perception records whether it is `existing_brand`, `client_desired`, or `b2d_proposed`.
 - No invented values, history, awards, or proof.
 - Claims that cannot be substantiated are marked prohibited for content.
 - Trademark, copyright, and font licensing notes are recorded where relevant.
@@ -482,13 +601,15 @@ P3 requires the approved P2 gate, the evidence register, and a clear separation 
 **Failure handling**
 
 - No brand assets: proceed from evidence and mark visual cues as inferred; do not fabricate a history.
+- Current perception cannot be evidenced: mark it `unknown` and say what would confirm it; do not present the client's hope as customer perception.
 - Stakeholders disagree: document positions, identify the decision maker, and resolve before P4.
 - Evidence is too thin: narrow the positioning or return to P1/P2 for more evidence.
 - Legal conflict: stop and require client/legal confirmation.
 
 **Next-stage dependencies**
 
-P4 requires the approved P3 gate, the brand interpretation, and the messaging platform.
+P4 requires the approved P3 gate, the brand interpretation, and the messaging platform. P4 must
+carry forward the selected interpretation and its visual opportunities and constraints.
 
 ---
 
@@ -513,18 +634,20 @@ P4 requires the approved P3 gate, the brand interpretation, and the messaging pl
 
 **Processing responsibilities**
 
-1. Define two or three distinct visual territories with rationale.
-2. Explore typography, colour, imagery, layout, density, and motion appropriate to the brand.
-3. Test each direction against audience, positioning, accessibility, and production constraints.
-4. Record what is learned from references without copying protected work.
-5. Recommend one direction and explain the trade-offs.
-6. Prepare a client review artifact that is honest about open questions.
+1. Define exactly three genuinely distinct visual territories with rationale.
+2. For each concept, state the creative thesis, business rationale, emotional direction, visual personality, typography direction, colour strategy, photography direction, layout composition, signature visual element, and risks/limitations.
+3. Prove distinctness: a concept that changes only colour and typography is not a new concept.
+4. Test each direction against audience, positioning, accessibility, and production constraints.
+5. Record what is learned from references without copying protected work.
+6. Recommend one direction and explain the trade-offs.
+7. Prepare a client review artifact that is honest about open questions.
+8. Where available, use `ui-ux-pro-max` as an advisor and record its evaluation; it cannot select a concept.
 
 **Expected outputs**
 
 | Output | Audience | Minimum content |
 | --- | --- | --- |
-| `design/art-direction.json` | internal | Three concepts, references, recommendation, pending/human decision |
+| `design/art-direction.json` | internal | Three concepts with thesis, rationale, emotional direction, personality, type/colour/photography/layout direction, signature element, risks, evidence; recommendation; human decision |
 | `design/art-direction-proposal.md` | internal | Readable concept proposal, comparison, recommendation, open questions |
 | `internal/stages/P4-art-direction/v<N>/direction-options.md` | internal | Alternatives and trade-offs |
 | `internal/stages/P4-art-direction/v<N>/art-direction.md` | internal | Recommended direction and rules |
@@ -535,30 +658,34 @@ P4 requires the approved P3 gate, the brand interpretation, and the messaging pl
 
 **Validation requirements**
 
-- At least two genuinely distinct directions are documented, or a single direction is explicitly justified.
-- `design/art-direction.json` validates, contains three distinct concepts, and references only existing research findings.
-- Every direction links back to brand and audience evidence.
+- `design/art-direction.json` validates and contains exactly three concepts.
+- Each concept contains a creative thesis, business rationale, emotional direction, visual personality, typography direction, colour strategy, photography direction, layout composition, signature element, and risks/limitations.
+- The concepts differ in their underlying visual idea, composition logic, or signature device, not only in palette or typeface.
+- Every concept links back to brand and audience evidence and states the business rationale.
 - Accessibility implications are considered.
 - Asset licences and credits are recorded.
 - No reference is copied wholesale.
+- The human decision is recorded; the selected concept is explicit.
 - Client-facing material does not contain internal scoring or unvetted claims.
 
 **Approval requirements**
 
 - Client selects or approves a direction.
 - Freelancer confirms the direction is buildable within scope.
-- The gate records the selected direction and rejected alternatives.
+- The gate records the selected direction, the rejected alternatives, and the human approver.
 
 **Failure handling**
 
 - Client cannot decide: use a decision matrix tied to evidence and ask for a decision.
+- Concepts are not genuinely distinct: revise before presenting them.
 - Direction conflicts with brand evidence: revise before P5.
 - Required assets are unavailable: document a placeholder or production plan; do not fake assets.
 - Scope or budget cannot support the direction: narrow it in writing before P5.
 
 **Next-stage dependencies**
 
-P5 requires the approved P4 gate and the selected art direction. P6 may not start before P5 is approved.
+P5 requires the approved P4 gate and the selected art direction. P6 requires the selected concept ID
+as `sourceConceptId`. P6 may not start before P5 is approved.
 
 ---
 
@@ -585,21 +712,25 @@ P5 requires the approved P4 gate and the selected art direction. P6 may not star
 **Processing responsibilities**
 
 1. Define primary audiences and priority tasks.
-2. Produce a sitemap and page inventory with a goal for every page.
-3. Map user journeys and conversion paths.
-4. Define the content model, required fields, owners, and status.
-5. Specify functional, SEO, accessibility, and integration requirements.
-6. Identify missing content and content risks.
-7. Check that scope matches the approved engagement.
+2. Produce a sitemap and page inventory. For every page and section, record target audience, user objective, business objective, information priority, content requirements, CTA, and expected user action.
+3. Map user journeys, navigation hierarchy, and conversion paths.
+4. Define mobile priorities and how they differ from desktop.
+5. Define the content model, required fields, owners, and status using the five content statuses
+   `verified`, `pending_verification`, `sample`, `placeholder`, and `unknown`. Record which
+   content categories the approved scope requires for publication.
+6. Specify functional, SEO, accessibility, and integration requirements.
+7. Identify missing content and content risks.
+8. Check that every page serves a real audience and business objective; remove generic pages.
+9. Check that scope matches the approved engagement.
 
 **Expected outputs**
 
 | Output | Audience | Minimum content |
 | --- | --- | --- |
-| `experience/sitemap.json` | internal | Page hierarchy, navigation, sections, conversion points |
+| `experience/sitemap.json` | internal | Page hierarchy, navigation, page/section objectives, audiences, information priority, CTAs, expected actions, conversion points |
 | `experience/user-flows.json` | internal | Priority journeys, steps, friction, evidence |
-| `experience/page-structure.json` | internal | Section order and content hierarchy |
-| `experience/content-requirements.json` | internal | Content model, ownership, gaps, risks |
+| `experience/page-structure.json` | internal | Section order, user objective, information priority, expected action, content hierarchy |
+| `experience/content-requirements.json` | internal | Content model, ownership, gaps, risks, source findings |
 | `experience/ux-proposal.md` | internal | Readable UX, scope, and content proposal |
 | `internal/stages/P5-ux-ia/v<N>/sitemap.md` | internal | Hierarchy and navigation |
 | `internal/stages/P5-ux-ia/v<N>/page-inventory.md` | internal | Page, audience, goal, content, status |
@@ -611,10 +742,15 @@ P5 requires the approved P4 gate and the selected art direction. P6 may not star
 
 **Validation requirements**
 
-- Every page has an audience, purpose, and required content.
+- Every page and section has a target audience, user objective, business objective, information priority, content requirements, and expected user action; sections with an action have a CTA.
 - The four `experience/*.json` files validate, and page/section references resolve across them.
+- Every sitemap page has a page-structure entry and a content-requirements entry.
+- Every sitemap section appears in the page structure for its page.
+- Every CTA target resolves to a known page path, an in-page anchor, or an absolute URL.
 - Primary journeys cover the main conversion or contact path.
-- Content gaps are marked, not filled with invented claims.
+- Navigation hierarchy and mobile priorities are explicitly recorded.
+- Content gaps are marked, not filled with invented claims. Sample content is labelled `sample`,
+  unfinished values are `placeholder`, and unavailable facts are `unknown` with no invented value.
 - Scope changes are recorded as change requests.
 - Navigation and labels use the client's language where evidence supports it.
 - Accessibility, SEO, and mobile behaviour are addressed.
@@ -628,13 +764,15 @@ P5 requires the approved P4 gate and the selected art direction. P6 may not star
 **Failure handling**
 
 - Missing content: define a content plan and owner; block build if critical content is unavailable.
+- A page or section has no audience or business objective: remove it or record why it remains a labelled assumption.
 - Scope creep: issue a written change request; do not silently expand.
 - Conflicting audience priorities: resolve with the decision maker before P6.
 - IA depends on unapproved brand decisions: return to P3/P4.
 
 **Next-stage dependencies**
 
-P6 requires the approved P5 gate, the page inventory, content model, and requirements.
+P6 requires the approved P5 gate, the page inventory, content model, and requirements. P6
+components must reference pages that exist in the approved sitemap.
 
 ---
 
@@ -660,12 +798,15 @@ P6 requires the approved P5 gate, the page inventory, content model, and require
 **Processing responsibilities**
 
 1. Define design tokens and document their source.
-2. Specify typography, colour, spacing, radii, elevation, and motion.
-3. Define components with anatomy, variants, states, and responsive behaviour.
-4. Specify focus, keyboard, contrast, semantics, and reduced-motion requirements.
-5. Document usage rules and page composition.
-6. Check the system against the approved art direction and IA.
-7. Prepare final design-system deliverables and a client review artifact.
+2. Specify typography scale, colour values with semantic roles, spacing, radii, elevation, and motion.
+3. Define grid and container rules and breakpoints.
+4. Define components with anatomy, variants, states, responsive behaviour, rationale, and accessibility.
+5. Specify focus, keyboard, contrast, semantics, and reduced-motion requirements.
+6. Define image ratios, treatment, cropping, and asset rules.
+7. Document usage rules and page composition.
+8. Check the system against the approved art direction and IA.
+9. Where available, use `ui-ux-pro-max` and `frontend-design` as advisors; record their evaluation.
+10. Prepare final design-system deliverables and a client review artifact.
 
 **Expected outputs**
 
@@ -675,7 +816,7 @@ P6 requires the approved P5 gate, the page inventory, content model, and require
 | `design/typography.json` | internal | Families, weights, scale, headings, responsive rules |
 | `design/color-palette.json` | internal | Semantic HEX roles, states, contrast checks, direction relation |
 | `design/layout-spec.json` | internal | Container, grid, spacing, breakpoints, section spacing |
-| `design/components.json` | internal | Only project-relevant components with variants, states, accessibility |
+| `design/components.json` | internal | Only project-relevant components with rationale, variants, states, accessibility, approved pages |
 | `design/interaction-spec.json` | internal | Hover, focus, active, transitions, navigation, mobile, accessibility |
 | `design/asset-direction.md` | internal | Purpose, subject, composition, ratio, lighting, mood, crop, placement |
 | `internal/stages/P6-design-system/v<N>/tokens.json` | internal | Machine-readable design tokens |
@@ -689,12 +830,13 @@ P6 requires the approved P5 gate, the page inventory, content model, and require
 **Validation requirements**
 
 - Tokens are valid JSON and cover the documented scales.
-- Every design specification traces to the selected art-direction concept.
+- Every design specification carries `sourceConceptId` matching the human-selected art-direction concept and traces to the approved P5 pages.
 - Text/background combinations meet the agreed contrast target, verified from the HEX values.
-- Components reference pages that exist in the approved sitemap.
+- Components include a rationale and reference pages that exist in the approved sitemap.
+- Components cover the states relevant to them, including hover, focus, active, disabled, loading, error, and empty where applicable.
 - Interactions reference components that exist in the system.
-- Interactive components define hover, focus, active, disabled, loading, error, and empty states where relevant.
 - Responsive behaviour is specified for key breakpoints.
+- Image ratios and treatment are specified where images are used.
 - Components do not introduce unapproved claims or brand attributes.
 - Deliverables contain no internal scoring or unresolved notes.
 
@@ -708,12 +850,14 @@ P6 requires the approved P5 gate, the page inventory, content model, and require
 
 - Implementation stack cannot support the system: document a compatible fallback before P7.
 - Contrast or keyboard failure: revise; do not approve.
+- A component has no approved page or rationale: remove it or return to P5.
 - Unapproved brand or content appears: return to P3/P5.
 - Client requests a new direction: treat as a change request and revise P4/P6.
 
 **Next-stage dependencies**
 
-P7 requires the approved P6 gate and the released `deliverables/design-system/`.
+P7 requires the approved P6 gate and the released `deliverables/design-system/`. P7 must implement
+the approved tokens, components, and interactions without silently substituting them.
 
 ---
 
@@ -739,14 +883,21 @@ P7 requires the approved P6 gate and the released `deliverables/design-system/`.
 
 **Processing responsibilities**
 
-1. Define the build and deployment approach.
-2. Populate only approved content; mark missing content before launch.
-3. Implement responsive layouts and components from the design system.
-4. Test links, forms, navigation, keyboard access, contrast, and reduced motion.
-5. Check performance, metadata, indexing, redirects, and legal pages.
-6. Run visual QA at agreed breakpoints and browsers.
-7. Record defects and fixes; rerun checks after changes.
-8. Prepare launch, rollback, and handoff documentation.
+1. Inspect the target repository: framework, dependency versions, existing components, conventions, and build/deployment setup.
+2. Read the approved P4 concept, P5 structure, P6 specifications, and content model before writing code.
+3. Identify missing assets and content; hold launch for critical gaps rather than inventing them.
+4. Define the build and deployment approach. Do not add unnecessary dependencies or change the architecture without a stated justification.
+5. Populate only approved content; mark missing content before launch.
+6. Implement responsive layouts and components from the design system.
+7. Use `frontend-design` for visual implementation and self-critique where available.
+8. Test links, forms, navigation, keyboard access, contrast, and reduced motion.
+9. Check performance, metadata, indexing, redirects, and legal pages.
+10. Run visual QA at 390px, 768px, and 1440px and inspect captured screenshots.
+11. Use `web-design-guidelines` for code-level review where available; verify each finding.
+12. Record defects and fixes; rerun checks after changes.
+13. Create `delivery/content-integrity.json` and assess each required content category.
+14. Classify issues by severity and assess the six quality gates separately.
+15. Prepare launch, rollback, and handoff documentation.
 
 **Expected outputs**
 
@@ -757,7 +908,8 @@ P7 requires the approved P6 gate and the released `deliverables/design-system/`.
 | `internal/stages/P7-build-qa/v<N>/qa-report.md` | internal | Checks, defects, fixes, evidence |
 | `internal/stages/P7-build-qa/v<N>/launch-checklist.md` | internal | DNS, analytics, consent, backups, rollback |
 | `internal/stages/P7-build-qa/v<N>/handoff.md` | internal | Access transfer and support boundaries |
-| `delivery/qa-report.json` | internal | Viewports, functional tests, accessibility, visual issues, performance, screenshot evidence, verdict |
+| `delivery/content-integrity.json` | internal | Content status, source, verification, intended usage, required categories, publication readiness |
+| `delivery/qa-report.json` | internal | Viewports, functional tests, accessibility, classified issues, responsive checks, performance, screenshot evidence, six quality gates, verdict |
 | `delivery/qa-report.md` | internal | Readable QA report with limitations and remaining issues |
 | `delivery/handover-report.md` | internal | Website overview, stack, assets, deployment, limitations, maintenance |
 | `internal/stages/P7-build-qa/v<N>/gate.json` | internal | Inputs, outputs, validation, approval |
@@ -766,14 +918,28 @@ P7 requires the approved P6 gate and the released `deliverables/design-system/`.
 
 **Validation requirements**
 
-- No unapproved or placeholder business claims in production content.
-- Primary flows work on agreed browsers and screen sizes.
+- No unapproved, sample, placeholder, or unverified business information in production content.
+- `delivery/content-integrity.json` validates; every required content category has verified public
+  content or a recorded accepted exception, and unknown items carry no invented value.
+- Every approved sitemap page is implemented or explicitly recorded as not delivered with client acceptance.
+- Primary flows are tested, not assumed: navigation, mobile menu, CTAs, forms, WhatsApp, maps,
+  social links, interactive elements, error states, and image loading.
 - Keyboard navigation, focus visibility, labels, contrast, and reduced motion are checked.
 - Forms validate, submit, and provide clear success/error states.
 - Metadata, canonical/indexing rules, redirects, and legal pages are present.
 - Performance is measured against agreed targets.
-- The QA report covers 390px, 768px, and 1440px, references existing pages, and points to captured screenshot evidence.
-- A ready verdict is not claimed while critical or major issues, or failing functional, accessibility, or performance checks, remain.
+- The QA report covers 390px, 768px, and 1440px, references existing pages, and points to
+  browser-rendered screenshot evidence whose real PNG dimensions and inspection status are recorded.
+- Responsive checks at each required viewport record overflow, layout, clipping, overlap, button,
+  navigation, crop, and content-order results.
+- Issues are classified `critical`, `high`, `medium`, `low`, or `informational` with page, viewport,
+  reproduction steps, evidence, fix, and status.
+- The six quality gates are assessed separately; `publicationReady` does not pass while any other
+  gate, required content, or critical/high issue fails.
+- The implementation does not silently substitute approved tokens, components, or content.
+- No unnecessary dependency or architecture change is introduced without a recorded justification.
+- A ready verdict is not claimed while critical or high issues, or failing functional,
+  accessibility, or performance checks, remain.
 - No internal notes, credentials, or draft material in the deployed output.
 - Launch and rollback steps are documented.
 
@@ -786,6 +952,7 @@ P7 requires the approved P6 gate and the released `deliverables/design-system/`.
 **Failure handling**
 
 - Missing content or access: hold launch; gate is `blocked`.
+- Missing approved asset or content: record the gap and owner; do not invent or silently substitute.
 - Defect found after QA: fix, rerun affected checks, create a new version if the approved output changes.
 - Scope change during build: issue a change request; do not absorb silently.
 - Launch failure: follow the rollback plan and record the incident.
@@ -793,7 +960,9 @@ P7 requires the approved P6 gate and the released `deliverables/design-system/`.
 
 **Next-stage dependencies**
 
-None. Post-launch maintenance is a separate agreement and must not be implied by P7.
+None. Post-launch maintenance is a separate agreement and must not be implied by P7. P7 output is
+the implementation evidence for the approved chain; it must not introduce decisions that were
+never approved upstream.
 
 ---
 

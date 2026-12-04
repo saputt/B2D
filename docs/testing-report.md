@@ -1,5 +1,10 @@
 # B2D Integration and Acceptance Testing Report
 
+> **Historical record.** This report describes the framework at commit `01dcf42`. Later upgrade
+> milestones changed some findings, notably screenshot validation (real PNG dimensions and
+> duplicate detection) and the content/QA model. It is preserved as an audit snapshot; use
+> [`known-limitations.md`](known-limitations.md) and the current validator for present behavior.
+
 **Date:** 2026-12-03  
 **Framework commit:** `01dcf42`  
 **Tested with:** Node.js v22.23.5, npm 10.9.9, OpenCode v2.3.0  

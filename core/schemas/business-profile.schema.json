@@ -11,13 +11,18 @@
     "updatedAt",
     "businessModel",
     "productsServices",
+    "revenuePriorities",
     "uniqueSellingProposition",
     "targetAudience",
+    "customerBehavior",
     "customerProblems",
+    "differentiation",
     "marketPositioning",
     "brandPerception",
     "websiteObjectives",
     "primaryConversion",
+    "operationalConstraints",
+    "contentManagement",
     "functionalRequirements",
     "currentState",
     "desiredState",
@@ -51,6 +56,7 @@
       }
     },
     "uniqueSellingProposition": { "$ref": "#/definitions/nullableString" },
+    "differentiation": { "$ref": "#/definitions/nullableString" },
     "targetAudience": {
       "type": "array",
       "items": {
@@ -70,6 +76,54 @@
     "customerProblems": {
       "type": "array",
       "items": { "type": "string", "minLength": 1 }
+    },
+    "revenuePriorities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["priority", "status"],
+        "properties": {
+          "priority": { "type": "string", "minLength": 1 },
+          "status": { "$ref": "#/definitions/status" }
+        }
+      }
+    },
+    "customerBehavior": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["behavior", "status"],
+        "properties": {
+          "behavior": { "type": "string", "minLength": 1 },
+          "status": { "$ref": "#/definitions/status" }
+        }
+      }
+    },
+    "operationalConstraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["constraint", "status"],
+        "properties": {
+          "constraint": { "type": "string", "minLength": 1 },
+          "status": { "$ref": "#/definitions/status" }
+        }
+      }
+    },
+    "contentManagement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requirements", "status"],
+      "properties": {
+        "requirements": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "status": { "$ref": "#/definitions/status" }
+      }
     },
     "marketPositioning": { "$ref": "#/definitions/nullableString" },
     "brandPerception": {
@@ -152,6 +206,10 @@
     },
     "nullableString": {
       "type": ["string", "null"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["confirmed", "observed", "suggested", "unknown"]
     }
   }
 }

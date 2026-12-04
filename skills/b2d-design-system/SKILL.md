@@ -22,6 +22,9 @@ Load before acting:
    `experience/ux-proposal.md`, `internal/stages/P5-ux-ia/v<N>/`.
 7. `research/business_analysis.json`, `strategy/brand_interpretation.json`, and
    `research/business_profile.json`.
+8. `$B2D_HOME/docs/architecture/EXTERNAL_SKILL_INTEGRATION.md` when using an external specialist
+   skill.
+9. `$B2D_HOME/docs/architecture/BUSINESS_TO_DESIGN_TRACEABILITY.md`.
 
 The pipeline contract wins if anything here conflicts with it.
 
@@ -38,10 +41,78 @@ The pipeline contract wins if anything here conflicts with it.
 - Use the next unused `internal/stages/P6-design-system/v<N>/` directory.
 - Never assume an arbitrary working directory is the project; resolve the workspace first.
 
+## External specialist support
+
+P6 may use two external advisors. Neither may introduce a new visual direction or approve the
+system.
+
+### `ui-ux-pro-max`
+
+Use it for candidate palettes, type pairings, spacing scales, token structures, and component
+patterns.
+
+**When to use it:** when the approved direction needs concrete candidates, or when a system risk
+(contrast, type pairing, density, component coverage) needs a knowledge-base check.
+
+**What to provide:** the selected P4 concept, approved P5 page IDs and purposes, `R-###` evidence,
+brand constraints, detected stack, accessibility target, and content/asset reality.
+
+**What to expect:** a design-system candidate (pattern, style, colours, typography, effects,
+anti-patterns) and optional DTCG or CSS token candidates.
+
+**How to evaluate:** translate candidates into the B2D schemas; recompute every contrast pair;
+check font licensing and availability; verify token names use the required `category.name` form;
+reject anything that changes the approved concept. A generated token file is a candidate, not the
+approved `design/` output.
+
+**How to invoke:** load by ID `ui-ux-pro-max`, resolve its directory, then run its search tool. See
+`$B2D_HOME/docs/architecture/EXTERNAL_SKILL_INTEGRATION.md` §5.1. Example:
+
+```bash
+python3 "<SKILL_DIR>/scripts/search.py" \
+  "<selected concept keywords> <category>" --design-system \
+  --tokens dtcg -p "<Project Name>" \
+  --output-dir "<project-root>/internal/stages/P6-design-system/v<N>/external"
+```
+
+Do not use `--force` and do not persist into `design/` or `deliverables/`.
+
+### `frontend-design`
+
+Use it for a visual implementation critique: composition, typography execution, layout rhythm,
+image presentation, and avoidance of generic generated-interface defaults.
+
+**When to use it:** after a draft design system exists, to test whether it is distinctive and
+implementable rather than merely compliant on paper.
+
+**What to provide:** the context bundle in the integration document, plus the draft tokens,
+typography, palette, layout, and components. State explicitly: “Do not change the approved
+direction; critique it and propose implementation guidance.”
+
+**What to expect:** a compact visual plan and a critique identifying generic defaults, weak
+hierarchy, or implementation risks.
+
+**How to invoke:** load the skill by ID `frontend-design` with the context bundle and the draft
+system; no script is required. See
+`$B2D_HOME/docs/architecture/EXTERNAL_SKILL_INTEGRATION.md` §5.2.
+
+**How to evaluate:** accept only guidance that stays inside the approved concept, uses the approved
+tokens, preserves accessibility, and requires no unnecessary dependencies or architecture change.
+Treat any direction change as a change request to P4, not as a P6 edit.
+
+**If unavailable:** proceed from the approved P4/P5 outputs and this skill’s rules. Record
+`<skill-id> unavailable` in `internal/stages/P6-design-system/v<N>/external-skills.md` and, if it
+reduces confidence, in the gate open issues. Never claim the critique occurred.
+
 ## Translate direction into a system
 
 The art direction defines intent. P6 turns intent into implementable rules. For every major
 decision record where it comes from in the selected concept.
+
+The system must be specific enough for frontend implementation without guessing. Every token,
+field, state, ratio, and breakpoint must be stated; “use good spacing” is not a specification.
+Every component must trace to an approved page and a UX objective, and every file must carry the
+selected concept ID as `sourceConceptId`.
 
 Do not invent a new visual direction. If the approved direction cannot be implemented
 accessibly or technically, document the conflict and stop for a decision rather than silently
@@ -107,6 +178,7 @@ For each component record:
 
 - stable ID (`CMP-01`, `CMP-02`, …);
 - name and purpose;
+- rationale — the UX or brand decision it implements;
 - pages it is used on, using P5 page IDs;
 - anatomy;
 - variants;
@@ -210,6 +282,8 @@ Create in `internal/stages/P6-design-system/v<N>/`:
 - `components.md` — components, variants, states.
 - `accessibility.md` — contrast, focus, semantics, motion.
 - `usage.md` — composition and do/don't guidance.
+- `external-skills.md` — when an external skill was used or considered: skill ID, resolved path,
+  query/task, accepted/rejected output, evaluation, and limitations.
 - `gate.json` — inputs, outputs, validation, open issues, and approval.
 
 ### Client-facing review
@@ -270,6 +344,8 @@ Suggested gate checks:
 - `components-match-approved-pages`
 - `interaction-states-and-accessibility-defined`
 - `asset-direction-covers-required-images`
+- `external-support-evaluated`
+- `frontend-design-critique-evaluated`
 - `no-website-implementation`
 - `client-review-curated`
 
@@ -304,3 +380,8 @@ Do not treat silence, file creation, or positive feedback on a different artifac
 - **Component with no page usage:** remove it from the system.
 - **Missing assets or licences:** record a dependency and owner; do not invent assets.
 - **Client requests a new direction:** treat it as a change request and revise P4/P6.
+- **An external skill is unavailable or its tool/data is missing:** proceed from the approved
+  P4/P5 outputs and this skill’s rules; report the missing skill and record the limitation. Never
+  claim its review occurred or fabricate its output.
+- **External output conflicts with the selected concept or accessibility target:** reject it and
+  record why; the approved direction and the contrast/accessibility rules win.

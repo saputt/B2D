@@ -19,7 +19,7 @@ This workspace is managed with the [Business-to-Design (B2D)](__FRAMEWORK_ROOT__
 | `strategy/` | Brand interpretation and messaging platform | Internal only |
 | `design/` | Art direction and P6 design system specifications | Internal only |
 | `experience/` | Sitemap, user flows, page structure, content requirements | Internal only |
-| `delivery/` | P7 QA report and handover records | Internal only |
+| `delivery/` | P7 content-integrity register, QA report, and handover records | Internal only |
 | `internal/` | Evidence, notes, stage work, gates | Private by default |
 | `deliverables/` | Design system and website outputs | Final deliverables |
 | `archive/` | Retired historical material, preserved for audit | Internal record |

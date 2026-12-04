@@ -49,13 +49,22 @@
         "status": "observed"
       }
     ],
+    "revenuePriorities": [
+      { "priority": "Walk-in café sales on weekday afternoons", "status": "observed" },
+      { "priority": "Whole-bean retail", "status": "observed" }
+    ],
     "uniqueSellingProposition": "A quiet, plant-filled space for remote workers near the campus",
+    "differentiation": "Work-friendly seating and long stays, less formal than a co-working space",
     "targetAudience": [
       {
         "segment": "Remote workers and students near the campus",
         "needs": "Quiet seating, reliable Wi-Fi, long opening hours",
         "status": "observed"
       }
+    ],
+    "customerBehavior": [
+      { "behavior": "Discover the café through Instagram and word of mouth", "status": "observed" },
+      { "behavior": "Ask about menu prices before deciding to visit", "status": "observed" }
     ],
     "customerProblems": ["Needs a calm place to work without buying a full meal"],
     "marketPositioning": "More work-friendly than nearby cafés, less formal than a co-working space",
@@ -65,6 +74,14 @@
     },
     "websiteObjectives": ["Increase weekday daytime visits", "Make the menu and location obvious"],
     "primaryConversion": "Get directions or message the café via WhatsApp",
+    "operationalConstraints": [
+      { "constraint": "Opening hours are not yet confirmed", "status": "unknown" },
+      { "constraint": "Owner updates the menu manually; no CMS experience", "status": "observed" }
+    ],
+    "contentManagement": {
+      "requirements": ["Owner must be able to update menu items and opening hours"],
+      "status": "observed"
+    },
     "functionalRequirements": [
       {
         "requirement": "Mobile-friendly menu page",

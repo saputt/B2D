@@ -12,10 +12,11 @@ When instructions conflict, use this order:
 
 1. `PIPELINE_CONTRACT.md` for stage requirements, gates, and preservation.
 2. `docs/evidence-policy.md` for finding status, confidence, and anti-fabrication rules.
-3. `docs/client-deliverables.md` for audience and delivery boundaries.
-4. `docs/architecture.md` for repository/workspace structure.
-5. `docs/workflow.md` for the operator sequence.
-6. This file for agent behavior.
+3. `docs/quality/` for content status, visual and functional QA, and publication readiness.
+4. `docs/client-deliverables.md` for audience and delivery boundaries.
+5. `docs/architecture.md` for repository/workspace structure.
+6. `docs/workflow.md` for the operator sequence.
+7. This file for agent behavior.
 
 Do not silently reinterpret the contract. If a rule is ambiguous or missing, stop and ask.
 
@@ -86,7 +87,7 @@ must be revalidated or re-approved against the changed output.
 | `strategy/` | brand interpretation, messaging platform | No, not directly |
 | `design/` | art direction, design tokens, typography, colour, layout, components, interactions | No, not directly |
 | `experience/` | sitemap, user journeys, page structure, content requirements | No, not directly |
-| `delivery/` | P7 QA report, handover record, screenshot evidence | No, not directly |
+| `delivery/` | P7 content-integrity register, QA report, handover record, screenshot evidence | No, not directly |
 | `client/` | curated briefs, summaries, decks, review material | Yes, when approved or marked draft |
 | `deliverables/` | production site, assets, tokens, handoff docs | Yes, at delivery |
 

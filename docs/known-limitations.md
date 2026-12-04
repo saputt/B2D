@@ -64,13 +64,25 @@ Sitemap and page-structure CTA targets are not checked against page paths or sec
 CTA can point to a nonexistent route and still validate. The café fixture contains such a target
 (`/offer`).
 
-### 2.3 Screenshot evidence is not verified beyond existence
+### 2.3 Screenshot evidence is partly verified
 
-The validator checks that screenshot paths exist inside the workspace and that `inspected` is
-true. It does not check image dimensions, capture origin, viewport metadata, or whether the image
-is a placeholder. A 1×1 synthetic PNG can satisfy the current check.
+The validator now reads the PNG header and checks that recorded image dimensions match the file,
+that images are large enough to be viewport evidence, and that no two screenshots are byte-identical
+placeholders. It also requires page IDs, capture method, timestamp, and `inspected: true`.
 
-### 2.4 Evidence status is structurally enforced, not behaviorally exercised
+It still cannot prove that a screenshot was rendered from the deployed build, that the inspector
+actually looked at it, or that the image is not a synthetic image of the correct size. The test
+fixtures generate correct-size solid-colour PNGs to exercise the mechanism; they are not client
+evidence.
+
+### 2.4 Content integrity is recorded, not independently verified
+
+`delivery/content-integrity.json` and the validator enforce status usage, required categories, and
+publication consistency. They cannot prove that a recorded `verified` item was genuinely confirmed
+by the client, or that a value is accurate. Human review remains responsible for the truth of the
+verification.
+
+### 2.5 Evidence status is structurally enforced, not behaviorally exercised
 
 The finding schema and evidence policy define `verified`, `observed`, `inferred`, and `unknown`.
 The validator rejects a `verified` finding supported only by `unavailable` sources, but the test
@@ -137,8 +149,10 @@ creative distinctness.
 
 ### 4.4 Screenshot evidence is synthetic
 
-The test harness writes 1×1 PNG files and marks them inspected. This is adequate to test the
-schema and path checks, not to test visual QA.
+The test harness now writes correct-dimension PNG files (390×844, 768×1024, 1440×900) so the
+dimension, duplicate, and metadata checks are exercised. The images are still solid-colour
+synthetic files, not browser renders of a real page. They test the mechanism, not visual QA
+quality.
 
 ### 4.5 Failure scenarios are incompletely covered
 

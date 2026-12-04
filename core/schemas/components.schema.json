@@ -47,6 +47,7 @@
         "id",
         "name",
         "purpose",
+        "rationale",
         "usedOn",
         "anatomy",
         "variants",
@@ -59,6 +60,7 @@
         "id": { "type": "string", "pattern": "^CMP-[0-9]{2,}$" },
         "name": { "type": "string", "minLength": 1 },
         "purpose": { "type": "string", "minLength": 1 },
+        "rationale": { "type": "string", "minLength": 1 },
         "usedOn": {
           "type": "array",
           "minItems": 1,

@@ -19,6 +19,7 @@ Load before acting:
 5. The approved P2 outputs: `research/business_analysis.json`, `research/research-report.md`,
    `research/business_profile.json`, `research/client_profile.json`, and
    `internal/stages/P2-research/v<N>/`.
+6. `$B2D_HOME/docs/architecture/BUSINESS_TO_DESIGN_TRACEABILITY.md`.
 
 The pipeline contract wins if anything here conflicts with it.
 
@@ -40,7 +41,9 @@ Identify and record:
 - **Brand essence** — the central idea the brand should stand for.
 - **Dominant personality attributes** — how the brand behaves and sounds.
 - **Emotional attributes** — how customers should feel after contact.
-- **Desired customer perception** — what the audience should believe about the business.
+- **Existing brand identity** — what evidence shows the business currently is and looks like.
+- **Current customer perception** — how customers appear to describe the business now.
+- **Desired perception** — what the audience should believe about the business.
 - **Business positioning** — category, promise, difference, and proof.
 - **Visual opportunities** — territories the evidence supports exploring.
 - **Visual constraints** — limits imposed by evidence, assets, licensing, or brand reality.
@@ -48,13 +51,17 @@ Identify and record:
 Also record what cannot be claimed. A brand interpretation that requires invented proof is not
 usable.
 
-### Separate three identities
+### Separate the identities and perceptions
 
 Keep these distinct in every output and summary:
 
 1. **Existing brand identity** — what evidence shows the business currently is and looks like.
-2. **Client's desired identity** — what the client says they want to become or be seen as.
-3. **B2D interpretation** — the evidence-based proposal you are making.
+2. **Current customer perception** — how customers appear to perceive it now; often `unknown`.
+3. **Desired perception** — what the client wants the audience to believe, labelled
+   `client_desired`, `existing_brand`, or `b2d_proposed`.
+4. **Client's desired identity** — what the client says they want to become or be seen as.
+5. **B2D interpretation** — the evidence-based proposal you are making.
+6. **Visual opportunities and constraints** — what the evidence permits or forbids.
 
 Never assume that the existing identity is the identity the client wants to strengthen. A client
 may want to evolve or replace it. If the evidence and the client's desire conflict, record both
@@ -135,6 +142,12 @@ The structured record. Every evidence-bearing object references at least one res
     "evidenceStatus": "observed",
     "findingIds": ["R-005"]
   },
+  "currentPerception": {
+    "statement": "Customers describe it as a friendly neighborhood café.",
+    "evidenceStatus": "observed",
+    "findingIds": ["R-002"],
+    "reasoning": "The client reports this perception; no customer interviews or reviews confirm it."
+  },
   "desiredIdentity": {
     "summary": "A recognisable local work café rather than a generic coffee shop.",
     "relationshipToCurrent": "evolve",
@@ -200,7 +213,8 @@ A readable synthesis for the freelancer and, after curation, the client. Include
 
 ## Current, desired, and proposed identity
 - Existing brand identity:
-- Client's desired identity:
+- Current customer perception:
+- Client's desired identity and perception:
 - B2D interpretation:
 - Relationship and unresolved conflicts:
 
@@ -276,6 +290,7 @@ Suggested gate checks:
 - `schema`
 - `research-traceability`
 - `current-vs-desired-separated`
+- `current-perception-evidenced-or-unknown`
 - `evidence-status-honest`
 - `no-invented-proof`
 - `no-premature-visual-decisions`

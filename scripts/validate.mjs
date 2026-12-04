@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import Ajv from "ajv";
+import { createHash } from "node:crypto";
 import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
@@ -82,6 +83,16 @@ function contrastRatio(foreground, background) {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
+function readPngDimensions(buffer) {
+  if (buffer.length < 24) return null;
+  const signature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  if (!buffer.subarray(0, 8).equals(signature)) return null;
+  return {
+    width: buffer.readUInt32BE(16),
+    height: buffer.readUInt32BE(20)
+  };
+}
+
 const SCHEMA_NAMES = [
   "project",
   "finding",
@@ -102,6 +113,7 @@ const SCHEMA_NAMES = [
   "layout-spec",
   "components",
   "interaction-spec",
+  "content-integrity",
   "qa-report"
 ];
 
@@ -136,6 +148,9 @@ async function buildValidator() {
     components: ajv.getSchema("https://b2d.local/schemas/components.schema.json"),
     interactionSpec: ajv.getSchema(
       "https://b2d.local/schemas/interaction-spec.schema.json"
+    ),
+    contentIntegrity: ajv.getSchema(
+      "https://b2d.local/schemas/content-integrity.schema.json"
     ),
     qaReport: ajv.getSchema("https://b2d.local/schemas/qa-report.schema.json")
   };
@@ -318,6 +333,30 @@ async function validateWorkspace(workspace, validators) {
       }
     }
 
+    const pagePaths = new Set(sitemap.pages.map((page) => page.path));
+    const checkCtaTarget = (cta, label) => {
+      if (!cta) return;
+      const target = cta.target;
+      if (target.startsWith("http://") || target.startsWith("https://")) return;
+      if (target.startsWith("#")) return;
+      if (target.startsWith("/")) {
+        if (!pagePaths.has(target)) {
+          errors.push(`${label}: CTA target ${target} does not match a known page path`);
+        }
+        return;
+      }
+      errors.push(`${label}: CTA target ${target} is not a page path, anchor, or URL`);
+    };
+    for (const page of sitemap.pages) {
+      checkCtaTarget(page.cta, `experience/sitemap.json: page ${page.id}`);
+      for (const section of page.sections) {
+        checkCtaTarget(
+          section.cta,
+          `experience/sitemap.json: ${page.id}/${section.id}`
+        );
+      }
+    }
+
     const flowsPath = path.join(workspace, "experience", "user-flows.json");
     if (await pathExists(flowsPath)) {
       const flows = await readJson(flowsPath);
@@ -346,6 +385,7 @@ async function validateWorkspace(workspace, validators) {
     const structurePath = path.join(workspace, "experience", "page-structure.json");
     if (await pathExists(structurePath)) {
       const structure = await readJson(structurePath);
+      const structuredPages = new Set(structure.pages.map((page) => page.pageId));
       for (const page of structure.pages) {
         if (!pageIds.has(page.pageId)) {
           errors.push(
@@ -353,6 +393,7 @@ async function validateWorkspace(workspace, validators) {
           );
           continue;
         }
+        const structureSections = new Set(page.sections.map((item) => item.sectionId));
         for (const section of page.sections) {
           if (!pageSections.get(page.pageId).has(section.sectionId)) {
             errors.push(
@@ -360,16 +401,38 @@ async function validateWorkspace(workspace, validators) {
             );
           }
         }
+        for (const sectionId of pageSections.get(page.pageId)) {
+          if (!structureSections.has(sectionId)) {
+            errors.push(
+              `experience/page-structure.json: ${page.pageId} is missing sitemap section ${sectionId}`
+            );
+          }
+        }
+      }
+      for (const pageId of pageIds) {
+        if (!structuredPages.has(pageId)) {
+          errors.push(
+            `experience/page-structure.json: approved page ${pageId} has no page structure`
+          );
+        }
       }
     }
 
     const contentPath = path.join(workspace, "experience", "content-requirements.json");
     if (await pathExists(contentPath)) {
       const content = await readJson(contentPath);
+      const contentPages = new Set(content.pageContent.map((page) => page.pageId));
       for (const page of content.pageContent) {
         if (!pageIds.has(page.pageId)) {
           errors.push(
             `experience/content-requirements.json: unknown page ${page.pageId}`
+          );
+        }
+      }
+      for (const pageId of pageIds) {
+        if (!contentPages.has(pageId)) {
+          errors.push(
+            `experience/content-requirements.json: approved page ${pageId} has no content requirements`
           );
         }
       }
@@ -467,6 +530,149 @@ async function validateWorkspace(workspace, validators) {
     }
   }
 
+  const contentIntegrityPath = path.join(workspace, "delivery", "content-integrity.json");
+  let contentIntegrity = null;
+  if (await pathExists(contentIntegrityPath)) {
+    contentIntegrity = await readJson(contentIntegrityPath);
+    const itemIds = new Set();
+    const requiredCategories = new Set(contentIntegrity.scope.requiredCategories);
+    if (knownPageIds) {
+      for (const pageId of contentIntegrity.scope.pages) {
+        if (!knownPageIds.has(pageId)) {
+          errors.push(
+            `delivery/content-integrity.json: scope references unknown page ${pageId}`
+          );
+        }
+      }
+    }
+    for (const item of contentIntegrity.items) {
+      if (itemIds.has(item.id)) {
+        errors.push(`delivery/content-integrity.json: duplicate item id ${item.id}`);
+      }
+      itemIds.add(item.id);
+      if (knownPageIds) {
+        for (const pageId of item.pageIds) {
+          if (!knownPageIds.has(pageId)) {
+            errors.push(
+              `delivery/content-integrity.json: ${item.id} references unknown page ${pageId}`
+            );
+          }
+        }
+      }
+      if (item.status === "verified") {
+        if (!item.lastVerifiedAt) {
+          errors.push(
+            `delivery/content-integrity.json: ${item.id} is verified but has no lastVerifiedAt`
+          );
+        }
+        if (item.source.type === "unavailable") {
+          errors.push(
+            `delivery/content-integrity.json: ${item.id} is verified from an unavailable source`
+          );
+        }
+      }
+      if (item.status === "unknown" && item.value !== null) {
+        errors.push(
+          `delivery/content-integrity.json: ${item.id} is unknown but carries an invented value`
+        );
+      }
+      if (
+        (item.status === "sample" || item.status === "placeholder") &&
+        item.intendedUsage === "public_content"
+      ) {
+        errors.push(
+          `delivery/content-integrity.json: ${item.id} is ${item.status} but marked as public content`
+        );
+      }
+      if (
+        item.intendedUsage === "public_content" &&
+        item.status !== "verified" &&
+        !item.acceptedException
+      ) {
+        errors.push(
+          `delivery/content-integrity.json: ${item.id} is public content but not verified`
+        );
+      }
+      if (item.acceptedException && !item.exceptionReason) {
+        errors.push(
+          `delivery/content-integrity.json: ${item.id} accepts an exception without a reason`
+        );
+      }
+      if (item.acceptedException && !item.exceptionApprovedBy) {
+        errors.push(
+          `delivery/content-integrity.json: ${item.id} accepts an exception without a human approver`
+        );
+      }
+    }
+
+    if (!requiredCategories.has("business_name")) {
+      errors.push(
+        "delivery/content-integrity.json: business_name must be a required content category"
+      );
+    }
+    for (const category of requiredCategories) {
+      const categoryItems = contentIntegrity.items.filter((item) => item.category === category);
+      if (categoryItems.length === 0) {
+        errors.push(
+          `delivery/content-integrity.json: required category ${category} has no content item`
+        );
+        continue;
+      }
+      const verified = categoryItems.some(
+        (item) => item.status === "verified" && item.intendedUsage === "public_content"
+      );
+      if (!verified) {
+        errors.push(
+          `delivery/content-integrity.json: required category ${category} has no verified public content`
+        );
+      }
+    }
+
+    const clientProfilePath = path.join(workspace, "research", "client_profile.json");
+    if (await pathExists(clientProfilePath)) {
+      const clientProfile = await readJson(clientProfilePath);
+      const nameItem = contentIntegrity.items.find(
+        (item) => item.category === "business_name" && item.status === "verified"
+      );
+      if (
+        nameItem &&
+        clientProfile.businessName &&
+        String(nameItem.value).trim() !== clientProfile.businessName.trim()
+      ) {
+        errors.push(
+          "delivery/content-integrity.json: verified business name does not match research/client_profile.json"
+        );
+      }
+    }
+
+    const readiness = contentIntegrity.publicationReadiness;
+    for (const id of [...readiness.blockingItemIds, ...readiness.acceptedExceptionIds]) {
+      if (!itemIds.has(id)) {
+        errors.push(
+          `delivery/content-integrity.json: readiness references unknown item ${id}`
+        );
+      }
+    }
+    const unverifiedRequired = contentIntegrity.items.filter(
+      (item) =>
+        requiredCategories.has(item.category) &&
+        item.status !== "verified" &&
+        !item.acceptedException
+    );
+    if (readiness.status === "ready") {
+      if (readiness.blockingItemIds.length > 0) {
+        errors.push(
+          "delivery/content-integrity.json: readiness is ready but blockingItemIds is not empty"
+        );
+      }
+      for (const item of unverifiedRequired) {
+        errors.push(
+          `delivery/content-integrity.json: readiness is ready but ${item.id} is not verified`
+        );
+      }
+    }
+  }
+
   const qaReportPath = path.join(workspace, "delivery", "qa-report.json");
   if (await pathExists(qaReportPath)) {
     const qa = await readJson(qaReportPath);
@@ -485,14 +691,104 @@ async function validateWorkspace(workspace, validators) {
         );
       }
     }
+
+    const screenshotHashes = new Map();
+    const screenshotWidths = new Set();
     for (const evidence of qa.screenshotEvidence) {
       const file = resolveInside(workspace, evidence.path);
       if (!file) {
         errors.push(`delivery/qa-report.json: screenshot escapes the workspace: ${evidence.path}`);
-      } else if (!(await pathExists(file))) {
+        continue;
+      }
+      if (!(await pathExists(file))) {
         errors.push(`delivery/qa-report.json: screenshot does not exist: ${evidence.path}`);
+        continue;
+      }
+      if (knownPageIds && !knownPageIds.has(evidence.pageId)) {
+        errors.push(
+          `delivery/qa-report.json: ${evidence.id} references unknown page ${evidence.pageId}`
+        );
+      }
+      screenshotWidths.add(evidence.viewportWidth);
+      const buffer = await readFile(file);
+      const dimensions = readPngDimensions(buffer);
+      if (!dimensions) {
+        errors.push(
+          `delivery/qa-report.json: ${evidence.id} is not a readable PNG screenshot`
+        );
+        continue;
+      }
+      if (
+        dimensions.width !== evidence.imageWidth ||
+        dimensions.height !== evidence.imageHeight
+      ) {
+        errors.push(
+          `delivery/qa-report.json: ${evidence.id} image is ${dimensions.width}x${dimensions.height}, recorded ${evidence.imageWidth}x${evidence.imageHeight}`
+        );
+      }
+      if (dimensions.width < 320 || dimensions.height < 320) {
+        errors.push(
+          `delivery/qa-report.json: ${evidence.id} is too small to be real viewport evidence`
+        );
+      }
+      const hash = createHash("sha256").update(buffer).digest("hex");
+      if (screenshotHashes.has(hash)) {
+        errors.push(
+          `delivery/qa-report.json: ${evidence.id} duplicates ${screenshotHashes.get(hash)}; placeholder evidence`
+        );
+      } else {
+        screenshotHashes.set(hash, evidence.id);
       }
     }
+    for (const requiredWidth of [390, 768, 1440]) {
+      if (!screenshotWidths.has(requiredWidth)) {
+        errors.push(
+          `delivery/qa-report.json: no screenshot evidence at ${requiredWidth}px`
+        );
+      }
+    }
+
+    for (const issue of qa.issues) {
+      if (knownPageIds && issue.pageId && !knownPageIds.has(issue.pageId)) {
+        errors.push(`delivery/qa-report.json: ${issue.id} references unknown page`);
+      }
+      if (
+        (issue.severity === "critical" || issue.severity === "high") &&
+        issue.status !== "fixed" &&
+        issue.status !== "accepted"
+      ) {
+        errors.push(
+          `delivery/qa-report.json: ${issue.id} is ${issue.severity} and ${issue.status}`
+        );
+      }
+      if (issue.status === "accepted" && (!issue.acceptedBy || !issue.acceptanceNote)) {
+        errors.push(
+          `delivery/qa-report.json: ${issue.id} is accepted without an approver and note`
+        );
+      }
+    }
+
+    for (const check of qa.responsiveChecks) {
+      const flags = [
+        check.horizontalOverflow,
+        check.brokenLayout,
+        check.textClipping,
+        check.overlappingComponents,
+        check.unusableButtons,
+        check.navigationFailures,
+        check.incorrectImageCrops,
+        check.inappropriateContentOrder
+      ];
+      if (check.status === "pass" && flags.some(Boolean)) {
+        errors.push(
+          `delivery/qa-report.json: ${check.id} passes while a responsive defect flag is true`
+        );
+      }
+      if (check.status === "fail" && qa.verdict !== "not_ready") {
+        errors.push(`delivery/qa-report.json: ${check.id} responsive check fails`);
+      }
+    }
+
     if (qa.verdict !== "not_ready") {
       if (qa.screenshotEvidence.length === 0) {
         errors.push("delivery/qa-report.json: a ready verdict needs screenshot evidence");
@@ -504,9 +800,22 @@ async function validateWorkspace(workspace, validators) {
           );
         }
       }
+      if (qa.responsiveChecks.length < 3) {
+        errors.push(
+          "delivery/qa-report.json: a ready verdict needs responsive checks at each required viewport"
+        );
+      }
+      const checkedWidths = new Set(qa.responsiveChecks.map((check) => check.width));
+      for (const requiredWidth of [390, 768, 1440]) {
+        if (!checkedWidths.has(requiredWidth)) {
+          errors.push(
+            `delivery/qa-report.json: no responsive check at ${requiredWidth}px`
+          );
+        }
+      }
       for (const issue of qa.visualIssues) {
         if (
-          (issue.severity === "critical" || issue.severity === "major") &&
+          (issue.severity === "critical" || issue.severity === "high") &&
           issue.status !== "fixed"
         ) {
           errors.push(
@@ -516,7 +825,7 @@ async function validateWorkspace(workspace, validators) {
       }
       for (const issue of qa.remainingIssues) {
         if (
-          (issue.severity === "critical" || issue.severity === "major") &&
+          (issue.severity === "critical" || issue.severity === "high") &&
           issue.status !== "resolved"
         ) {
           errors.push(
@@ -525,13 +834,25 @@ async function validateWorkspace(workspace, validators) {
         }
       }
       for (const test of qa.functionalTests) {
-        if (test.status === "fail") {
-          errors.push(`delivery/qa-report.json: ${test.id} functional test still fails`);
+        if (test.status !== "pass") {
+          errors.push(`delivery/qa-report.json: ${test.id} functional test is ${test.status}`);
+        }
+      }
+      const functionalCategories = new Set(
+        qa.functionalTests.map((test) => test.category)
+      );
+      for (const requiredCategory of ["navigation", "cta"]) {
+        if (!functionalCategories.has(requiredCategory)) {
+          errors.push(
+            `delivery/qa-report.json: no ${requiredCategory} functional test was recorded`
+          );
         }
       }
       for (const observation of qa.accessibilityObservations) {
-        if (observation.status === "fail") {
-          errors.push(`delivery/qa-report.json: ${observation.id} accessibility check fails`);
+        if (observation.status !== "pass") {
+          errors.push(
+            `delivery/qa-report.json: ${observation.id} accessibility check is ${observation.status}`
+          );
         }
       }
       for (const observation of qa.performanceObservations) {
@@ -539,6 +860,63 @@ async function validateWorkspace(workspace, validators) {
           errors.push(`delivery/qa-report.json: ${observation.id} performance check fails`);
         }
       }
+
+      const gates = qa.qualityGates;
+      if (gates.publicationReady.status !== "passed") {
+        errors.push(
+          "delivery/qa-report.json: a ready verdict requires qualityGates.publicationReady to pass"
+        );
+      }
+      for (const gateName of [
+        "contentApproved",
+        "designApproved",
+        "visualQaPassed",
+        "functionalQaPassed",
+        "accessibilityReviewPassed"
+      ]) {
+        if (gates[gateName].status !== "passed") {
+          errors.push(
+            `delivery/qa-report.json: publication readiness requires ${gateName} to pass`
+          );
+        }
+      }
+      if (gates.contentApproved.status === "passed") {
+        if (!contentIntegrity) {
+          errors.push(
+            "delivery/qa-report.json: contentApproved cannot pass without delivery/content-integrity.json"
+          );
+        } else if (contentIntegrity.publicationReadiness.status !== "ready") {
+          errors.push(
+            "delivery/qa-report.json: contentApproved cannot pass while content readiness is not ready"
+          );
+        }
+      }
+      if (gates.designApproved.status === "passed") {
+        const artPath = path.join(workspace, "design", "art-direction.json");
+        if (await pathExists(artPath)) {
+          const art = await readJson(artPath);
+          if (art.decision?.status !== "approved") {
+            errors.push(
+              "delivery/qa-report.json: designApproved cannot pass before art direction is approved"
+            );
+          }
+        }
+      }
+    }
+
+    if (qa.verdict === "already_ready") {
+      errors.push("delivery/qa-report.json: invalid verdict");
+    }
+    const hasAcceptedIssues = qa.issues.some((issue) => issue.status === "accepted");
+    if (qa.verdict === "ready" && hasAcceptedIssues) {
+      errors.push(
+        "delivery/qa-report.json: ready must not carry accepted issues; use ready_with_accepted_exceptions"
+      );
+    }
+    if (qa.verdict === "ready_with_accepted_exceptions" && !hasAcceptedIssues) {
+      errors.push(
+        "delivery/qa-report.json: ready_with_accepted_exceptions requires a recorded accepted issue"
+      );
     }
   }
 
@@ -726,6 +1104,7 @@ const ARTIFACT_SCHEMAS = {
   "design/layout-spec.json": "layout-spec",
   "design/components.json": "components",
   "design/interaction-spec.json": "interaction-spec",
+  "delivery/content-integrity.json": "content-integrity",
   "delivery/qa-report.json": "qa-report"
 };
 

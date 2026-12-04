@@ -70,6 +70,9 @@ B2D/
 │       └── client-workspace/     # Scaffold copied into each client workspace
 ├── docs/
 │   ├── architecture.md
+│   ├── architecture/           # External skills and business-to-design traceability
+│   ├── audits/                 # Architecture audit and findings
+│   ├── quality/                # Content integrity, visual/functional QA, publication readiness
 │   ├── client-deliverables.md
 │   ├── evidence-policy.md
 │   └── workflow.md
@@ -160,6 +163,7 @@ to the checkout, or set `B2D_SKILLS_PATH` to its skills directory before running
 │   ├── content-requirements.json # Written during P5
 │   └── ux-proposal.md            # Written during P5
 ├── delivery/                     # Internal P7 QA and handover records
+│   ├── content-integrity.json    # Written during P7
 │   ├── qa-report.json            # Written during P7
 │   ├── qa-report.md              # Written during P7
 │   └── handover-report.md        # Written during P7
@@ -195,6 +199,12 @@ used, validation results, open issues, and human approval.
 | [docs/client-deliverables.md](docs/client-deliverables.md) | Internal vs client-facing vs final deliverables |
 | [docs/testing-report.md](docs/testing-report.md) | Integration and acceptance test results, including failures |
 | [docs/known-limitations.md](docs/known-limitations.md) | Current constraints and safe operating guidance |
+| [docs/architecture/EXTERNAL_SKILL_INTEGRATION.md](docs/architecture/EXTERNAL_SKILL_INTEGRATION.md) | External specialist skill registry, stage integration, and fallback rules |
+| [docs/architecture/BUSINESS_TO_DESIGN_TRACEABILITY.md](docs/architecture/BUSINESS_TO_DESIGN_TRACEABILITY.md) | Required business-to-design traceability chain, stage fields, and cross-file validation |
+| [docs/quality/CONTENT_INTEGRITY.md](docs/quality/CONTENT_INTEGRITY.md) | Content status model, usage rules, and publication readiness |
+| [docs/quality/VISUAL_QA.md](docs/quality/VISUAL_QA.md) | Real-screenshot visual QA, responsive checks, and issue recording |
+| [docs/quality/FUNCTIONAL_QA.md](docs/quality/FUNCTIONAL_QA.md) | Interaction testing, evidence, and honesty rules |
+| [docs/quality/PUBLICATION_READINESS.md](docs/quality/PUBLICATION_READINESS.md) | Six separate quality gates and the publication-ready rule |
 
 ## Utility scripts
 
@@ -281,17 +291,21 @@ The validator checks:
   `experience/sitemap.json`, `experience/user-flows.json`,
   `experience/page-structure.json`, `experience/content-requirements.json`,
   `design/design-tokens.json`, `design/typography.json`, `design/color-palette.json`,
-  `design/layout-spec.json`, `design/components.json`, `design/interaction-spec.json`, and
-  `delivery/qa-report.json` against their schemas when present;
+  `design/layout-spec.json`, `design/components.json`, `design/interaction-spec.json`,
+  `delivery/content-integrity.json`, and `delivery/qa-report.json` against their schemas when
+  present;
 - brand, art-direction, UX, and design-system finding references resolve to existing research
   findings;
 - page and section references resolve across the experience files;
 - design specifications trace to the selected art-direction concept, token file paths exist,
   recorded contrast ratios are recomputed and must pass, and component/interaction references
   resolve;
-- QA reports include 390px, 768px, and 1440px viewports, reference existing pages, point to
-  existing screenshot evidence, and do not claim a ready verdict while critical or major issues
-  remain;
+- content statuses obey publication rules, required content categories have verified public
+  content, and unknown items carry no invented value;
+- QA reports include 390px, 768px, and 1440px viewports, reference existing pages, provide
+  classified issues and responsive checks, point to real PNG screenshots with matching dimensions
+  and no duplicates, and do not claim a ready verdict while critical or high issues remain or a
+  quality gate fails;
 - every `internal/stages/*/v*/gate.json` against the stage-gate schema;
 - gate stage/version consistency, approval completeness, output existence, output audience
   placement, and `currentStage` sequencing.

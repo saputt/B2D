@@ -82,9 +82,12 @@ does not implement the website; that remains P7.
 
 P7 development and visual QA works in the client's existing website repository, implements the
 approved pages and system, and inspects rendered output at 390px, 768px, and 1440px. It records
-the structured QA verdict in `delivery/qa-report.json`, readable QA and handover reports in
-`delivery/`, build and launch records in `internal/stages/P7-build-qa/v<N>/`, and the production
-site in `deliverables/website/`. It does not declare completion before human approval.
+content verification in `delivery/content-integrity.json`, the structured QA verdict in
+`delivery/qa-report.json`, readable QA and handover reports in `delivery/`, build and launch
+records in `internal/stages/P7-build-qa/v<N>/`, and the production site in
+`deliverables/website/`. Content approval, design approval, visual QA, functional QA,
+accessibility review, and publication readiness are recorded as six separate gates. It does not
+declare completion before human approval.
 
 The workspace starts at P0 with empty stage directories and no approved gate. Create the
 stage's `v1/` directory when the stage starts, not before.
@@ -289,6 +292,8 @@ If unsure, keep it internal.
 At the end of P7:
 
 - Confirm the final gate is approved and the client accepted delivery.
+- Confirm all six quality gates passed, or that every accepted exception is recorded with an
+  approver and reason.
 - Verify `deliverables/` is self-contained.
 - Ensure `handoff.md` explains ownership, credentials transfer, and maintenance boundaries.
 - Keep `internal/` for audit; do not deliver it.

@@ -18,6 +18,9 @@ Load before acting:
 5. The approved P3 outputs: `strategy/brand_interpretation.json`, `strategy/brand-strategy.md`,
    `internal/stages/P3-brand/v<N>/`, plus `research/business_analysis.json` and
    `research/business_profile.json`.
+6. `$B2D_HOME/docs/architecture/EXTERNAL_SKILL_INTEGRATION.md` when using an external specialist
+   skill.
+7. `$B2D_HOME/docs/architecture/BUSINESS_TO_DESIGN_TRACEABILITY.md`.
 
 The pipeline contract wins if anything here conflicts with it.
 
@@ -30,25 +33,63 @@ The pipeline contract wins if anything here conflicts with it.
 - Use the next unused `internal/stages/P4-art-direction/v<N>/` directory.
 - Never assume an arbitrary working directory is the project; resolve the workspace first.
 
+## External specialist support (`ui-ux-pro-max`)
+
+`ui-ux-pro-max` is an optional design-intelligence advisor for this stage. Use it to widen and
+test visual territories, not to choose a concept or replace the approved brand interpretation.
+
+**When to use it:** when you need a stronger basis for style, palette, typography, or pattern
+exploration, or when two concepts risk collapsing into the same visual idea.
+
+**What to provide:** the approved P3 essence, personality, positioning, and constraints; relevant
+`R-###` findings; business category and audience; asset reality; and one dominant intent. Do not
+send secrets, personal data, or unapproved internal notes.
+
+**What to expect:** ranked style, colour, typography, or product-pattern candidates with
+anti-patterns. These are recommendation candidates, not final tokens.
+
+**How to evaluate:** check each candidate against the P3 evidence, the client’s production
+capacity, licensing, accessibility, and the distinctiveness rule. A candidate that only changes
+palette or typeface does not create a new concept. Reject generic defaults that the evidence does
+not support.
+
+**How to invoke:** load the skill by ID `ui-ux-pro-max`, resolve its directory, then run its search
+tool from the project root. See
+`$B2D_HOME/docs/architecture/EXTERNAL_SKILL_INTEGRATION.md` §5.1. Example:
+
+```bash
+python3 "<SKILL_DIR>/scripts/search.py" \
+  "<category> <audience> <approved brand keywords>" --domain style -n 5
+```
+
+**What not to do:** do not copy a generated palette or font pairing into `design/art-direction.json`
+as a decision; do not present a search result as client evidence; do not let the tool override P3
+or select a concept.
+
+**If unavailable:** proceed from the approved brand evidence and the rules in this skill. Record
+`ui-ux-pro-max unavailable` in `internal/stages/P4-art-direction/v<N>/external-skills.md` and, if
+it reduces confidence, in the gate open issues. Do not invent database matches.
+
 ## Generate three creative concepts
 
 Develop **three** concepts that differ in their actual creative approach. Changing only colours
 and fonts is not a distinct concept. Each concept must differ in at least its core visual idea,
 compositional logic, and relationship between content, imagery, and space.
 
-Every concept must include all ten elements:
+Every concept must include all eleven elements:
 
 1. **Concept name** — a clear working name, not a client-facing slogan.
 2. **Visual thesis** — the one idea the direction is built on.
-3. **Design rationale** — why the evidence supports this direction.
+3. **Business rationale** — why the evidence supports this direction as a business choice.
 4. **Emotional direction** — how it should feel, tied to the brand interpretation.
-5. **Typography direction** — character, hierarchy behaviour, and constraints, not final font
+5. **Visual personality** — the character expressed through composition, rhythm, and restraint.
+6. **Typography direction** — character, hierarchy behaviour, and constraints, not final font
    families or tokens.
-6. **Color strategy** — roles, contrast logic, and temperature, not final hex values.
-7. **Photography direction** — subject, framing, treatment, and what must not be faked.
-8. **Layout philosophy** — density, rhythm, hierarchy, and spatial logic, not a page spec.
-9. **Signature visual element** — the memorable device that makes the direction recognisable.
-10. **Potential risks** — production, accessibility, legibility, audience, or brand risks.
+7. **Color strategy** — roles, contrast logic, and temperature, not final hex values.
+8. **Photography direction** — subject, framing, treatment, and what must not be faked.
+9. **Layout philosophy** — density, rhythm, hierarchy, and spatial logic, not a page spec.
+10. **Signature visual element** — the memorable device that makes the direction recognisable.
+11. **Potential risks and limitations** — production, accessibility, legibility, audience, or brand risks.
 
 Also record strengths, weaknesses, distinctiveness from the other two concepts, accessibility
 considerations, production considerations, and the `R-###` findings that justify the direction.
@@ -61,6 +102,12 @@ Before presenting, test the concepts:
 - If the only difference is palette or typeface, it is not distinct. Change the underlying idea.
 - Each concept must make a different trade-off, not merely a different mood.
 - None may depend on assets, photography, or content the client cannot produce or license.
+
+### Traceability check
+
+Each concept must name the `R-###` findings and the P3 interpretation it expresses. The selected
+concept is a human decision; P5 and P6 inherit it. A concept that cannot point to evidence is a
+mood board, not a direction.
 
 ## References
 
@@ -115,6 +162,7 @@ Concept shape:
   "visualThesis": "The site behaves like a calm work surface, not a promotional poster.",
   "designRationale": "Connects the observed work-friendly atmosphere to the brand essence.",
   "emotionalDirection": "Settled, focused, unforced.",
+  "visualPersonality": "Quiet, spatial, precise; calm surfaces with one deliberate structural gesture.",
   "typographyDirection": "A restrained hierarchy with generous reading size and quiet display moments; final family deferred to P6.",
   "colorStrategy": "Low-chroma base with one functional accent used for action and orientation, not decoration; final values deferred to P6.",
   "photographyDirection": "Available-light interior views with real furniture and people at work, not staged stock imagery.",
@@ -189,6 +237,8 @@ Create in `internal/stages/P4-art-direction/v<N>/`:
 - `art-direction.md` — the recommended direction, rules, and what is explicitly deferred.
 - `moodboard.md` — references, credits, licences, and what each reference contributes.
 - `assets/` — moodboard or reference files that are permitted to be stored, with provenance.
+- `external-skills.md` — when an external skill was used or considered: skill ID, resolved path,
+  query, accepted/rejected output, evaluation, and limitations.
 - `gate.json` — inputs, outputs, validation, open issues, and approval.
 
 ### Client-facing review
@@ -256,6 +306,7 @@ Suggested gate checks:
 - `no-wholesale-copying`
 - `accessibility-considered`
 - `no-final-design-specifications`
+- `external-support-evaluated`
 - `client-review-curated`
 
 ## Present the approval gate
@@ -287,3 +338,8 @@ positive feedback on a different artifact as approval.
   assets.
 - **Scope or budget cannot support a direction:** narrow it in writing before P5.
 - **Reference has unclear licence:** record the limitation and do not store or reproduce it.
+- **`ui-ux-pro-max` unavailable or its search fails:** proceed from approved evidence and this
+  skill’s rules; report the missing external skill and record the limitation. Never fabricate a
+  recommendation or claim the skill ran.
+- **External recommendation conflicts with P3 evidence:** reject it and record why; the approved
+  interpretation wins.
