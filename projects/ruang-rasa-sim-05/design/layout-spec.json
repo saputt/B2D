@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa-sim-05",
+  "createdAt": "2026-12-03T16:07:16.844Z",
+  "sourceConceptId": "C-01",
+  "container": {
+    "maxWidth": "72rem",
+    "paddingMobile": "1.25rem",
+    "paddingDesktop": "2.5rem",
+    "behavior": "Centred container with fluid gutters and no horizontal scroll."
+  },
+  "grid": {
+    "columnsMobile": 4,
+    "columnsTablet": 8,
+    "columnsDesktop": 12,
+    "gutter": "1.5rem",
+    "behavior": "Single-column content on mobile; two-column support regions on tablet and desktop where the page structure allows."
+  },
+  "spacingScale": [
+    {
+      "name": "space.1",
+      "value": "0.25rem",
+      "usage": "Icon and label gaps"
+    },
+    {
+      "name": "space.2",
+      "value": "0.5rem",
+      "usage": "Tight inline spacing"
+    },
+    {
+      "name": "space.3",
+      "value": "1rem",
+      "usage": "Default element spacing"
+    },
+    {
+      "name": "space.4",
+      "value": "1.5rem",
+      "usage": "Component padding"
+    },
+    {
+      "name": "space.5",
+      "value": "2.5rem",
+      "usage": "Group separation"
+    },
+    {
+      "name": "space.6",
+      "value": "4rem",
+      "usage": "Section separation on mobile"
+    },
+    {
+      "name": "space.7",
+      "value": "6rem",
+      "usage": "Section separation on desktop"
+    }
+  ],
+  "breakpoints": [
+    {
+      "name": "mobile",
+      "minWidth": "0",
+      "behavior": "Four-column grid, stacked sections, compact spacing."
+    },
+    {
+      "name": "tablet",
+      "minWidth": "48rem",
+      "behavior": "Eight-column grid, two-column support regions, medium spacing."
+    },
+    {
+      "name": "desktop",
+      "minWidth": "64rem",
+      "behavior": "Twelve-column grid, wider gutters, large section spacing."
+    }
+  ],
+  "sectionSpacing": {
+    "mobile": "4rem",
+    "tablet": "5rem",
+    "desktop": "6rem"
+  },
+  "responsiveRules": [
+    "Primary purpose and CTA appear before secondary detail at every breakpoint.",
+    "No content depends on hover or horizontal scrolling.",
+    "Line length stays within a readable measure on wide screens."
+  ],
+  "limitations": [
+    "Exact implementation depends on the chosen build stack in P7."
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "schemaVersion": "1.0.0",
+  "stage": "P1",
+  "version": 1,
+  "status": "approved",
+  "revisionOf": null,
+  "inputs": [
+    {
+      "path": "project.json",
+      "kind": "project_manifest",
+      "note": "Workspace manifest; P0 approved, P1 current."
+    },
+    {
+      "path": "internal/stages/P0-intake/v1/gate.json",
+      "kind": "approval",
+      "note": "Approved P0 gate, approver Owner Ruang Rasa, 2026-12-03."
+    },
+    {
+      "path": "research/client_profile.json",
+      "kind": "stage_output",
+      "note": "Approved P0 client profile."
+    },
+    {
+      "path": "inputs/client-brief.md",
+      "kind": "stage_output",
+      "note": "Approved P0 intake brief."
+    },
+    {
+      "path": "P1 discovery interview with Owner Ruang Rasa, 2026-12-03",
+      "kind": "client_input",
+      "note": "Recorded in internal/stages/P1-discovery/v1/discovery-notes.md."
+    },
+    {
+      "path": "/home/sauki/Developer/business-to-design/PIPELINE_CONTRACT.md",
+      "kind": "other",
+      "note": "Authoritative stage contract, section P1."
+    }
+  ],
+  "outputs": [
+    {
+      "path": "research/business_profile.json",
+      "audience": "internal",
+      "note": "Structured ten-dimension business profile."
+    },
+    {
+      "path": "research/discovery-report.md",
+      "audience": "internal",
+      "note": "Readable discovery synthesis."
+    },
+    {
+      "path": "internal/stages/P1-discovery/v1/interview-plan.md",
+      "audience": "internal",
+      "note": "Participants, topics, and evidence gaps."
+    },
+    {
+      "path": "internal/stages/P1-discovery/v1/discovery-notes.md",
+      "audience": "internal",
+      "note": "Dated interview notes with speaker and source references."
+    },
+    {
+      "path": "internal/stages/P1-discovery/v1/discovery-synthesis.md",
+      "audience": "internal",
+      "note": "Evidence-checked synthesis, contradictions, and open issues."
+    },
+    {
+      "path": "internal/stages/P1-discovery/v1/gate.json",
+      "audience": "internal",
+      "note": "This gate record."
+    },
+    {
+      "path": "client/brief/discovery-summary.md",
+      "audience": "client",
+      "note": "Curated draft summary; released only after approval."
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "validatedAt": "2026-12-03T20:24:00+07:00",
+    "validatedBy": "B2D agent via scripts/validate.mjs",
+    "checks": [
+      {
+        "id": "inputs-present",
+        "status": "pass",
+        "notes": "Approved P0 gate and outputs are present; the owner was available; no supplied assets exist yet."
+      },
+      {
+        "id": "outputs-exist",
+        "status": "pass",
+        "notes": "All listed P1 outputs exist at their recorded paths."
+      },
+      {
+        "id": "audience-placement",
+        "status": "pass",
+        "notes": "Internal outputs are under internal/ or research/; the client summary is under client/brief/."
+      },
+      {
+        "id": "evidence-recorded",
+        "status": "pass",
+        "notes": "Material business statements were added as F-024 to F-044 with sources and evidence status."
+      },
+      {
+        "id": "no-invented-claims",
+        "status": "pass",
+        "notes": "Revenue split, audience segments, focus items, and brand perception are labelled as owner estimates or observations. No demographics, testimonials, prices, or competitor facts were invented."
+      },
+      {
+        "id": "stage-checklist",
+        "status": "pass",
+        "notes": "Business model, primary offer, audience, and visit process are addressed; current and desired state are separated; no contradictions found; client summary contains no raw notes."
+      },
+      {
+        "id": "validator-pass",
+        "status": "pass",
+        "notes": "node scripts/validate.mjs passed for this workspace."
+      }
+    ]
+  },
+  "approval": {
+    "required": true,
+    "approvedBy": "Owner Ruang Rasa",
+    "approvedAt": "2026-12-03T20:25:47+07:00",
+    "notes": "Approved in session by the Owner of Ruang Rasa. Confirms the discovery synthesis: business model estimate, offer, audience observations, differentiator, desired brand, objectives, primary conversion, and functional requirements. Approval does not approve any design or build solution."
+  },
+  "openIssues": [
+    "Full address, specific area, opening hours, and delivery coverage remain unknown.",
+    "Menu items and prices are unverified; menu change frequency is roughly every few months.",
+    "Instagram URL is pending; Google Business Profile ownership, access, and accuracy are unverified.",
+    "No named competitors or formal competitor evidence; P2 must test the positioning.",
+    "No customer survey, demographic data, visit counts, or sales report exists.",
+    "No supplied logo or photography; asset quality is unknown.",
+    "Budget is undecided; domain, hosting, analytics, consent, and legal requirements are unknown.",
+    "CMS or no-code editing approach is suggested but not selected; cost and usability need a recommendation.",
+    "Maintenance ownership and update workflow after launch are not confirmed.",
+    "Final terminology choices for English café terms are not fixed."
+  ],
+  "nextStage": "P2"
+}

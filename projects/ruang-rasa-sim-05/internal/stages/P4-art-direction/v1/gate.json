@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0.0",
+  "stage": "P4",
+  "version": 1,
+  "revisionOf": null,
+  "status": "approved",
+  "inputs": [
+    {
+      "path": "project.json",
+      "kind": "project_manifest"
+    },
+    {
+      "path": "internal/stages/P3-brand/v1/gate.json",
+      "kind": "approval"
+    },
+    {
+      "path": "strategy/brand_interpretation.json",
+      "kind": "research_source"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "design/art-direction.json",
+      "audience": "internal"
+    },
+    {
+      "path": "design/art-direction-proposal.md",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P4-art-direction/v1/direction-options.md",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P4-art-direction/v1/art-direction.md",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P4-art-direction/v1/moodboard.md",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P4-art-direction/v1/assets/README.md",
+      "audience": "internal"
+    },
+    {
+      "path": "client/reviews/art-direction-review.md",
+      "audience": "client"
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "validatedAt": "2026-12-03T16:07:16.844Z",
+    "validatedBy": "scenario test fixture",
+    "checks": [
+      {
+        "id": "schema",
+        "status": "pass"
+      },
+      {
+        "id": "three-distinct-concepts",
+        "status": "pass"
+      },
+      {
+        "id": "evidence-traceability",
+        "status": "pass"
+      },
+      {
+        "id": "reference-credits-and-licences",
+        "status": "pass"
+      },
+      {
+        "id": "no-wholesale-copying",
+        "status": "pass"
+      },
+      {
+        "id": "accessibility-considered",
+        "status": "pass"
+      },
+      {
+        "id": "no-final-design-specifications",
+        "status": "pass"
+      }
+    ]
+  },
+  "approval": {
+    "required": true,
+    "approvedBy": "Synthetic test approver",
+    "approvedAt": "2026-12-03T16:07:16.844Z",
+    "notes": "Test fixture only; not a real client approval."
+  },
+  "openIssues": [
+    "Concept selection",
+    "Available photography",
+    "Identity assets to retain"
+  ],
+  "nextStage": "P5"
+}

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.0.0",
+  "stage": "P3",
+  "version": 1,
+  "revisionOf": null,
+  "status": "approved",
+  "inputs": [
+    {
+      "path": "project.json",
+      "kind": "project_manifest"
+    },
+    {
+      "path": "internal/stages/P2-research/v1/gate.json",
+      "kind": "approval"
+    },
+    {
+      "path": "research/business_analysis.json",
+      "kind": "research_source"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "strategy/brand_interpretation.json",
+      "audience": "internal"
+    },
+    {
+      "path": "strategy/brand-strategy.md",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P3-brand/v1/brand-interpretation.md",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P3-brand/v1/messaging-platform.md",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P3-brand/v1/visual-audit.md",
+      "audience": "internal"
+    },
+    {
+      "path": "client/brief/brand-brief.md",
+      "audience": "client"
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "validatedAt": "2026-12-03T16:07:16.844Z",
+    "validatedBy": "scenario test fixture",
+    "checks": [
+      {
+        "id": "schema",
+        "status": "pass"
+      },
+      {
+        "id": "research-traceability",
+        "status": "pass"
+      },
+      {
+        "id": "current-vs-desired-separated",
+        "status": "pass"
+      },
+      {
+        "id": "evidence-status-honest",
+        "status": "pass"
+      },
+      {
+        "id": "no-invented-proof",
+        "status": "pass"
+      },
+      {
+        "id": "no-premature-visual-decisions",
+        "status": "pass"
+      }
+    ]
+  },
+  "approval": {
+    "required": true,
+    "approvedBy": "Synthetic test approver",
+    "approvedAt": "2026-12-03T16:07:16.844Z",
+    "notes": "Test fixture only; not a real client approval."
+  },
+  "openIssues": [
+    "Whether the client will keep or replace the existing identity"
+  ],
+  "nextStage": "P4"
+}

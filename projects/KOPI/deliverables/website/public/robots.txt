@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /
+
+# Pratinjau internal: situs belum disetujui untuk diindeks.

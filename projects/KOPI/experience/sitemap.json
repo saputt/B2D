@@ -1,0 +1,422 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa",
+  "createdAt": "2026-12-03T20:52:00+07:00",
+  "primaryAudience": "Students and young professionals in Bandung deciding whether to visit Ruang Rasa for a meal and a coffee, arriving mostly from Instagram or Google on a phone.",
+  "navigation": {
+    "primary": [
+      { "label": "Beranda", "pageId": "P-01", "order": 1 },
+      { "label": "Menu", "pageId": "P-02", "order": 2 },
+      { "label": "Tentang Kami", "pageId": "P-03", "order": 3 },
+      { "label": "Galeri", "pageId": "P-04", "order": 4 },
+      { "label": "Lokasi", "pageId": "P-05", "order": 5 }
+    ],
+    "secondary": [
+      { "label": "Kontak", "pageId": "P-06", "order": 1 }
+    ],
+    "utility": []
+  },
+  "pages": [
+    {
+      "id": "P-01",
+      "path": "/",
+      "title": "Beranda",
+      "parentId": null,
+      "purpose": "State the proposition in one screen and move the visitor toward menu, direction, or location without requiring a second page.",
+      "audienceNeed": "Decide quickly whether this place serves a real meal with coffee, roughly what it costs, and how far away it is — on a phone, arriving from Instagram or Google.",
+      "businessGoal": "Increase dine-in visits by turning social or search interest into a directions click.",
+      "cta": { "label": "Petunjuk Arah", "type": "primary", "target": "Google Maps directions to the verified address" },
+      "sections": [
+        {
+          "id": "S-01",
+          "name": "Pembuka",
+          "purpose": "Deliver the essence and the primary action in the first screen.",
+          "audienceNeed": "Understand what kind of place this is and whether it is worth continuing.",
+          "contentRequirements": [
+            "One-line proposition: makan dan ngopi dalam satu kunjungan",
+            "One food-and-drink pairing (dish name + drink name)",
+            "Primary directions action",
+            "Secondary link to Menu"
+          ],
+          "cta": { "label": "Petunjuk Arah", "type": "primary", "target": "Google Maps directions to the verified address" },
+          "businessGoal": "Convert a first-screen decision into a directions click."
+        },
+        {
+          "id": "S-02",
+          "name": "Apa yang Kami Sajikan",
+          "purpose": "Show that the menu spans a full meal, not only coffee and snacks.",
+          "audienceNeed": "Confirm the place serves food they would actually eat, not just pastries.",
+          "contentRequirements": [
+            "Five menu categories with a one-line description each",
+            "Link to the Menu page"
+          ],
+          "cta": { "label": "Lihat Menu", "type": "secondary", "target": "P-02" },
+          "businessGoal": "Reduce uncertainty about menu fit before the visit."
+        },
+        {
+          "id": "S-03",
+          "name": "Pasangan Pilihan",
+          "purpose": "Make the meal-plus-coffee proposition concrete with two or three named pairs.",
+          "audienceNeed": "See a combination they would order, rather than a list to assemble themselves.",
+          "contentRequirements": [
+            "Two or three food-and-drink pairs, each with verified dish and drink names",
+            "Each pair linked to its menu entry",
+            "Photograph per pair where available"
+          ],
+          "cta": null,
+          "businessGoal": "Increase desire and order confidence by showing the house pairing."
+        },
+        {
+          "id": "S-04",
+          "name": "Lokasi dan Jam Buka",
+          "purpose": "Answer where and when before the visitor has to look for it.",
+          "audienceNeed": "Know the address, opening hours, and travel time before committing.",
+          "contentRequirements": [
+            "Street address and area",
+            "Opening days and hours",
+            "Map or map link",
+            "Directions action"
+          ],
+          "cta": { "label": "Petunjuk Arah", "type": "primary", "target": "Google Maps directions to the verified address" },
+          "businessGoal": "Convert intent into a visit by removing the location question."
+        },
+        {
+          "id": "S-05",
+          "name": "Lihat Lebih Dekat",
+          "purpose": "Offer a path to more imagery and to Instagram without embedding a feed.",
+          "audienceNeed": "See more of the food and place before deciding, without leaving for a social app by accident.",
+          "contentRequirements": [
+            "Link to Galeri",
+            "Link to Instagram profile (verified URL)"
+          ],
+          "cta": { "label": "Buka Galeri", "type": "tertiary", "target": "P-04" },
+          "businessGoal": "Support desire with imagery while keeping the visitor on the site."
+        }
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "P-02",
+      "path": "/menu",
+      "title": "Menu",
+      "parentId": "P-01",
+      "purpose": "List what is served with current prices so the visitor can decide what to order and what it will cost.",
+      "audienceNeed": "See the actual dishes and drinks, with prices, before travelling.",
+      "businessGoal": "Reduce price and menu-fit hesitation, and the volume of Instagram DM questions.",
+      "cta": { "label": "Petunjuk Arah", "type": "secondary", "target": "Google Maps directions to the verified address" },
+      "sections": [
+        {
+          "id": "S-06",
+          "name": "Pengantar Menu",
+          "purpose": "Explain the menu's span and how prices are shown.",
+          "audienceNeed": "Know the price basis and when the menu was last updated.",
+          "contentRequirements": [
+            "One-paragraph introduction to the menu",
+            "Price note: prices in Rupiah, last updated date",
+            "Statement that availability may change"
+          ],
+          "cta": null,
+          "businessGoal": "Set an honest expectation about pricing and availability."
+        },
+        {
+          "id": "S-07",
+          "name": "Kopi dan Non-Kopi",
+          "purpose": "Present all drinks with names, short descriptions, and prices.",
+          "audienceNeed": "Identify a drink they want, including a non-coffee option for companions.",
+          "contentRequirements": [
+            "Drink items with name, description, price",
+            "Signature latte and iced aren latte clearly identifiable",
+            "Photo per item where available"
+          ],
+          "cta": null,
+          "businessGoal": "Increase drink order confidence and highlight signature drinks."
+        },
+        {
+          "id": "S-08",
+          "name": "Makanan Utama",
+          "purpose": "Show the main courses that make the meal proposition true.",
+          "audienceNeed": "Confirm a full meal is available, not only snacks.",
+          "contentRequirements": [
+            "Main course items with name, description, price",
+            "Rice bowl and pasta items present"
+          ],
+          "cta": null,
+          "businessGoal": "Support the positioning difference with concrete food evidence."
+        },
+        {
+          "id": "S-09",
+          "name": "Camilan dan Pembuka",
+          "purpose": "List shareable snacks and appetisers for groups.",
+          "audienceNeed": "Find something to share while waiting or between meals.",
+          "contentRequirements": [
+            "Snack items with name, description, price",
+            "Sharing platter identified as shareable"
+          ],
+          "cta": null,
+          "businessGoal": "Increase average order value for group visits."
+        },
+        {
+          "id": "S-10",
+          "name": "Dessert",
+          "purpose": "List desserts intended to accompany coffee.",
+          "audienceNeed": "Complete the visit with something sweet alongside a drink.",
+          "contentRequirements": [
+            "Dessert items with name, description, price"
+          ],
+          "cta": null,
+          "businessGoal": "Encourage a dessert-and-coffee pairing."
+        },
+        {
+          "id": "S-11",
+          "name": "Penutup Menu",
+          "purpose": "Answer the leftover questions and offer the next step.",
+          "audienceNeed": "Ask about an item, or move to location and directions.",
+          "contentRequirements": [
+            "WhatsApp contact line for item questions",
+            "Directions action"
+          ],
+          "cta": { "label": "Tanya lewat WhatsApp", "type": "tertiary", "target": "WhatsApp deep link to the verified number" },
+          "businessGoal": "Catch remaining uncertainty instead of losing the visitor."
+        }
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "P-03",
+      "path": "/tentang-kami",
+      "title": "Tentang Kami",
+      "parentId": "P-01",
+      "purpose": "Explain who Ruang Rasa is for and how it approaches food and coffee, without inventing history or values.",
+      "audienceNeed": "Decide whether this is the kind of place for their occasion and group.",
+      "businessGoal": "Build enough familiarity to support the visit decision, and support brand awareness.",
+      "cta": { "label": "Petunjuk Arah", "type": "secondary", "target": "Google Maps directions to the verified address" },
+      "sections": [
+        {
+          "id": "S-12",
+          "name": "Tentang Ruang Rasa",
+          "purpose": "Describe the place in plain terms: a café and casual dining room in Bandung.",
+          "audienceNeed": "Understand what the place is without marketing language.",
+          "contentRequirements": [
+            "Short factual introduction (location area, café and casual dining)",
+            "Statement of the meal-plus-coffee approach"
+          ],
+          "cta": null,
+          "businessGoal": "Establish relevance without unverifiable claims."
+        },
+        {
+          "id": "S-13",
+          "name": "Cara Kami Menyajikan",
+          "purpose": "Explain the combination of food and coffee as a deliberate choice, not a coincidence.",
+          "audienceNeed": "Understand why the menu is built the way it is.",
+          "contentRequirements": [
+            "Two or three short statements about the food-and-coffee combination",
+            "No history, founding year, awards, or staff claims"
+          ],
+          "cta": null,
+          "businessGoal": "Make the positioning difference understandable and memorable."
+        },
+        {
+          "id": "S-14",
+          "name": "Untuk Siapa",
+          "purpose": "Name the occasions the place suits, using evidenced occasion language.",
+          "audienceNeed": "Recognise their own situation: eating with friends, a meal after work, family at the weekend.",
+          "contentRequirements": [
+            "Occasion statements covering friends, work break, family",
+            "No atmosphere, seating, or facility claims"
+          ],
+          "cta": null,
+          "businessGoal": "Help the visitor self-identify and feel invited."
+        },
+        {
+          "id": "S-15",
+          "name": "Lanjut ke Lokasi",
+          "purpose": "Offer the visit step from the About page.",
+          "audienceNeed": "Move from interest to planning without hunting the menu.",
+          "contentRequirements": [
+            "Directions action",
+            "Link to Location and Hours page"
+          ],
+          "cta": { "label": "Petunjuk Arah", "type": "primary", "target": "Google Maps directions to the verified address" },
+          "businessGoal": "Convert reading interest into a directions click."
+        }
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "P-04",
+      "path": "/galeri",
+      "title": "Galeri",
+      "parentId": "P-01",
+      "purpose": "Show real food, drink, and (when supplied) interior photographs as evidence of the visit.",
+      "audienceNeed": "See what the food and place actually look like before deciding.",
+      "businessGoal": "Create desire with honest imagery, and give Instagram visitors a reason to stay on the site.",
+      "cta": { "label": "Petunjuk Arah", "type": "tertiary", "target": "Google Maps directions to the verified address" },
+      "sections": [
+        {
+          "id": "S-16",
+          "name": "Foto Makanan dan Minuman",
+          "purpose": "Present the supplied photographs organised by dish and drink.",
+          "audienceNeed": "Judge portion, presentation, and drink appearance honestly.",
+          "contentRequirements": [
+            "Photographs supplied or commissioned by the owner, with rights confirmed",
+            "Caption naming the dish or drink",
+            "Alt text describing the actual content"
+          ],
+          "cta": null,
+          "businessGoal": "Support the visit decision with real product evidence."
+        },
+        {
+          "id": "S-17",
+          "name": "Instagram",
+          "purpose": "Point to the active channel for current, frequently updated imagery.",
+          "audienceNeed": "See recent activity and daily content.",
+          "contentRequirements": [
+            "Verified Instagram profile URL",
+            "One line explaining that Instagram holds the latest updates"
+          ],
+          "cta": { "label": "Buka Instagram", "type": "tertiary", "target": "Verified Instagram profile URL" },
+          "businessGoal": "Connect the site to the discovery channel without embedding a feed."
+        }
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "P-05",
+      "path": "/lokasi",
+      "title": "Lokasi & Jam Buka",
+      "parentId": "P-01",
+      "purpose": "Give the address, opening hours, and directions in one place with no ambiguity.",
+      "audienceNeed": "Get to the place reliably, and know whether it is open now or when it opens.",
+      "businessGoal": "Convert the highest-intent visitor into a visit, and match Google Business Profile information.",
+      "cta": { "label": "Petunjuk Arah", "type": "primary", "target": "Google Maps directions to the verified address" },
+      "sections": [
+        {
+          "id": "S-18",
+          "name": "Alamat dan Peta",
+          "purpose": "State the full address and show it on a map.",
+          "audienceNeed": "Confirm the exact location and recognise the area.",
+          "contentRequirements": [
+            "Full street address as used on the Google Business Profile",
+            "Embedded map or static map with a link",
+            "Landmark or access note only if the owner supplies one"
+          ],
+          "cta": null,
+          "businessGoal": "Remove the most common pre-visit friction: not finding the place."
+        },
+        {
+          "id": "S-19",
+          "name": "Jam Buka",
+          "purpose": "List opening days and hours exactly as verified.",
+          "audienceNeed": "Know whether the place is open now, and avoid a wasted trip.",
+          "contentRequirements": [
+            "Days and hours per day",
+            "Last verified date",
+            "Holiday or closure note if the owner supplies one"
+          ],
+          "cta": null,
+          "businessGoal": "Prevent failed visits and reduce hours questions in DMs."
+        },
+        {
+          "id": "S-20",
+          "name": "Petunjuk Arah",
+          "purpose": "Provide the primary conversion action with a clear outcome.",
+          "audienceNeed": "Open navigation in one tap.",
+          "contentRequirements": [
+            "Directions action labelled by outcome",
+            "Note on transport options only if the owner confirms them"
+          ],
+          "cta": { "label": "Buka di Google Maps", "type": "primary", "target": "Google Maps directions to the verified address" },
+          "businessGoal": "Maximise completed directions clicks."
+        },
+        {
+          "id": "S-21",
+          "name": "Bawa Pulang dan Pesan Antar",
+          "purpose": "State honestly which non-dine-in options exist today.",
+          "audienceNeed": "Know whether takeaway or delivery is possible before asking.",
+          "contentRequirements": [
+            "Takeaway status confirmed by the owner",
+            "Delivery coverage confirmed, or the section omitted"
+          ],
+          "cta": null,
+          "businessGoal": "Set accurate expectations and avoid mismatched demand."
+        }
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "P-06",
+      "path": "/kontak",
+      "title": "Kontak",
+      "parentId": "P-01",
+      "purpose": "Provide the remaining contact routes for questions the site does not answer.",
+      "audienceNeed": "Reach a person directly, usually about a specific item, a group visit, or a current condition.",
+      "businessGoal": "Capture residual questions instead of losing them, while keeping WhatsApp as the supported channel.",
+      "cta": { "label": "Chat lewat WhatsApp", "type": "primary", "target": "WhatsApp deep link to the verified number" },
+      "sections": [
+        {
+          "id": "S-22",
+          "name": "WhatsApp",
+          "purpose": "Offer the fastest supported contact route.",
+          "audienceNeed": "Ask a specific question and get a reply.",
+          "contentRequirements": [
+            "Verified WhatsApp number in international format",
+            "Short line stating what WhatsApp is best for",
+            "Expected reply window only if the owner confirms one"
+          ],
+          "cta": { "label": "Chat lewat WhatsApp", "type": "primary", "target": "WhatsApp deep link to the verified number" },
+          "businessGoal": "Resolve questions that would otherwise become a lost visit."
+        },
+        {
+          "id": "S-23",
+          "name": "Instagram",
+          "purpose": "Offer the social channel the owner actively manages.",
+          "audienceNeed": "See updates and send a direct message in the app they already use.",
+          "contentRequirements": [
+            "Verified Instagram profile URL"
+          ],
+          "cta": { "label": "Buka Instagram", "type": "tertiary", "target": "Verified Instagram profile URL" },
+          "businessGoal": "Move social-first visitors between the site and the active channel."
+        },
+        {
+          "id": "S-24",
+          "name": "Alamat dan Jam Buka",
+          "purpose": "Repeat the two facts most contact messages ask for.",
+          "audienceNeed": "Avoid asking a question the site could already answer.",
+          "contentRequirements": [
+            "Address",
+            "Opening hours",
+            "Directions action"
+          ],
+          "cta": { "label": "Petunjuk Arah", "type": "secondary", "target": "Google Maps directions to the verified address" },
+          "businessGoal": "Reduce avoidable contact volume and support the visit."
+        }
+      ],
+      "status": "confirmed"
+    }
+  ],
+  "conversionPoints": [
+    { "pageId": "P-01", "action": "Open Google Maps directions", "type": "primary", "businessGoal": "Increase dine-in visits from social and search arrivals." },
+    { "pageId": "P-05", "action": "Open Google Maps directions", "type": "primary", "businessGoal": "Convert the highest-intent visitor into a visit." },
+    { "pageId": "P-02", "action": "Browse the menu and prices", "type": "secondary", "businessGoal": "Reduce price and menu-fit hesitation." },
+    { "pageId": "P-03", "action": "Open Google Maps directions", "type": "secondary", "businessGoal": "Convert reading interest into a visit." },
+    { "pageId": "P-06", "action": "Open WhatsApp chat", "type": "secondary", "businessGoal": "Recover questions that would otherwise be abandoned." },
+    { "pageId": "P-06", "action": "Open Instagram profile", "type": "secondary", "businessGoal": "Connect to the actively managed discovery channel." }
+  ],
+  "scopeNotes": [
+    "Six pages were confirmed at P0 and P1: Home, Menu, About Us, Gallery, Location & Hours, Contact. This sitemap implements exactly that scope and adds no page.",
+    "No reservation page, online ordering, checkout, blog, news, FAQ page, or account area is included. Questions are answered in page content instead of an FAQ page because the evidence is that answers must appear before contact, not in a separate help section.",
+    "No embedded Instagram feed; the approved scope is a link only.",
+    "No full English version; Bahasa Indonesia is primary with selective English café terms.",
+    "Contact uses WhatsApp and Instagram only. No contact form is included because there is no confirmed inbox owner or backend, and WhatsApp is the channel the owner already manages.",
+    "Takeaway and delivery content is limited to a single section on Location & Hours and only if the owner confirms coverage.",
+    "The Gallery page is retained as confirmed scope, but it cannot be populated until photographs are supplied. It is not deferred, because the client confirmed it and imagery is central to the approved direction."
+  ],
+  "limitations": [
+    "Address, opening hours, WhatsApp number, Instagram URL, and Google Business Profile access are unknown, so all location, hours, and contact content is currently blocked.",
+    "No verified menu or prices exist, so Menu and the Home pairing section have structure but no publishable content.",
+    "No photographs exist, so Gallery and the Home pairing imagery cannot be produced; the page structure stands but the content does not.",
+    "No analytics or visit data exists, so journeys and success signals are designed assumptions, not measured behaviour.",
+    "No competitor sites were measured, so no comparison of information architecture against local cafés was possible.",
+    "The menu-update workflow is undecided, so the maintenance requirement is recorded without prescribing a CMS."
+  ]
+}

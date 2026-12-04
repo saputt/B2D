@@ -1,0 +1,221 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa",
+  "createdAt": "2026-12-03T21:05:00+07:00",
+  "sourceConceptId": "C-01",
+  "families": [
+    {
+      "role": "primary",
+      "name": "Fraunces",
+      "fallback": "Georgia, 'Times New Roman', serif",
+      "weights": [400, 500, 600],
+      "source": "Google Fonts, self-hosted as woff2 via Fontsource; latin and latin-ext subsets only",
+      "license": "SIL Open Font License 1.1",
+      "status": "planned"
+    },
+    {
+      "role": "secondary",
+      "name": "IBM Plex Sans",
+      "fallback": "system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif",
+      "weights": [400, 500, 600],
+      "source": "Google Fonts, self-hosted as woff2 via Fontsource; latin and latin-ext subsets only",
+      "license": "SIL Open Font License 1.1",
+      "status": "planned"
+    }
+  ],
+  "scale": [
+    {
+      "name": "display-xl",
+      "size": "clamp(2.5rem, 1.9rem + 3.1vw, 4rem)",
+      "lineHeight": "1.04",
+      "weight": 500,
+      "letterSpacing": "-0.02em",
+      "usage": "Home opening statement only, one or two lines. Fraunces 500 at 40–64px."
+    },
+    {
+      "name": "display-l",
+      "size": "clamp(2rem, 1.55rem + 2.2vw, 3rem)",
+      "lineHeight": "1.06",
+      "weight": 500,
+      "letterSpacing": "-0.02em",
+      "usage": "Page titles and the largest band headings. Fraunces 500 at 32–48px."
+    },
+    {
+      "name": "display-m",
+      "size": "clamp(1.625rem, 1.4rem + 1.1vw, 2.125rem)",
+      "lineHeight": "1.12",
+      "weight": 500,
+      "letterSpacing": "-0.01em",
+      "usage": "Section headings within a page. Fraunces 500 at 26–34px."
+    },
+    {
+      "name": "heading-s",
+      "size": "1.375rem",
+      "lineHeight": "1.2",
+      "weight": 500,
+      "letterSpacing": "0",
+      "usage": "Menu category headings and sub-sections. Fraunces 500 at 22px."
+    },
+    {
+      "name": "body-l",
+      "size": "clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem)",
+      "lineHeight": "1.55",
+      "weight": 400,
+      "letterSpacing": "0",
+      "usage": "Lead paragraphs and section introductions. IBM Plex Sans 400 at 17–19px."
+    },
+    {
+      "name": "body",
+      "size": "1.0625rem",
+      "lineHeight": "1.6",
+      "weight": 400,
+      "letterSpacing": "0",
+      "usage": "Default body copy. IBM Plex Sans 400 at 17px, maximum 62ch measure."
+    },
+    {
+      "name": "body-s",
+      "size": "0.9375rem",
+      "lineHeight": "1.55",
+      "weight": 400,
+      "letterSpacing": "0",
+      "usage": "Supporting copy, menu descriptions and long captions. IBM Plex Sans 400 at 15px. Never the only size for essential content."
+    },
+    {
+      "name": "label",
+      "size": "0.8125rem",
+      "lineHeight": "1.35",
+      "weight": 600,
+      "letterSpacing": "0.08em",
+      "usage": "Short uppercase eyebrows such as 'MENU' or 'LOKASI'. Maximum three words; never applied to sentences."
+    },
+    {
+      "name": "price",
+      "size": "1.0625rem",
+      "lineHeight": "1.3",
+      "weight": 500,
+      "letterSpacing": "0",
+      "usage": "Menu prices and numeric values. IBM Plex Sans 500 with font-variant-numeric: tabular-nums, right-aligned."
+    },
+    {
+      "name": "caption",
+      "size": "0.875rem",
+      "lineHeight": "1.45",
+      "weight": 400,
+      "letterSpacing": "0",
+      "usage": "Photo captions, last-verified dates and image context. IBM Plex Sans 400 at 14px, colour muted."
+    },
+    {
+      "name": "item-name",
+      "size": "1.0625rem",
+      "lineHeight": "1.3",
+      "weight": 500,
+      "letterSpacing": "0",
+      "usage": "Dish and drink names in a menu row. IBM Plex Sans 500 at 17px, so names and prices share a baseline and weight."
+    },
+    {
+      "name": "callout",
+      "size": "1.25rem",
+      "lineHeight": "1.4",
+      "weight": 400,
+      "letterSpacing": "0",
+      "usage": "The one-line proposition beneath the Home display line, and the pairing caption. Fraunces 400 at 20px, maximum two lines."
+    }
+  ],
+  "headings": [
+    {
+      "level": "h1",
+      "token": "font.size.display-xl",
+      "size": "40px → 64px",
+      "lineHeight": "1.04",
+      "weight": 500
+    },
+    {
+      "level": "h2",
+      "token": "font.size.display-l",
+      "size": "32px → 48px",
+      "lineHeight": "1.06",
+      "weight": 500
+    },
+    {
+      "level": "h3",
+      "token": "font.size.display-m",
+      "size": "26px → 34px",
+      "lineHeight": "1.12",
+      "weight": 500
+    },
+    {
+      "level": "h4",
+      "token": "font.size.heading-s",
+      "size": "22px",
+      "lineHeight": "1.2",
+      "weight": 500
+    },
+    {
+      "level": "h5",
+      "token": "font.size.body-l",
+      "size": "17px → 19px",
+      "lineHeight": "1.3",
+      "weight": 600
+    },
+    {
+      "level": "h6",
+      "token": "font.size.label",
+      "size": "13px",
+      "lineHeight": "1.35",
+      "weight": 600
+    }
+  ],
+  "responsive": [
+    {
+      "breakpoint": "320px–479px (small phone)",
+      "bodySize": "17px / 1.6",
+      "headingScale": "h1 40px, h2 32px, h3 26px, h4 22px",
+      "behavior": "Single column. Display tracking stays at -0.02em; no heading may overflow its column. Menu rows keep price on the same line as the item name when the name fits, otherwise price wraps to its own right-aligned line without losing association."
+    },
+    {
+      "breakpoint": "480px–767px (large phone)",
+      "bodySize": "17px / 1.6",
+      "headingScale": "h1 44px, h2 34px, h3 28px, h4 22px",
+      "behavior": "Single column. Paired photographs may sit side by side at 1:1; the pairing rule keeps food and drink on one line."
+    },
+    {
+      "breakpoint": "768px–1023px (tablet)",
+      "bodySize": "17px / 1.6",
+      "headingScale": "h1 52px, h2 40px, h3 30px, h4 22px",
+      "behavior": "Reading measure caps at 62ch. Menu can move to a single wide column with a fixed price column; images may sit beside text at 50/50 but text never runs full width."
+    },
+    {
+      "breakpoint": "1024px–1439px (desktop)",
+      "bodySize": "18px / 1.6",
+      "headingScale": "h1 60px, h2 44px, h3 32px, h4 22px",
+      "behavior": "Two-column menu on the Menu page; pairing band splits image pair and text 58/42. Text bands stay at 62ch inside a 1180px container."
+    },
+    {
+      "breakpoint": "1440px and above (wide)",
+      "bodySize": "18px / 1.6",
+      "headingScale": "h1 64px, h2 48px, h3 34px, h4 22px",
+      "behavior": "Scale stops growing. The container stays at 1180px and extra width becomes margin. Images may bleed to the viewport edge while text remains inside the container."
+    }
+  ],
+  "rules": [
+    "Two voices, strictly separated: Fraunces (display) for dish names, section headings, pairing captions and the provisional wordmark; IBM Plex Sans (text) for body copy, prices, hours, addresses and interface labels.",
+    "Display never carries a paragraph. If a block exceeds two lines, it moves to the text voice.",
+    "Prices, hours and addresses are always IBM Plex Sans with tabular numerals, never the display face.",
+    "Prices are right-aligned in a consistent column on the Menu page; the price never sits before the item name in the reading order.",
+    "Body copy is set at 17px minimum and never below 15px for any essential content.",
+    "Line length caps at 62ch. Full-width text bands are not permitted, even on wide screens.",
+    "Uppercase is limited to short labels of three words or fewer, with 0.08em tracking. Sentence-case headings are the default.",
+    "Italic is permitted only for dish names that are foreign terms, and never for prices, hours or interface labels.",
+    "No font weight below 400, no synthetic bold, no faux italic. Only the three stated weights are loaded.",
+    "Fraunces variable axes are pinned: optical size follows the rendered size, SOFT at 0, WONK at 1. No other axis is exposed to authors.",
+    "Web fonts load with font-display: swap and a system fallback sized to limit layout shift; the first screen must remain legible before Fraunces arrives.",
+    "The display face is self-hosted, subset to latin and latin-ext, and limited to the weights used. No third-party font CDN is required."
+  ],
+  "limitations": [
+    "Neither family has been downloaded, subset or tested in a browser; metric differences between Fraunces and Georgia may cause visible reflow on slow connections until font files are optimised.",
+    "Fraunces and IBM Plex Sans are proposals, not client-supplied brand fonts. No existing brand typography was available to match.",
+    "Bahasa Indonesia uses the Latin alphabet with no required diacritics beyond occasional loanwords, so latin-ext is included defensively rather than because the copy needs it.",
+    "No typesetting has been tested with the real menu, whose item-name lengths are unknown; long dish names may require the price to wrap.",
+    "The scale is a design decision without user testing; 200% zoom behaviour has not been verified in a browser yet."
+  ]
+}

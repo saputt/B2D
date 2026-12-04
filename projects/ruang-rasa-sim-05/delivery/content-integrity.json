@@ -1,0 +1,153 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa-sim-05",
+  "createdAt": "2026-12-03T16:07:16.844Z",
+  "sourceStage": "P7",
+  "scope": {
+    "requiredCategories": [
+      "business_name",
+      "address"
+    ],
+    "pages": [
+      "P-01",
+      "P-02",
+      "P-03",
+      "P-04"
+    ],
+    "notes": "Required categories follow the confirmed project scope. Optional contact, product, hours, and claim items do not block publication while their status remains explicit."
+  },
+  "items": [
+    {
+      "id": "CI-01",
+      "category": "business_name",
+      "label": "Business name",
+      "value": "Ruang Rasa",
+      "status": "verified",
+      "source": {
+        "type": "client_confirmation",
+        "reference": "research/client_profile.json",
+        "capturedAt": "2026-12-03T16:07:16.844Z"
+      },
+      "lastVerifiedAt": "2026-12-03T16:07:16.844Z",
+      "notes": "Confirmed by the client in intake.",
+      "intendedUsage": "public_content",
+      "pageIds": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04"
+      ]
+    },
+    {
+      "id": "CI-07",
+      "category": "address",
+      "label": "Business address",
+      "value": "Location pending confirmation",
+      "status": "verified",
+      "source": {
+        "type": "client_statement",
+        "reference": "research/client_profile.json",
+        "capturedAt": "2026-12-03T16:07:16.844Z"
+      },
+      "lastVerifiedAt": "2026-12-03T16:07:16.844Z",
+      "notes": "Location confirmed in intake; a full street address may still be required.",
+      "intendedUsage": "public_content",
+      "pageIds": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04"
+      ]
+    },
+    {
+      "id": "CI-02",
+      "category": "contact",
+      "label": "Public contact channel",
+      "value": null,
+      "status": "unknown",
+      "source": {
+        "type": "unavailable",
+        "reference": "No public contact channel was supplied.",
+        "capturedAt": "2026-12-03T16:07:16.844Z"
+      },
+      "lastVerifiedAt": null,
+      "notes": "The fixture does not confirm a public phone number or email address.",
+      "intendedUsage": "internal_reference",
+      "pageIds": []
+    },
+    {
+      "id": "CI-03",
+      "category": "product_name",
+      "label": "Product name",
+      "value": "Sample menu item",
+      "status": "sample",
+      "source": {
+        "type": "internal_observation",
+        "reference": "Synthetic fixture content.",
+        "capturedAt": "2026-12-03T16:07:16.844Z"
+      },
+      "lastVerifiedAt": null,
+      "notes": "Sample content used only to exercise the demonstration path.",
+      "intendedUsage": "demonstration_only",
+      "pageIds": []
+    },
+    {
+      "id": "CI-04",
+      "category": "product_price",
+      "label": "Product price",
+      "value": "—",
+      "status": "placeholder",
+      "source": {
+        "type": "internal_observation",
+        "reference": "Synthetic fixture placeholder.",
+        "capturedAt": "2026-12-03T16:07:16.844Z"
+      },
+      "lastVerifiedAt": null,
+      "notes": "Placeholder price that must not be published as a real price.",
+      "intendedUsage": "demonstration_only",
+      "pageIds": []
+    },
+    {
+      "id": "CI-05",
+      "category": "opening_hours",
+      "label": "Opening hours",
+      "value": null,
+      "status": "unknown",
+      "source": {
+        "type": "unavailable",
+        "reference": "Opening hours are listed as an unknown in the scenario.",
+        "capturedAt": "2026-12-03T16:07:16.844Z"
+      },
+      "lastVerifiedAt": null,
+      "notes": "Opening hours must be supplied and confirmed before publication.",
+      "intendedUsage": "internal_reference",
+      "pageIds": []
+    },
+    {
+      "id": "CI-06",
+      "category": "claim",
+      "label": "Business claim",
+      "value": "A quiet place to work.",
+      "status": "pending_verification",
+      "source": {
+        "type": "client_statement",
+        "reference": "Synthetic fixture claim.",
+        "capturedAt": "2026-12-03T16:07:16.844Z"
+      },
+      "lastVerifiedAt": null,
+      "notes": "Claim is not yet supported by evidence and is not public content.",
+      "intendedUsage": "demonstration_only",
+      "pageIds": []
+    }
+  ],
+  "publicationReadiness": {
+    "status": "ready",
+    "assessedAt": "2026-12-03T16:07:16.844Z",
+    "blockingItemIds": [],
+    "acceptedExceptionIds": [],
+    "notes": "Every required category has verified public content in the fixture."
+  },
+  "limitations": [
+    "Content items are synthetic and demonstrate the integrity mechanism, not a real client handoff."
+  ]
+}

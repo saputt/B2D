@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa-sim-05",
+  "createdAt": "2026-12-03T16:07:16.844Z",
+  "references": [
+    {
+      "id": "REF-01",
+      "source": "Synthetic fixture reference (not a real website)",
+      "type": "other",
+      "analysis": {
+        "composition": "Fixture observation of composition.",
+        "typography": "Fixture observation of typography.",
+        "spacing": "Fixture observation of spacing.",
+        "photography": "Fixture observation of photography.",
+        "colorRelationships": "Fixture observation of colour relationships.",
+        "interactionPatterns": "Fixture observation of interaction patterns.",
+        "visualHierarchy": "Fixture observation of visual hierarchy."
+      },
+      "use": "Exercises reference analysis; not used to copy any design.",
+      "credit": null,
+      "license": "Test fixture only; no real source or licence.",
+      "copyingRisk": "Not applicable; the reference is synthetic."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "C-01",
+      "name": "Quiet Workshop",
+      "visualThesis": "The site behaves like a calm work surface, not a promotional poster.",
+      "designRationale": "Connects the observed work-friendly atmosphere to the brand essence.",
+      "emotionalDirection": "Quiet Workshop: a controlled, evidence-led emotional register.",
+      "visualPersonality": "Quiet Workshop: a distinct visual personality expressed through composition, rhythm, and one signature device.",
+      "typographyDirection": "A clear hierarchy with restrained display moments; final families and tokens deferred to P6.",
+      "colorStrategy": "A functional contrast strategy with one accent role; final values deferred to P6.",
+      "photographyDirection": "Real supplied subjects and places; no staged or stock imagery that implies unverified claims.",
+      "layoutPhilosophy": "An evidence-led layout rhythm with one primary reading path and deliberate secondary detail.",
+      "signatureElement": "Quiet Workshop uses a recurring structural device to mark sections.",
+      "risks": [
+        "Quiet Workshop depends on the photography and content actually being available."
+      ],
+      "strengths": [
+        "Quiet Workshop traces directly to the confirmed offer and audience."
+      ],
+      "weaknesses": [
+        "Quiet Workshop may need production discipline to stay coherent."
+      ],
+      "distinctiveness": "Content-first and spatial; the others use editorial density or a bold graphic device.",
+      "businessEvidence": [
+        "R-001",
+        "R-002",
+        "R-004"
+      ],
+      "accessibilityConsiderations": [
+        "Maintain readable contrast and predictable hierarchy."
+      ],
+      "productionConsiderations": [
+        "Confirm available photography and content before build."
+      ]
+    },
+    {
+      "id": "C-02",
+      "name": "Editorial Table",
+      "visualThesis": "The offer is presented like a considered publication with strong reading rhythm.",
+      "designRationale": "Uses the confirmed product detail to make the offer legible and credible.",
+      "emotionalDirection": "Editorial Table: a controlled, evidence-led emotional register.",
+      "visualPersonality": "Editorial Table: a distinct visual personality expressed through composition, rhythm, and one signature device.",
+      "typographyDirection": "A clear hierarchy with restrained display moments; final families and tokens deferred to P6.",
+      "colorStrategy": "A functional contrast strategy with one accent role; final values deferred to P6.",
+      "photographyDirection": "Real supplied subjects and places; no staged or stock imagery that implies unverified claims.",
+      "layoutPhilosophy": "An evidence-led layout rhythm with one primary reading path and deliberate secondary detail.",
+      "signatureElement": "Editorial Table uses a recurring structural device to mark sections.",
+      "risks": [
+        "Editorial Table depends on the photography and content actually being available."
+      ],
+      "strengths": [
+        "Editorial Table traces directly to the confirmed offer and audience."
+      ],
+      "weaknesses": [
+        "Editorial Table may need production discipline to stay coherent."
+      ],
+      "distinctiveness": "Editorial pacing and typographic hierarchy; differs from C-01's spatial calm and C-03's graphic device.",
+      "businessEvidence": [
+        "R-001",
+        "R-002",
+        "R-004"
+      ],
+      "accessibilityConsiderations": [
+        "Maintain readable contrast and predictable hierarchy."
+      ],
+      "productionConsiderations": [
+        "Confirm available photography and content before build."
+      ]
+    },
+    {
+      "id": "C-03",
+      "name": "Local Mark",
+      "visualThesis": "A bold, repeatable graphic device turns the business name into a recognisable local sign.",
+      "designRationale": "Builds recognition from the client-stated local position without inventing history.",
+      "emotionalDirection": "Local Mark: a controlled, evidence-led emotional register.",
+      "visualPersonality": "Local Mark: a distinct visual personality expressed through composition, rhythm, and one signature device.",
+      "typographyDirection": "A clear hierarchy with restrained display moments; final families and tokens deferred to P6.",
+      "colorStrategy": "A functional contrast strategy with one accent role; final values deferred to P6.",
+      "photographyDirection": "Real supplied subjects and places; no staged or stock imagery that implies unverified claims.",
+      "layoutPhilosophy": "An evidence-led layout rhythm with one primary reading path and deliberate secondary detail.",
+      "signatureElement": "Local Mark uses a recurring structural device to mark sections.",
+      "risks": [
+        "Local Mark depends on the photography and content actually being available."
+      ],
+      "strengths": [
+        "Local Mark traces directly to the confirmed offer and audience."
+      ],
+      "weaknesses": [
+        "Local Mark may need production discipline to stay coherent."
+      ],
+      "distinctiveness": "Graphic and sign-led; differs from C-01's spatial calm and C-02's editorial rhythm.",
+      "businessEvidence": [
+        "R-001",
+        "R-002",
+        "R-004"
+      ],
+      "accessibilityConsiderations": [
+        "Maintain readable contrast and predictable hierarchy."
+      ],
+      "productionConsiderations": [
+        "Confirm available photography and content before build."
+      ]
+    }
+  ],
+  "recommendation": {
+    "conceptId": "C-01",
+    "rationale": "Best matches the confirmed offer, audience, and observed physical environment while remaining buildable.",
+    "tradeoffs": [
+      "Requires disciplined photography.",
+      "May feel understated without strong content."
+    ]
+  },
+  "decision": {
+    "status": "approved",
+    "selectedConceptId": "C-01",
+    "combinedCharacteristics": [],
+    "notes": "Synthetic fixture approval so P5 can be validated.",
+    "approvedBy": "Synthetic test approver",
+    "approvedAt": "2026-12-03T16:07:16.844Z"
+  },
+  "limitations": [
+    "Fixture data is synthetic and represents no real client.",
+    "No real references were supplied or licensed."
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "projectId": "ruang-rasa",
+  "status": "blocked",
+  "statusNote": "Situs ini belum siap terbit. Alamat, jam buka, menu, harga, kontak, dan foto belum dikonfirmasi oleh pemilik.",
+  "business": {
+    "name": "Ruang Rasa",
+    "type": "Kafe dan casual dining",
+    "area": null,
+    "proposition": "Makan dan ngopi, satu kunjungan",
+    "address": null,
+    "addressNote": null,
+    "hours": null,
+    "hoursLastVerified": null,
+    "mapsUrl": null,
+    "whatsapp": null,
+    "instagramUrl": null,
+    "takeaway": null,
+    "delivery": null
+  },
+  "menu": {
+    "intro": null,
+    "priceNote": null,
+    "lastUpdated": null,
+    "sections": [
+      {
+        "id": "drinks",
+        "heading": "Kopi dan Non-Kopi",
+        "intro": null,
+        "groups": [
+          {
+            "id": "kopi",
+            "name": "Kopi",
+            "items": []
+          },
+          {
+            "id": "non-kopi",
+            "name": "Non-Kopi",
+            "items": []
+          }
+        ]
+      },
+      {
+        "id": "mains",
+        "heading": "Makanan Utama",
+        "intro": null,
+        "groups": [
+          {
+            "id": "makanan-utama",
+            "name": null,
+            "items": []
+          }
+        ]
+      },
+      {
+        "id": "snacks",
+        "heading": "Camilan dan Pembuka",
+        "intro": null,
+        "groups": [
+          {
+            "id": "camilan",
+            "name": null,
+            "items": []
+          }
+        ]
+      },
+      {
+        "id": "dessert",
+        "heading": "Dessert",
+        "intro": null,
+        "groups": [
+          {
+            "id": "dessert",
+            "name": null,
+            "items": []
+          }
+        ]
+      }
+    ]
+  },
+  "pairings": [],
+  "photos": [],
+  "pages": [
+    {
+      "id": "P-01",
+      "path": "index.html",
+      "navLabel": "Beranda",
+      "title": "Ruang Rasa — Kafe dan casual dining di Bandung",
+      "description": "Ruang Rasa, kafe dan casual dining di Bandung. Konten situs belum dikonfirmasi."
+    },
+    {
+      "id": "P-02",
+      "path": "menu.html",
+      "navLabel": "Menu",
+      "title": "Menu — Ruang Rasa",
+      "description": "Menu Ruang Rasa. Daftar item dan harga belum dikonfirmasi."
+    },
+    {
+      "id": "P-03",
+      "path": "tentang-kami.html",
+      "navLabel": "Tentang Kami",
+      "title": "Tentang Kami — Ruang Rasa",
+      "description": "Tentang Ruang Rasa, kafe dan casual dining di Bandung. Teks belum dikonfirmasi."
+    },
+    {
+      "id": "P-04",
+      "path": "galeri.html",
+      "navLabel": "Galeri",
+      "title": "Galeri — Ruang Rasa",
+      "description": "Galeri Ruang Rasa. Foto resmi belum tersedia."
+    },
+    {
+      "id": "P-05",
+      "path": "lokasi.html",
+      "navLabel": "Lokasi",
+      "title": "Lokasi dan Jam Buka — Ruang Rasa",
+      "description": "Alamat dan jam buka Ruang Rasa. Keduanya belum dikonfirmasi."
+    },
+    {
+      "id": "P-06",
+      "path": "kontak.html",
+      "navLabel": "Kontak",
+      "title": "Kontak — Ruang Rasa",
+      "description": "Kontak Ruang Rasa. WhatsApp dan Instagram belum dikonfirmasi."
+    }
+  ]
+}

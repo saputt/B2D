@@ -1,0 +1,226 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa",
+  "createdAt": "2026-12-03T20:52:00+07:00",
+  "contentTypes": [
+    {
+      "id": "CT-01",
+      "name": "Menu item",
+      "purpose": "One dish or drink with its description, price, category, and optional photograph; the core record behind the Menu page and the Home pairing section.",
+      "pageIds": ["P-01", "P-02"],
+      "fields": [
+        { "name": "name", "type": "text", "required": true, "owner": "Owner Ruang Rasa", "status": "missing" },
+        { "name": "description", "type": "text", "required": true, "owner": "Owner Ruang Rasa", "status": "missing" },
+        { "name": "price", "type": "number", "required": true, "owner": "Owner Ruang Rasa", "status": "missing" },
+        { "name": "category", "type": "list", "required": true, "owner": "Owner Ruang Rasa", "status": "confirmed" },
+        { "name": "is_signature", "type": "boolean", "required": false, "owner": "Owner Ruang Rasa", "status": "draft" },
+        { "name": "availability", "type": "boolean", "required": false, "owner": "Owner Ruang Rasa", "status": "unknown" },
+        { "name": "photo", "type": "image", "required": false, "owner": "Owner Ruang Rasa / photographer", "status": "missing" }
+      ],
+      "status": "missing"
+    },
+    {
+      "id": "CT-02",
+      "name": "Location and hours",
+      "purpose": "The verified address, opening hours, map link, and service options that must match the Google Business Profile.",
+      "pageIds": ["P-01", "P-05", "P-06"],
+      "fields": [
+        { "name": "full_address", "type": "text", "required": true, "owner": "Owner Ruang Rasa", "status": "missing" },
+        { "name": "area", "type": "text", "required": false, "owner": "Owner Ruang Rasa", "status": "missing" },
+        { "name": "opening_hours", "type": "list", "required": true, "owner": "Owner Ruang Rasa", "status": "missing" },
+        { "name": "maps_url", "type": "url", "required": true, "owner": "Owner Ruang Rasa", "status": "missing" },
+        { "name": "takeaway_status", "type": "text", "required": false, "owner": "Owner Ruang Rasa", "status": "unknown" },
+        { "name": "delivery_coverage", "type": "text", "required": false, "owner": "Owner Ruang Rasa", "status": "unknown" },
+        { "name": "last_verified", "type": "date", "required": true, "owner": "Owner Ruang Rasa", "status": "missing" }
+      ],
+      "status": "missing"
+    },
+    {
+      "id": "CT-03",
+      "name": "Photograph",
+      "purpose": "A real photograph of a dish, drink, or space, with caption, alt text, and confirmed rights.",
+      "pageIds": ["P-01", "P-02", "P-04"],
+      "fields": [
+        { "name": "file", "type": "image", "required": true, "owner": "Owner Ruang Rasa / photographer", "status": "missing" },
+        { "name": "subject", "type": "text", "required": true, "owner": "Owner Ruang Rasa / photographer", "status": "missing" },
+        { "name": "caption", "type": "text", "required": true, "owner": "B2D (draft for owner approval)", "status": "to_create" },
+        { "name": "alt_text", "type": "text", "required": true, "owner": "B2D (draft for owner approval)", "status": "to_create" },
+        { "name": "rights", "type": "text", "required": true, "owner": "Owner Ruang Rasa", "status": "unknown" }
+      ],
+      "status": "missing"
+    },
+    {
+      "id": "CT-04",
+      "name": "Page copy block",
+      "purpose": "A heading, body text, and call-to-action label for each section, written in Bahasa Indonesia under the approved voice principles.",
+      "pageIds": ["P-01", "P-02", "P-03", "P-04", "P-05", "P-06"],
+      "fields": [
+        { "name": "heading", "type": "text", "required": true, "owner": "B2D (draft for owner approval)", "status": "to_create" },
+        { "name": "body", "type": "rich_text", "required": true, "owner": "B2D (draft for owner approval)", "status": "to_create" },
+        { "name": "cta_label", "type": "text", "required": false, "owner": "B2D (draft for owner approval)", "status": "draft" },
+        { "name": "meta_description", "type": "text", "required": true, "owner": "B2D (draft for owner approval)", "status": "to_create" }
+      ],
+      "status": "to_create"
+    },
+    {
+      "id": "CT-05",
+      "name": "Contact channel",
+      "purpose": "The verified WhatsApp number and Instagram profile used for questions and discovery.",
+      "pageIds": ["P-04", "P-06"],
+      "fields": [
+        { "name": "whatsapp_number", "type": "text", "required": true, "owner": "Owner Ruang Rasa", "status": "missing" },
+        { "name": "instagram_url", "type": "url", "required": true, "owner": "Owner Ruang Rasa", "status": "missing" },
+        { "name": "response_window", "type": "text", "required": false, "owner": "Owner Ruang Rasa", "status": "unknown" }
+      ],
+      "status": "missing"
+    },
+    {
+      "id": "CT-06",
+      "name": "Food and drink pairing",
+      "purpose": "A named dish and drink presented together as one recommendation; the signature content unit of the approved direction.",
+      "pageIds": ["P-01"],
+      "fields": [
+        { "name": "dish_ref", "type": "text", "required": true, "owner": "Owner Ruang Rasa", "status": "draft" },
+        { "name": "drink_ref", "type": "text", "required": true, "owner": "Owner Ruang Rasa", "status": "draft" },
+        { "name": "caption", "type": "text", "required": true, "owner": "B2D (draft for owner approval)", "status": "to_create" },
+        { "name": "photo", "type": "image", "required": false, "owner": "Owner Ruang Rasa / photographer", "status": "missing" }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "CT-07",
+      "name": "FAQ answer",
+      "purpose": "A short answer to a recurring pre-visit question, embedded in page content rather than in a separate FAQ page.",
+      "pageIds": ["P-01", "P-02", "P-05", "P-06"],
+      "fields": [
+        { "name": "question", "type": "text", "required": true, "owner": "Owner Ruang Rasa", "status": "missing" },
+        { "name": "answer", "type": "rich_text", "required": true, "owner": "Owner Ruang Rasa", "status": "missing" }
+      ],
+      "status": "missing"
+    }
+  ],
+  "pageContent": [
+    {
+      "pageId": "P-01",
+      "items": [
+        { "contentItem": "Proposition line: makan dan ngopi dalam satu kunjungan", "neededFor": "S-01 first screen", "owner": "B2D (draft for owner approval)", "status": "to_create", "sourceFindingIds": ["R-010", "R-003"] },
+        { "contentItem": "One verified pairing (dish + drink) for the first screen", "neededFor": "S-01, S-03", "owner": "Owner Ruang Rasa", "status": "draft", "sourceFindingIds": ["R-011"] },
+        { "contentItem": "Five category descriptions", "neededFor": "S-02", "owner": "B2D (draft for owner approval)", "status": "to_create", "sourceFindingIds": ["R-011"] },
+        { "contentItem": "Two or three named pairings with captions", "neededFor": "S-03", "owner": "Owner Ruang Rasa", "status": "draft", "sourceFindingIds": ["R-011"] },
+        { "contentItem": "Address and opening hours", "neededFor": "S-04", "owner": "Owner Ruang Rasa", "status": "missing", "sourceFindingIds": ["R-009", "R-010"] },
+        { "contentItem": "Instagram profile URL", "neededFor": "S-05", "owner": "Owner Ruang Rasa", "status": "missing", "sourceFindingIds": ["R-006"] }
+      ],
+      "gaps": [
+        { "item": "Verified address", "impact": "Blocks the location section and the primary conversion target.", "owner": "Owner Ruang Rasa", "status": "missing" },
+        { "item": "Opening hours", "impact": "Blocks the hours line and creates a failed-visit risk.", "owner": "Owner Ruang Rasa", "status": "missing" },
+        { "item": "Paired food-and-drink photograph", "impact": "The signature section cannot be shown as designed.", "owner": "Owner Ruang Rasa / photographer", "status": "missing" }
+      ]
+    },
+    {
+      "pageId": "P-02",
+      "items": [
+        { "contentItem": "Menu introduction and price note", "neededFor": "S-06", "owner": "B2D (draft for owner approval)", "status": "to_create", "sourceFindingIds": ["R-015"] },
+        { "contentItem": "Drink items with prices", "neededFor": "S-07", "owner": "Owner Ruang Rasa", "status": "missing", "sourceFindingIds": ["R-011"] },
+        { "contentItem": "Main course items with prices", "neededFor": "S-08", "owner": "Owner Ruang Rasa", "status": "missing", "sourceFindingIds": ["R-011"] },
+        { "contentItem": "Snack items with prices", "neededFor": "S-09", "owner": "Owner Ruang Rasa", "status": "missing", "sourceFindingIds": ["R-011"] },
+        { "contentItem": "Dessert items with prices", "neededFor": "S-10", "owner": "Owner Ruang Rasa", "status": "missing", "sourceFindingIds": ["R-011"] },
+        { "contentItem": "Last updated date", "neededFor": "S-06", "owner": "Owner Ruang Rasa", "status": "missing", "sourceFindingIds": ["R-011"] }
+      ],
+      "gaps": [
+        { "item": "Full menu with current prices", "impact": "Blocks the entire menu content; without it the page is structure only.", "owner": "Owner Ruang Rasa", "status": "missing" },
+        { "item": "Item descriptions", "impact": "Without descriptions the menu is a price list with no guidance.", "owner": "Owner Ruang Rasa", "status": "missing" },
+        { "item": "Per-item photographs", "impact": "Optional, but absence weakens desire on a visually competitive market.", "owner": "Owner Ruang Rasa / photographer", "status": "missing" }
+      ]
+    },
+    {
+      "pageId": "P-03",
+      "items": [
+        { "contentItem": "Short factual introduction to the business", "neededFor": "S-12", "owner": "B2D (draft for owner approval)", "status": "to_create", "sourceFindingIds": ["R-011"] },
+        { "contentItem": "Two or three statements on the food-and-coffee approach", "neededFor": "S-13", "owner": "B2D (draft for owner approval)", "status": "to_create", "sourceFindingIds": ["R-003", "R-011"] },
+        { "contentItem": "Occasion statements for friends, work break, family", "neededFor": "S-14", "owner": "B2D (draft for owner approval)", "status": "to_create", "sourceFindingIds": ["R-003"] },
+        { "contentItem": "Area reference", "neededFor": "S-12", "owner": "Owner Ruang Rasa", "status": "missing", "sourceFindingIds": [] }
+      ],
+      "gaps": [
+        { "item": "Address area", "impact": "The introduction cannot name a location, weakening local relevance.", "owner": "Owner Ruang Rasa", "status": "missing" },
+        { "item": "Confirmed business facts for About", "impact": "No history, founding date, team, or sourcing story exists; About must stay descriptive.", "owner": "Owner Ruang Rasa", "status": "unknown" }
+      ]
+    },
+    {
+      "pageId": "P-04",
+      "items": [
+        { "contentItem": "Food and drink photographs with rights", "neededFor": "S-16", "owner": "Owner Ruang Rasa / photographer", "status": "missing", "sourceFindingIds": ["R-012"] },
+        { "contentItem": "Captions and alt text", "neededFor": "S-16", "owner": "B2D (draft for owner approval)", "status": "to_create", "sourceFindingIds": ["R-011"] },
+        { "contentItem": "Instagram profile URL", "neededFor": "S-17", "owner": "Owner Ruang Rasa", "status": "missing", "sourceFindingIds": ["R-006"] }
+      ],
+      "gaps": [
+        { "item": "All photography", "impact": "The gallery has no content; the page cannot be built meaningfully.", "owner": "Owner Ruang Rasa / photographer", "status": "missing" },
+        { "item": "Interior photographs", "impact": "The atmosphere cannot be shown; the approved direction does not require them, but the brand loses the spatial half.", "owner": "Owner Ruang Rasa / photographer", "status": "missing" }
+      ]
+    },
+    {
+      "pageId": "P-05",
+      "items": [
+        { "contentItem": "Full street address", "neededFor": "S-18", "owner": "Owner Ruang Rasa", "status": "missing", "sourceFindingIds": ["R-009"] },
+        { "contentItem": "Google Maps link or place ID", "neededFor": "S-18, S-20", "owner": "Owner Ruang Rasa", "status": "missing", "sourceFindingIds": ["R-009"] },
+        { "contentItem": "Opening hours per day", "neededFor": "S-19", "owner": "Owner Ruang Rasa", "status": "missing", "sourceFindingIds": ["R-010"] },
+        { "contentItem": "Takeaway and delivery status", "neededFor": "S-21", "owner": "Owner Ruang Rasa", "status": "unknown", "sourceFindingIds": [] }
+      ],
+      "gaps": [
+        { "item": "Address and hours", "impact": "Blocks the page entirely and the primary conversion target.", "owner": "Owner Ruang Rasa", "status": "missing" },
+        { "item": "Google Business Profile ownership", "impact": "Cannot confirm that site and profile information will match.", "owner": "Owner Ruang Rasa", "status": "unknown" },
+        { "item": "Takeaway and delivery facts", "impact": "Section S-21 may need to be omitted.", "owner": "Owner Ruang Rasa", "status": "unknown" }
+      ]
+    },
+    {
+      "pageId": "P-06",
+      "items": [
+        { "contentItem": "WhatsApp number in international format", "neededFor": "S-22", "owner": "Owner Ruang Rasa", "status": "missing", "sourceFindingIds": ["R-010"] },
+        { "contentItem": "Instagram profile URL", "neededFor": "S-23", "owner": "Owner Ruang Rasa", "status": "missing", "sourceFindingIds": ["R-006"] },
+        { "contentItem": "Address and hours summary", "neededFor": "S-24", "owner": "Owner Ruang Rasa", "status": "missing", "sourceFindingIds": ["R-009"] }
+      ],
+      "gaps": [
+        { "item": "WhatsApp number", "impact": "Blocks the contact page's primary action.", "owner": "Owner Ruang Rasa", "status": "missing" },
+        { "item": "Instagram URL", "impact": "Blocks both the contact link and the gallery link.", "owner": "Owner Ruang Rasa", "status": "missing" }
+      ]
+    }
+  ],
+  "contentRisks": [
+    {
+      "risk": "Menu and prices never arrive in verified form",
+      "impact": "The Menu page and the Home pairing section cannot launch; the site loses its main differentiation and its answer to price hesitation.",
+      "mitigation": "Treat verified menu as a launch blocker; if timing slips, launch with categories and a WhatsApp price query line rather than invented numbers."
+    },
+    {
+      "risk": "Photography is low quality or unavailable",
+      "impact": "The approved C-01 direction cannot reach its intended quality; the site looks unfinished in a visually competitive market.",
+      "mitigation": "Confirm a photo session before build; if it cannot happen, switch the Menu page to the C-02 board treatment and keep imagery minimal."
+    },
+    {
+      "risk": "Address and hours are supplied but not kept current",
+      "impact": "Site and Google Business Profile disagree, causing failed visits and lost trust.",
+      "mitigation": "Record a last-verified date on the page, ask the owner to confirm monthly, and align all changes with the Google Business Profile."
+    },
+    {
+      "risk": "Copy drifts into unsupported claims",
+      "impact": "Invents atmosphere, facilities, history, or rankings the owner cannot substantiate.",
+      "mitigation": "Apply the P3 prohibited-claims list as a content checklist before publishing; no superlative without a source."
+    },
+    {
+      "risk": "Gallery becomes a substitute for the missing interior story",
+      "impact": "Stock or borrowed imagery implies a space Ruang Rasa does not have.",
+      "mitigation": "Only owner-supplied or commissioned photographs, each with confirmed rights and an honest caption."
+    },
+    {
+      "risk": "Menu updates are harder than the owner expects",
+      "impact": "Stale prices, which directly contradict the transparency promise.",
+      "mitigation": "Decide the update mechanism before build; document the workflow and hand it over with a one-page guide."
+    }
+  ],
+  "limitations": [
+    "Content ownership is assigned to the owner for all business facts, but no content has been received; every business-critical item is currently 'missing'.",
+    "Copy is marked 'to_create' because no final marketing copy exists and none was written in this stage.",
+    "Menu size and item count are unknown, so the content model may need fields added once the real menu arrives.",
+    "No customer language (reviews, DMs, comments) was available to calibrate wording.",
+    "Photography rights and photographer identity are unknown, so the Gallery cannot be scoped precisely."
+  ]
+}

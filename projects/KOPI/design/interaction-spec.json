@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa",
+  "createdAt": "2026-12-03T21:05:00+07:00",
+  "sourceConceptId": "C-01",
+  "interactions": [
+    {
+      "id": "IX-01",
+      "componentId": "CMP-01",
+      "trigger": "hover",
+      "behavior": "A pointer hover on a header link adds a 1px ink underline beneath the label and shifts the colour to the accent. The label and its target size do not move, so nothing reflows.",
+      "durationMs": 120,
+      "easing": "cubic-bezier(0.2, 0.6, 0.2, 1)",
+      "reducedMotion": "Underline and colour change instantly; no transition is applied."
+    },
+    {
+      "id": "IX-02",
+      "componentId": "CMP-01",
+      "trigger": "focus",
+      "behavior": "Keyboard focus draws a 2px ink ring with a 2px offset around the link's full target area. The current page keeps its 2px underline as well, so focus and current-page state remain distinguishable.",
+      "durationMs": 0,
+      "easing": "none",
+      "reducedMotion": "Focus is always instant and never animated."
+    },
+    {
+      "id": "IX-03",
+      "componentId": "CMP-01",
+      "trigger": "navigation",
+      "behavior": "Selecting a navigation link loads the destination page with no page transition, no scroll animation and no loading overlay. The new page begins at the top and focus starts at the document, with the skip link first.",
+      "durationMs": 0,
+      "easing": "none",
+      "reducedMotion": "No motion exists in page navigation, so reduced motion needs no different behaviour."
+    },
+    {
+      "id": "IX-04",
+      "componentId": "CMP-02",
+      "trigger": "open",
+      "behavior": "The menu button reveals a full-height paper panel by sliding down from the header while the page behind is locked. Focus moves to the first link. Closing reverses the movement and returns focus to the trigger.",
+      "durationMs": 200,
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "reducedMotion": "The panel appears and disappears instantly with no slide; the focus move and scroll lock remain."
+    },
+    {
+      "id": "IX-05",
+      "componentId": "CMP-02",
+      "trigger": "focus",
+      "behavior": "Each link in the open panel takes the same 2px ink focus ring as the header, with a 2px offset on the paper panel. The close button receives focus after the last link when tabbing forward, and the panel closes on Escape.",
+      "durationMs": 0,
+      "easing": "none",
+      "reducedMotion": "Focus is instant."
+    },
+    {
+      "id": "IX-06",
+      "componentId": "CMP-02",
+      "trigger": "navigation",
+      "behavior": "Selecting a link closes the panel, unlocks page scroll and loads the destination immediately. The panel is never left open over the new page.",
+      "durationMs": 0,
+      "easing": "none",
+      "reducedMotion": "No change."
+    },
+    {
+      "id": "IX-07",
+      "componentId": "CMP-03",
+      "trigger": "hover",
+      "behavior": "A primary button darkens from #A6401F to #8A3216 over 120ms. Secondary buttons move their border from #877D6B to ink. Tertiary links add an underline offset of 3px and shift to the hover accent.",
+      "durationMs": 120,
+      "easing": "cubic-bezier(0.2, 0.6, 0.2, 1)",
+      "reducedMotion": "Colour and underline change instantly."
+    },
+    {
+      "id": "IX-08",
+      "componentId": "CMP-03",
+      "trigger": "focus",
+      "behavior": "A 2px ink ring with a 2px offset appears on the paper ground around the button. On a filled accent button the offset leaves a paper gap, so the ink ring never sits directly on the accent.",
+      "durationMs": 0,
+      "easing": "none",
+      "reducedMotion": "Focus is instant."
+    },
+    {
+      "id": "IX-09",
+      "componentId": "CMP-03",
+      "trigger": "active",
+      "behavior": "Pressing a button darkens it to #6E2710 and moves the label down by 1px, giving a physical press without scaling or shadow. The label does not change size.",
+      "durationMs": 80,
+      "easing": "cubic-bezier(0.2, 0.6, 0.2, 1)",
+      "reducedMotion": "The colour darkens instantly; the 1px translation is removed."
+    },
+    {
+      "id": "IX-10",
+      "componentId": "CMP-03",
+      "trigger": "navigation",
+      "behavior": "Action links open in the same tab. No target=_blank is used for directions, WhatsApp or Instagram, because a new tab breaks the back button and disorients phone users. The app switch is announced in the supporting line where relevant.",
+      "durationMs": 0,
+      "easing": "none",
+      "reducedMotion": "No change."
+    },
+    {
+      "id": "IX-11",
+      "componentId": "CMP-08",
+      "trigger": "load",
+      "behavior": "The frame reserves its aspect ratio immediately and the photograph fades from the paper ground to full opacity over 200ms once decoded. There is no spinner, zoom or reveal-on-scroll.",
+      "durationMs": 200,
+      "easing": "cubic-bezier(0.2, 0.6, 0.2, 1)",
+      "reducedMotion": "The image appears instantly at full opacity."
+    },
+    {
+      "id": "IX-12",
+      "componentId": "CMP-08",
+      "trigger": "error",
+      "behavior": "If an image fails, the frame collapses to a caption-only block with a 1px border and no broken-image icon. The layout keeps its reserved space until the caption block replaces it, so surrounding content does not jump twice.",
+      "durationMs": 0,
+      "easing": "none",
+      "reducedMotion": "No change."
+    },
+    {
+      "id": "IX-13",
+      "componentId": "CMP-10",
+      "trigger": "load",
+      "behavior": "The map area reserves a 4:3 or 16:9 frame and shows no animated skeleton. Address, directions and the outbound link are readable before the map arrives. The iframe loads lazily and never blocks first paint.",
+      "durationMs": 0,
+      "easing": "none",
+      "reducedMotion": "No animation exists, so reduced motion needs no different behaviour."
+    },
+    {
+      "id": "IX-14",
+      "componentId": "CMP-10",
+      "trigger": "error",
+      "behavior": "If the embed fails or is blocked, the frame is replaced by the static-map variant with a text link, or by the link-only variant. The address and directions remain untouched above it.",
+      "durationMs": 0,
+      "easing": "none",
+      "reducedMotion": "No change."
+    },
+    {
+      "id": "IX-15",
+      "componentId": "CMP-11",
+      "trigger": "hover",
+      "behavior": "The WhatsApp action follows the same accent hover as other actions, and the plain number beneath it gains a visible underline so it is clear the number is selectable.",
+      "durationMs": 120,
+      "easing": "cubic-bezier(0.2, 0.6, 0.2, 1)",
+      "reducedMotion": "Colour and underline change instantly."
+    },
+    {
+      "id": "IX-16",
+      "componentId": "CMP-11",
+      "trigger": "focus",
+      "behavior": "The action and the plain number are separate focus stops, each with the 2px ink ring. The number can be selected by keyboard without activating WhatsApp.",
+      "durationMs": 0,
+      "easing": "none",
+      "reducedMotion": "Focus is instant."
+    },
+    {
+      "id": "IX-17",
+      "componentId": "CMP-12",
+      "trigger": "load",
+      "behavior": "Gallery images load progressively with the same 200ms opacity fade as CMP-08. No hover zoom, no lightbox and no carousel movement exists.",
+      "durationMs": 200,
+      "easing": "cubic-bezier(0.2, 0.6, 0.2, 1)",
+      "reducedMotion": "Images appear instantly."
+    },
+    {
+      "id": "IX-18",
+      "componentId": "CMP-14",
+      "trigger": "hover",
+      "behavior": "Footer links gain a 1px underline and the accent colour, matching the header. The address and hours lines do not respond to hover and are not links unless a map link is present.",
+      "durationMs": 120,
+      "easing": "cubic-bezier(0.2, 0.6, 0.2, 1)",
+      "reducedMotion": "Instant."
+    },
+    {
+      "id": "IX-19",
+      "componentId": "CMP-14",
+      "trigger": "focus",
+      "behavior": "Footer links take the standard 2px ink ring with a 2px offset. The ring is not clipped by the footer's overflow.",
+      "durationMs": 0,
+      "easing": "none",
+      "reducedMotion": "Instant."
+    },
+    {
+      "id": "IX-20",
+      "componentId": "CMP-15",
+      "trigger": "focus",
+      "behavior": "The skip link, hidden off-screen by default, becomes visible at the top-left on focus, over the header, with a 2px border and 44px height. Activating it moves focus to <main id=\"main\">.",
+      "durationMs": 0,
+      "easing": "none",
+      "reducedMotion": "Always instant; the link is never animated."
+    }
+  ],
+  "navigation": {
+    "desktop": "One static header row at 1024px and above: wordmark on the left, five links in the centre, directions action on the right. No sticky state, no scroll shrink, no dropdown. The current page is marked by a 2px underline and aria-current.",
+    "mobile": "Below 1024px: a static bar with the wordmark, a compact directions link and a menu button. The button opens CMP-02 as a full-height disclosure over locked content. The footer repeats the full navigation so the site remains navigable without JavaScript.",
+    "keyboard": "Tab order follows the document: skip link, header, page content, footer. The menu button opens with Enter or Space, Escape closes it, and focus returns to the trigger. No keyboard trap, no custom arrow-key navigation, and no focusable element is hidden behind hover."
+  },
+  "accessibility": {
+    "focusVisible": "Every interactive element shows a 2px ink (#1F1B16) ring with a 2px offset on the paper ground. On accent fills the offset creates a paper gap so the ring never sits on #A6401F. The ring is never removed, never thinner than 2px and never the same colour as its background.",
+    "keyboard": "All links, the menu trigger and the close control are native elements in DOM order. The site has no custom widgets, no focus trap, and no hover-only content. The skip link is first, and <main> receives focus when it is used.",
+    "motion": "Motion is limited to 80–320ms colour, underline, 1px press and the mobile panel slide. prefers-reduced-motion removes the slide, the fade, the press translation and all transitions, leaving instant state changes. There is no autoplay, parallax, scroll-triggered reveal, carousel or animated GIF.",
+    "contrast": "Body and interface text meet at least 4.5:1 from the values in design/color-palette.json; large display headings meet at least 3:1. Accent text meets 4.5:1 on both ground and surface. Meaningful non-text boundaries meet 3:1. No text is placed over photography, and no state is conveyed by colour alone: hover adds an underline, current page adds an underline plus aria-current, and open/closed hours are stated in words."
+  },
+  "limitations": [
+    "No interaction has been tested in a browser or with assistive technology; all durations and easings are proposals.",
+    "The mobile panel's animation and focus behaviour depend on a JavaScript implementation that does not yet exist; a no-JavaScript footer navigation is specified as the fallback.",
+    "Focus ring visibility on the accent fill relies on the 2px offset rendering as a gap; if a browser clips outline-offset, the ring must be replaced by a two-colour box-shadow ring, which is a build-time fallback rather than a change to the system.",
+    "The map embed provider is undecided, so its loading and error behaviour may need adjustment once a provider and API key are chosen.",
+    "Reduced-motion support assumes the CSS media query is honoured; no JavaScript animation library is planned, which keeps the risk low."
+  ]
+}

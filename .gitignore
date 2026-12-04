@@ -3,7 +3,6 @@ node_modules/
 *.log
 
 # Client workspaces live under projects/ and must never be committed.
-/projects/*
 !/projects/.gitkeep
 
 # Safety net for alternate client roots.

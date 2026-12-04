@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa-sim-05",
+  "clientName": "Ruang Rasa",
+  "createdAt": "2026-12-03T16:07:16.929Z",
+  "updatedAt": "2026-12-03T16:07:16.844Z",
+  "framework": {
+    "name": "b2d",
+    "version": "0.1.0",
+    "root": "/home/sauki/Documents/PROJECT/B2D",
+    "contract": "PIPELINE_CONTRACT.md"
+  },
+  "paths": {
+    "client": "client",
+    "internal": "internal",
+    "deliverables": "deliverables",
+    "archive": "archive"
+  },
+  "currentStage": "P7",
+  "stages": {
+    "P0": {
+      "status": "approved",
+      "currentVersion": 1,
+      "approvedVersion": 1,
+      "startedAt": "2026-12-03T16:07:16.844Z",
+      "approvedAt": "2026-12-03T16:07:16.844Z"
+    },
+    "P1": {
+      "status": "approved",
+      "currentVersion": 1,
+      "approvedVersion": 1,
+      "startedAt": "2026-12-03T16:07:16.844Z",
+      "approvedAt": "2026-12-03T16:07:16.844Z"
+    },
+    "P2": {
+      "status": "approved",
+      "currentVersion": 1,
+      "approvedVersion": 1,
+      "startedAt": "2026-12-03T16:07:16.844Z",
+      "approvedAt": "2026-12-03T16:07:16.844Z"
+    },
+    "P3": {
+      "status": "approved",
+      "currentVersion": 1,
+      "approvedVersion": 1,
+      "startedAt": "2026-12-03T16:07:16.844Z",
+      "approvedAt": "2026-12-03T16:07:16.844Z"
+    },
+    "P4": {
+      "status": "approved",
+      "currentVersion": 1,
+      "approvedVersion": 1,
+      "startedAt": "2026-12-03T16:07:16.844Z",
+      "approvedAt": "2026-12-03T16:07:16.844Z"
+    },
+    "P5": {
+      "status": "approved",
+      "currentVersion": 1,
+      "approvedVersion": 1,
+      "startedAt": "2026-12-03T16:07:16.844Z",
+      "approvedAt": "2026-12-03T16:07:16.844Z"
+    },
+    "P6": {
+      "status": "approved",
+      "currentVersion": 1,
+      "approvedVersion": 1,
+      "startedAt": "2026-12-03T16:07:16.844Z",
+      "approvedAt": "2026-12-03T16:07:16.844Z"
+    },
+    "P7": {
+      "status": "in_review",
+      "currentVersion": 1,
+      "approvedVersion": 0,
+      "startedAt": "2026-12-03T16:07:16.844Z"
+    }
+  }
+}

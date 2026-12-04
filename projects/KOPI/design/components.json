@@ -1,0 +1,440 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa",
+  "createdAt": "2026-12-03T21:05:00+07:00",
+  "sourceConceptId": "C-01",
+  "components": [
+    {
+      "id": "CMP-01",
+      "name": "Site header",
+      "purpose": "Carry the wordmark, the five primary navigation labels and a persistent directions action without becoming a sticky bar or a competing module.",
+      "usedOn": ["P-01", "P-02", "P-03", "P-04", "P-05", "P-06"],
+      "anatomy": [
+        "Wordmark 'Ruang Rasa' in Fraunces 500, linked to P-01",
+        "Primary navigation: Beranda, Menu, Tentang Kami, Galeri, Lokasi",
+        "Directions action as a text link with arrow, visible at all widths",
+        "Mobile menu trigger button below 1024px"
+      ],
+      "variants": ["desktop-inline", "mobile-bar"],
+      "states": ["default", "hover", "focus", "active"],
+      "responsiveBehavior": "Static, not sticky, at every width. From 1024px the wordmark, five links and directions action sit on one row. Below 1024px the bar holds the wordmark, a compact 'Arah' directions link and the menu button; the full link set moves into CMP-02.",
+      "accessibility": [
+        "Rendered inside a <header> with a <nav aria-label=\"Navigasi utama\">.",
+        "The current page link carries aria-current=\"page\" and a visible 2px underline, not colour alone.",
+        "The mobile menu trigger is a <button> with aria-expanded and aria-controls pointing at CMP-02.",
+        "Every link meets the 44×44px target through padding, without changing the visual type size.",
+        "The header contains no hover-only content and no dropdown submenus.",
+        "A skip link (CMP-15) is the first focusable element and precedes the header."
+      ],
+      "contentRules": [
+        "Navigation labels are exactly Beranda, Menu, Tentang Kami, Galeri, Lokasi; Kontak appears in the footer and in the header only if the desktop row has room without shrinking the targets.",
+        "The wordmark is set as text until the logo decision is made; no logo is redrawn or improvised as a symbol.",
+        "The directions label states the outcome ('Petunjuk Arah') and never 'klik di sini' or an icon alone.",
+        "No language switcher, search, cart or account controls are rendered because none exists in scope."
+      ]
+    },
+    {
+      "id": "CMP-02",
+      "name": "Mobile navigation panel",
+      "purpose": "Expose the full navigation and contact routes on a phone without a dropdown, hover menu or nested hierarchy.",
+      "usedOn": ["P-01", "P-02", "P-03", "P-04", "P-05", "P-06"],
+      "anatomy": [
+        "Full-height paper panel below the header",
+        "Close button with visible label or 44px target",
+        "Same five primary links, stacked with generous targets",
+        "Kontak link, directions action and Instagram link at the end of the list"
+      ],
+      "variants": ["full-height-panel"],
+      "states": ["default", "focus", "active"],
+      "responsiveBehavior": "Hidden at 1024px and above. Below 1024px it covers the viewport below the header, locks page scroll while open, and closes on Escape, on the close button, or on selecting a link. The trigger and panel are plain links and a button, so the footer navigation remains usable if JavaScript fails.",
+      "accessibility": [
+        "The trigger keeps focus and toggles aria-expanded; the panel carries an id referenced by aria-controls.",
+        "Focus moves to the first link when the panel opens and returns to the trigger when it closes.",
+        "Escape closes the panel. Focus is kept inside while it is open, but there is no modal dialog role because the panel is a navigation disclosure, not a task window.",
+        "The close control has an accessible name, not just an X glyph.",
+        "Links are at least 44px tall with 12px separation so adjacent targets are not mis-tapped.",
+        "Background scroll is locked with overflow:hidden on the body, and the lock is removed on close."
+      ],
+      "contentRules": [
+        "Uses the same label set as CMP-01; no abbreviated or invented labels.",
+        "Instagram is a text link with the profile handle once verified; no logo-only icon.",
+        "No promotional block, no carousel preview, no cookie banner inside the panel."
+      ]
+    },
+    {
+      "id": "CMP-03",
+      "name": "Action button",
+      "purpose": "Make the directions, menu and WhatsApp actions unmistakable and consistent across pages, while keeping them as links rather than JavaScript buttons.",
+      "usedOn": ["P-01", "P-02", "P-03", "P-04", "P-05", "P-06"],
+      "anatomy": [
+        "Label in IBM Plex Sans 500",
+        "Optional 16px arrow glyph marked aria-hidden",
+        "Optional supporting line beneath the label for the destination",
+        "2px radius, no shadow"
+      ],
+      "variants": ["primary-filled", "secondary-outlined", "tertiary-text-link"],
+      "states": ["default", "hover", "focus", "active", "disabled"],
+      "responsiveBehavior": "The primary action is full-width below 480px and auto-width from 480px, with a minimum 48px height. Secondary and tertiary actions remain inline and full-width only when they sit in a stacked action group. Labels never truncate; they wrap to a second line if needed.",
+      "accessibility": [
+        "Outbound and in-page navigation actions are <a> elements, not <button> elements, so they work with middle-click, open-in-new-tab and without JavaScript.",
+        "Focus shows a 2px ink ring with a 2px offset on the paper ground; the accent is never the focus colour.",
+        "Primary fill is accent #A6401F with paper label #F6F1E7 at 5.53:1.",
+        "The arrow glyph is aria-hidden and never the only indication of direction; the label states the outcome.",
+        "Disabled actions use a muted label plus reduced underline and are removed from the tab order only when genuinely unavailable, never while loading.",
+        "Targets meet 44×44px, including the tertiary text link through vertical padding."
+      ],
+      "contentRules": [
+        "Approved labels: Petunjuk Arah, Lihat Menu, Buka Galeri, Chat lewat WhatsApp, Buka Instagram, Buka di Google Maps.",
+        "Only one primary-filled action is visible per band; two competing filled actions are not permitted.",
+        "The destination is named in the supporting line when the label alone could be ambiguous, e.g. 'Petunjuk Arah — buka Google Maps'.",
+        "No urgency language, no 'terbaik', no discount or availability claim."
+      ]
+    },
+    {
+      "id": "CMP-04",
+      "name": "Pairing rule",
+      "purpose": "The signature device of C-01: a thin ink rule joining one food name to one drink name, stating the meal-and-coffee proposition every time it appears.",
+      "usedOn": ["P-01", "P-02"],
+      "anatomy": [
+        "Food name on the left, Fraunces 500",
+        "A 1px horizontal ink rule between the two names, with a short vertical tick at the centre",
+        "Drink name on the right, Fraunces 500",
+        "One-line caption beneath, IBM Plex Sans 400, muted"
+      ],
+      "variants": ["hero", "section-divider", "menu-highlight"],
+      "states": ["default"],
+      "responsiveBehavior": "One line at 390px and above when both names fit. Below 360px, or when either name exceeds 18 characters, the rule rotates to a vertical tick with the food name above and the drink name below; the joining rule is never removed. The caption stays beneath and wraps to a maximum of two lines.",
+      "accessibility": [
+        "Built from text and a decorative rule (aria-hidden), not from an image or background graphic.",
+        "Reading order is food name, then drink name, then caption; the rule adds no content and has no accessible name.",
+        "Names are never truncated or ellipsised; if space is insufficient the layout stacks instead.",
+        "Ink text is 13.6:1 on the paper ground, so the device is legible without relying on the line.",
+        "The relationship is also stated in the caption in words, not only by the line, so it survives high-contrast and monochrome modes."
+      ],
+      "contentRules": [
+        "The rule must join exactly one food and one drink. If the content is not a pairing, use plain space instead.",
+        "Both names must exist on the owner-verified menu; no pairing is published with placeholder or invented item names.",
+        "The caption is one sentence, factual, and contains no superlative or price claim.",
+        "Maximum three pairing instances on Home (hero, two highlights); the device loses meaning if repeated as decoration.",
+        "The same pairing may not appear twice on one page."
+      ]
+    },
+    {
+      "id": "CMP-05",
+      "name": "Menu item row",
+      "purpose": "Present one dish or drink with its description and price so a phone visitor can scan cost without zooming or asking.",
+      "usedOn": ["P-02"],
+      "anatomy": [
+        "Item name, IBM Plex Sans 500",
+        "Optional 'Signature' text marker",
+        "Description, IBM Plex Sans 400, muted",
+        "Price, IBM Plex Sans 500, tabular numerals, right-aligned",
+        "Optional square thumbnail"
+      ],
+      "variants": ["text-only", "with-thumbnail", "signature"],
+      "states": ["default", "empty"],
+      "responsiveBehavior": "Name and price share a baseline row with the price hugging the right edge. If the name would wrap to more than two lines on a 320px screen, the price moves to its own right-aligned line beneath the description, still inside the same list item. At 1024px the row spans one menu column and never the full page.",
+      "accessibility": [
+        "Each item is a list item; the name and price are adjacent in the DOM in that order, and CSS never reorders them.",
+        "Prices are marked up as text, never as an image, and use tabular numerals so digits align visually.",
+        "The thumbnail has alt text naming the dish; if the thumbnail is decorative because the name is adjacent, it uses empty alt.",
+        "The 'Signature' marker is text, not a coloured dot alone.",
+        "Rows do not rely on hover to reveal description or price."
+      ],
+      "contentRules": [
+        "A price is required to publish an item. Placeholder values such as 'Rp —', 'TBD' or a guessed range are not permitted.",
+        "The description is optional in the data model but, when present, is one sentence and describes the item rather than praising it.",
+        "Only items the owner confirms as currently served are listed; unavailable items are removed, not greyed out.",
+        "The 'Signature' marker appears only on items the owner names as signature.",
+        "Currency is written 'Rp' followed by the amount with a period as thousands separator, e.g. Rp 35.000."
+      ]
+    },
+    {
+      "id": "CMP-06",
+      "name": "Menu category section",
+      "purpose": "Group menu items under a clear heading with an optional introduction and a believable last-updated note.",
+      "usedOn": ["P-02"],
+      "anatomy": [
+        "Optional category index or jump link",
+        "Category heading at h3",
+        "Optional one-paragraph introduction",
+        "List of CMP-05 rows",
+        "Optional price note and last-updated date"
+      ],
+      "variants": ["single-list", "grouped-drinks", "empty"],
+      "states": ["default", "empty"],
+      "responsiveBehavior": "One column below 1024px. From 1024px, categories may be arranged in two columns of equal measure, with the drinks section allowed to split internally into 'Kopi' and 'Non-Kopi' sub-lists. Headings never sit at the bottom of a column; break-inside is avoided.",
+      "accessibility": [
+        "Each category is a <section> with an accessible name from its heading.",
+        "Heading levels follow the page outline: h2 for the page, h3 for categories, h4 for Kopi and Non-Kopi sub-groups.",
+        "A jump index, if used, is a list of in-page links with focusable targets and matching ids.",
+        "An empty category is not rendered at all rather than shown with a zero count.",
+        "The last-updated note is a <time> element with a readable date."
+      ],
+      "contentRules": [
+        "The menu has five owner-confirmed categories: Kopi, Non-Kopi, Makanan Utama, Camilan dan Pembuka, Dessert. The Menu page groups Kopi and Non-Kopi under one drinks heading with two sub-lists; Home summarises all five separately.",
+        "Category introductions are one or two sentences and describe what the category contains, not how good it is.",
+        "The price note states that prices are in Rupiah and may change, and carries a last-updated date supplied by the owner.",
+        "No invented category is added; if the owner later adds a category, it is a content change, not a design change."
+      ]
+    },
+    {
+      "id": "CMP-07",
+      "name": "Pairing feature",
+      "purpose": "Show one recommended food-and-drink pair as a single idea, with or without photography, so the proposition becomes concrete on the Home page.",
+      "usedOn": ["P-01"],
+      "anatomy": [
+        "One paired image composed as a 4:5 frame, or two adjacent 1:1 frames",
+        "Food name and drink name set in CMP-04",
+        "One-line caption",
+        "Optional link to the relevant category on P-02"
+      ],
+      "variants": ["image-pair", "text-only"],
+      "states": ["default", "loading", "error", "empty"],
+      "responsiveBehavior": "Below 480px the image sits above the pairing rule, or the two frames sit side by side at 1:1 with an 8px gap so they still read as one composition. From 1024px the pairing sits beside the opening statement in a 42/58 split. Captions are always below the image, never over it.",
+      "accessibility": [
+        "A single paired image has alt text naming both the dish and the drink; two adjacent images each describe their own subject and the caption states the relationship.",
+        "The names and caption remain visible when images fail, so the pairing survives the error state.",
+        "If the image is still loading, the frame reserves its aspect ratio to prevent layout shift and shows a paper-coloured placeholder, not a spinner over text.",
+        "The optional menu link has a descriptive label such as 'Lihat Makanan Utama', not 'selengkapnya'."
+      ],
+      "contentRules": [
+        "Both items must be on the verified menu and currently served.",
+        "Photography must be owner-supplied or commissioned; stock, AI-generated and borrowed images are forbidden.",
+        "One caption per pair, factual, maximum 70 characters.",
+        "If no photograph exists, the text-only variant is used; a stock placeholder is never inserted.",
+        "No price is shown in the pairing band; prices belong to CMP-05."
+      ]
+    },
+    {
+      "id": "CMP-08",
+      "name": "Photo frame",
+      "purpose": "Present a real food, drink or interior photograph with an honest caption and a frame that does not decorate it.",
+      "usedOn": ["P-01", "P-04"],
+      "anatomy": [
+        "Image with reserved aspect ratio",
+        "Visible caption beneath the image",
+        "Optional credit line",
+        "Optional 1px border frame"
+      ],
+      "variants": ["portrait-4x5", "landscape-3x2", "square-1x1"],
+      "states": ["default", "loading", "error", "empty"],
+      "responsiveBehavior": "Images are served with srcset at 480, 768, 1024 and 1600 widths, with the correct aspect ratio reserved via CSS. Images below the fold load lazily; the first screen's paired image loads eagerly. On error the frame collapses to a caption-only block with a visible border, never a broken-image icon.",
+      "accessibility": [
+        "Alt text names what is in the frame, e.g. 'Chicken katsu rice bowl and iced aren latte on a wooden table'; it is never 'foto makanan' or 'gambar'.",
+        "Captions are visible text, not title attributes or hover overlays.",
+        "No text is placed over an image, so no contrast overlay is required.",
+        "Images are not links unless the whole frame is a target of at least 44px with a visible focus ring."
+      ],
+      "contentRules": [
+        "Only owner-supplied or commissioned photographs with confirmed rights; Instagram images are not licensed for site use.",
+        "No stock, no AI-generated dishes, no borrowed interiors, no styled-up portions.",
+        "Caption names the dish, drink or room; it does not claim atmosphere, view or facilities.",
+        "Interior photographs are shown only after the owner supplies them and confirms they represent the space.",
+        "A photograph may not imply a dish or drink the menu does not currently serve."
+      ]
+    },
+    {
+      "id": "CMP-09",
+      "name": "Opening hours block",
+      "purpose": "Answer when the place is open, in text, with a last-verified date so the site and Google Business Profile can be checked against each other.",
+      "usedOn": ["P-01", "P-05", "P-06"],
+      "anatomy": [
+        "Heading",
+        "Today's status line in words, e.g. 'Buka sekarang · tutup 22.00'",
+        "Days and hours list",
+        "Last-verified note with a date",
+        "Optional closure or holiday note"
+      ],
+      "variants": ["today-only", "full-week", "summary"],
+      "states": ["default", "empty"],
+      "responsiveBehavior": "Stacked on mobile: today's status first, then a two-column day/hour table from 480px, becoming a compact table beside the address at 1024px. Hours never move below the map on mobile. Long day names are not abbreviated below 480px.",
+      "accessibility": [
+        "Hours are marked up as a <table> with day and time column headers, or as a description list where each day is a term; never an image of a schedule.",
+        "'Open now' is expressed in words and not by a green dot or colour alone.",
+        "Times use a consistent 24-hour format with a period separator, e.g. 10.00–22.00.",
+        "The last-verified date is visible text, not a tooltip.",
+        "If hours are unknown, the block is not rendered; the page does not show 'tutup' as a default."
+      ],
+      "contentRules": [
+        "Hours must match the owner-verified Google Business Profile exactly; any difference is a defect.",
+        "A last-verified date is mandatory. Without it the block may not be published.",
+        "No 'buka setiap hari' or holiday claim unless the owner confirms it in writing.",
+        "The today-only variant is a summary, not a live calculation; it must be generated at build or request time from the same verified data and never guessed client-side.",
+        "No response-time or reservation promise is attached to the hours block."
+      ]
+    },
+    {
+      "id": "CMP-10",
+      "name": "Address and map",
+      "purpose": "State the full address, show the location, and provide the directions target in one place without making the map the only route.",
+      "usedOn": ["P-01", "P-05", "P-06"],
+      "anatomy": [
+        "Full address lines",
+        "Area or landmark line only if supplied",
+        "Directions action (CMP-03, primary)",
+        "Map embed, static map or text link",
+        "Map text alternative and outbound link"
+      ],
+      "variants": ["embed", "static-map", "link-only"],
+      "states": ["default", "loading", "error"],
+      "responsiveBehavior": "Address and directions come first in the DOM and visually on mobile; any map follows them. The map keeps a 4:3 ratio below 768px and 16:9 above, with a maximum height of 420px. If the embed is blocked or slow, the static-map or link-only variant replaces it without leaving a blank frame.",
+      "accessibility": [
+        "The address is always present as selectable text, independent of the map.",
+        "An iframe has a descriptive title ('Peta lokasi Ruang Rasa') and is preceded by an outbound 'Buka di Google Maps' link that works without JavaScript.",
+        "The map does not trap keyboard focus; if it proves to, it is replaced by a static map with a link.",
+        "A static map has alt text naming the street and area, not 'peta'.",
+        "Directions lead to navigation for the verified place, not to a text search results page."
+      ],
+      "contentRules": [
+        "The address is copied exactly from the verified Google Business Profile, including formatting.",
+        "No landmark or access instruction is invented; if the owner supplies one, it is labelled as an owner note.",
+        "The map pin must be the verified place; if the pin cannot be verified, use the link-only variant.",
+        "No opening-hours claim is embedded in the map section; hours live in CMP-09."
+      ]
+    },
+    {
+      "id": "CMP-11",
+      "name": "WhatsApp contact action",
+      "purpose": "Offer a one-tap question channel with a readable number, so a specific menu or group question is not lost.",
+      "usedOn": ["P-02", "P-06"],
+      "anatomy": [
+        "Short line stating what WhatsApp is for",
+        "Action link with a pre-filled message",
+        "Plain international number as selectable text",
+        "Optional response-window note only if the owner confirms one"
+      ],
+      "variants": ["contact-block", "inline-line"],
+      "states": ["default", "hover", "focus", "active", "disabled"],
+      "responsiveBehavior": "Full-width action on mobile with the number directly beneath it; inline on desktop. The number wraps at +62 and never breaks inside the digit groups.",
+      "accessibility": [
+        "The link label includes the purpose and the number is also present as text, so the action survives if the WhatsApp app is unavailable.",
+        "The link is a real <a href> to wa.me, keyboard operable, with the standard focus ring.",
+        "No WhatsApp logo is used without confirmed brand permission; a text label is sufficient.",
+        "The pre-filled message is short and URL-encoded, and the page states that WhatsApp opens in another app."
+      ],
+      "contentRules": [
+        "Only a verified number in international format (+62…) is published; no number is guessed or copied from an unverified source.",
+        "No response-time promise unless the owner confirms one, and no '24 jam' claim.",
+        "The pre-filled message names the page context, e.g. 'Halo Ruang Rasa, saya ingin bertanya tentang menu.'",
+        "The inline variant on P-02 asks about menu items only; it does not invite reservations or orders."
+      ]
+    },
+    {
+      "id": "CMP-12",
+      "name": "Gallery grid",
+      "purpose": "Show real photographs of food, drinks and the space as evidence, with captions visible and no lightbox dependency.",
+      "usedOn": ["P-04"],
+      "anatomy": [
+        "Optional category grouping (Makanan, Minuman, Ruang)",
+        "Grid of CMP-08 photo frames",
+        "Visible caption under each frame",
+        "Empty-state message with an Instagram link"
+      ],
+      "variants": ["stream", "category-grouped"],
+      "states": ["default", "loading", "error", "empty"],
+      "responsiveBehavior": "One column below 480px, two columns from 480px, three from 1024px, 24px gutter. Images use the same aspect ratio within a row. No masonry, no lightbox, no hover-only captions, and no autoplay.",
+      "accessibility": [
+        "The grid is a list; each item contains its image and caption in reading order.",
+        "Images carry specific alt text and are lazy-loaded below the fold.",
+        "Captions are permanently visible and never appear only on hover or focus.",
+        "The empty state is text, not a placeholder image, and offers the verified Instagram link.",
+        "No keyboard trap and no modal viewer is introduced."
+      ],
+      "contentRules": [
+        "Only owner-supplied or commissioned photographs with confirmed rights.",
+        "Captions name the dish, drink or room; no atmosphere or facility claims.",
+        "If only food and drink photographs exist, the grid is not padded with stock interiors.",
+        "The Instagram link is the verified profile URL; no feed is embedded.",
+        "The empty state reads as a temporary condition, e.g. 'Foto sedang disiapkan', and never shows fake imagery."
+      ]
+    },
+    {
+      "id": "CMP-13",
+      "name": "Section header",
+      "purpose": "Introduce each band with one heading, an optional short introduction and an optional eyebrow, establishing the one-idea-per-band rhythm.",
+      "usedOn": ["P-01", "P-02", "P-03", "P-04", "P-05", "P-06"],
+      "anatomy": [
+        "Optional eyebrow label in uppercase label style",
+        "Heading (h1 or h2 depending on the band)",
+        "Optional one-paragraph introduction capped at 62ch"
+      ],
+      "variants": ["page-title", "band", "minor"],
+      "states": ["default"],
+      "responsiveBehavior": "Page titles use display-l, band headers display-m, minor headers heading-s. Heading and introduction stack, left-aligned; no centred text. Introductions never exceed two lines below 480px and two lines at 62ch above it.",
+      "accessibility": [
+        "Only one h1 exists per page, set by the page title variant.",
+        "Heading levels are not skipped; an eyebrow is a <p>, not a heading.",
+        "The introduction follows the heading in the DOM and is not used as a substitute for the heading.",
+        "Long headings wrap without hyphenation or truncation."
+      ],
+      "contentRules": [
+        "Headings are sentence case, in Bahasa Indonesia, and describe the band rather than sell it.",
+        "Eyebrows are optional and limited to one or two words such as 'MENU' or 'LOKASI'.",
+        "No superlative, ranking, award or atmosphere claim appears in a header or introduction.",
+        "The introduction states what the band contains in one sentence; it does not repeat the heading."
+      ]
+    },
+    {
+      "id": "CMP-14",
+      "name": "Site footer",
+      "purpose": "Close every page with the full navigation, contact routes and a compact reminder of address and hours, without making the footer the only home of practical information.",
+      "usedOn": ["P-01", "P-02", "P-03", "P-04", "P-05", "P-06"],
+      "anatomy": [
+        "Wordmark",
+        "Footer navigation including Kontak",
+        "Compact address and hours summary",
+        "WhatsApp and Instagram links",
+        "Last-verified note and copyright line"
+      ],
+      "variants": ["full", "compact"],
+      "states": ["default", "hover", "focus", "active"],
+      "responsiveBehavior": "Stacked on mobile in the order wordmark, navigation, contact, address/hours. From 768px it becomes a three-column layout; from 1024px the address and hours sit in the widest column. The footer never contains the only copy of an essential fact.",
+      "accessibility": [
+        "Rendered inside a <footer> landmark with a second <nav aria-label=\"Navigasi footer\">.",
+        "Footer links share the focus treatment and 44px targets.",
+        "The compact hours summary repeats the same verified data as CMP-09 and carries the same last-verified date.",
+        "No social icon-only links; every external link has a text label."
+      ],
+      "contentRules": [
+        "Includes Kontak even though the header may omit it.",
+        "Address and hours are summaries only; full values live on P-05.",
+        "No invented company registration, legal name, founding year or awards.",
+        "No privacy or terms link is shown until a cookie-based analytics decision makes one necessary.",
+        "The copyright line uses the current year and the trading name only."
+      ]
+    },
+    {
+      "id": "CMP-15",
+      "name": "Skip link",
+      "purpose": "Let keyboard and screen-reader users bypass the header and begin at the main content.",
+      "usedOn": ["P-01", "P-02", "P-03", "P-04", "P-05", "P-06"],
+      "anatomy": [
+        "Anchor to #main",
+        "Visible label 'Lewati ke konten utama'"
+      ],
+      "variants": ["single"],
+      "states": ["default", "focus"],
+      "responsiveBehavior": "Visually hidden until focused, then appears at the top-left over the header with a solid paper background and a 2px ink border. It is the first element in the tab order on every page.",
+      "accessibility": [
+        "The page's <main> carries id=\"main\" and tabindex=\"-1\" so the skip target receives focus.",
+        "The link is never display:none; it uses the standard visually-hidden technique until focus.",
+        "Focus appearance meets non-text contrast and remains visible at 200% zoom.",
+        "The label is in Bahasa Indonesia and describes the destination."
+      ],
+      "contentRules": [
+        "One skip link per page, always first.",
+        "No second skip link to the footer; the page is short enough.",
+        "The label does not change between pages."
+      ]
+    }
+  ],
+  "limitations": [
+    "Components are specified, not built; no browser rendering or interaction testing has occurred.",
+    "The menu components assume verified item names, prices and categories that do not yet exist, so their density and wrapping are untested with real content.",
+    "No logo exists, so the wordmark remains a provisional text treatment and is not a final identity component.",
+    "The WhatsApp and Instagram components depend on a verified number and profile URL; their final labels and handles are unknown.",
+    "The map component's embed provider and API key are undecided; the link-only variant is the guaranteed fallback.",
+    "No component library or framework is chosen, so anatomy describes semantics and visual rules rather than an implementation API."
+  ]
+}

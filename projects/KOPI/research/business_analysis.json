@@ -1,0 +1,380 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa",
+  "researchedAt": "2026-12-03T20:28:00+07:00",
+  "executiveSummary": "Bandung's café market is crowded: local reporting cites more than 1,200 coffee shops by the end of 2024, and competition increasingly extends to visual presentation, space, and digital image, not only the drink. Local discovery is split between Google Maps/Search and social media, especially Instagram. Ruang Rasa's most practical gap is information, not positioning: customers reportedly ask about menu, price, location, and opening hours through Instagram DM. The evidence supports a website that answers those questions plainly and a complete, verified Google Business Profile that feeds directions, while using Instagram as the discovery layer. Direct competitor analysis, physical assessment, and visual-identity assessment are impossible until the address, Instagram URL, logo, photos, and menu are supplied.",
+  "dimensions": {
+    "physical_environment": {
+      "summary": "No photographs, storefront images, site visit, or map listing was available. Interior layout, materials, lighting, furniture, spatial atmosphere, and the physical customer experience cannot be assessed.",
+      "findingIds": ["R-012"]
+    },
+    "products_services": {
+      "summary": "The owner describes five menu categories and six focus items, but no menu document, prices, photos, or sales data were supplied. Prices, presentation, portion size, availability, and true best-sellers remain unverified.",
+      "findingIds": ["R-011"]
+    },
+    "customer_experience": {
+      "summary": "Discovery is reported through Instagram, word of mouth, and walk-by traffic; recurring Instagram DM questions about menu, price, location, and hours show a practical information gap. Google local results and social platforms are the main external discovery surfaces. Price uncertainty is a reported hesitation point.",
+      "findingIds": ["R-003", "R-005", "R-008", "R-009", "R-010", "R-016"]
+    },
+    "existing_visual_identity": {
+      "summary": "No logo, brand guideline, photography, or social profile was supplied. The existing visual identity cannot be audited. Only the desired tone is known: warm, approachable, relaxed, and not luxurious.",
+      "findingIds": ["R-013"]
+    },
+    "market_competitors": {
+      "summary": "Bandung has a large, saturated café market with more than 1,200 coffee shops by the end of 2024. Competition is increasingly based on visual presentation and digital image as well as product. No direct competitor set can be identified without an address or named comparables.",
+      "findingIds": ["R-001", "R-002", "R-014"]
+    },
+    "audience_culture": {
+      "summary": "The audience is students and young professionals, consistent with Bandung reporting on Gen Z café use for hanging out, studying, and working. National data shows high social media and Instagram reach. Bandung-specific demographic and visit data is unavailable.",
+      "findingIds": ["R-003", "R-004", "R-006", "R-007"]
+    }
+  },
+  "findings": [
+    {
+      "id": "R-001",
+      "dimension": "market_competitors",
+      "finding": "Bandung had more than 1,200 coffee shops operating by the end of 2024, according to data from the Bandung Culture and Tourism Office cited by local publication Bandung Bergerak.",
+      "evidence_status": "observed",
+      "source": {
+        "type": "third_party",
+        "reference": "https://bandungbergerak.id/article/detail/1546036591/kabar-dari-redaksi-di-balik-menjamurnya-kafe-di-bandung",
+        "accessedAt": "2026-12-03T20:28:00+07:00",
+        "note": "Bandung Bergerak, 9 June 2026, citing Disbudpar Kota Bandung data. Secondary reporting of an official figure."
+      },
+      "confidence": "medium",
+      "reasoning": "The figure is reported by local journalism citing a government office, but the underlying dataset was not accessed directly. It establishes scale and saturation, not a precise current count.",
+      "design_implication": "A generic 'cozy café' message is unlikely to differentiate. The site needs a clear, evidence-based reason to choose Ruang Rasa and must make practical information easy to find."
+    },
+    {
+      "id": "R-002",
+      "dimension": "market_competitors",
+      "finding": "Competition in Bandung's café market is increasingly shaped by visual presentation, interior design, and digital image, not only by the coffee product.",
+      "evidence_status": "observed",
+      "source": {
+        "type": "third_party",
+        "reference": "https://bandungbergerak.id/article/detail/1546036591/kabar-dari-redaksi-di-balik-menjamurnya-kafe-di-bandung",
+        "accessedAt": "2026-12-03T20:28:00+07:00",
+        "note": "Bandung Bergerak, 9 June 2026."
+      },
+      "confidence": "medium",
+      "reasoning": "The article reports that content creators and social media have shifted competition toward visual strength, space design, and digital image. This is journalistic observation, not a measured market study.",
+      "design_implication": "Photography, atmosphere, and a coherent digital presence matter, but the site must not rely on visuals alone; practical decision information is also required."
+    },
+    {
+      "id": "R-003",
+      "dimension": "audience_culture",
+      "finding": "Bandung media report that Gen Z uses coffee shops as spaces for hanging out, studying, and working from cafés, not only for drinking coffee.",
+      "evidence_status": "observed",
+      "source": {
+        "type": "third_party",
+        "reference": "https://www.detik.com/jabar/kuliner/d-8335306/harmoni-dua-dunia-di-kawan-kopi-ciumbuleuit",
+        "accessedAt": "2026-12-03T20:28:00+07:00",
+        "note": "detikJabar, 1 February 2026, reporting on Kawan Kopi Ciumbuleuit."
+      },
+      "confidence": "medium",
+      "reasoning": "A local news report describes the behaviour and quotes a manager and customers. It is illustrative, not representative of all Bandung cafés.",
+      "design_implication": "The site should support multiple visit intentions: a meal, coffee, gathering, or spending time. It should not frame the café around coffee alone."
+    },
+    {
+      "id": "R-004",
+      "dimension": "audience_culture",
+      "finding": "A Bandung opinion article describes work-from-café users as mainly 18–30 years old, including students and freelancers, and lists stable Wi-Fi, power outlets, comfortable seating, air conditioning, and a quiet atmosphere as ideal café criteria.",
+      "evidence_status": "observed",
+      "source": {
+        "type": "third_party",
+        "reference": "https://ayobandung.id/ayo-netizen/01167704/21112025/bukan-sekedar-gaya-hidup-inilah-alasan-work-from-cafe-wfc-menjadi-penunjang-produktivitas-di-kalangan-muda",
+        "accessedAt": "2026-12-03T20:28:00+07:00",
+        "note": "AyoBandung.id opinion piece by a student, 21 November 2025. Not a research study."
+      },
+      "confidence": "low",
+      "reasoning": "The article is an opinion piece with anecdotal interviews, not representative research. It is consistent with the Detik report and with P1 audience observations, but cannot quantify demand.",
+      "design_implication": "If Wi-Fi, outlets, or work-friendly seating are offered, they could be stated; they must not be claimed until the owner confirms they exist."
+    },
+    {
+      "id": "R-005",
+      "dimension": "customer_experience",
+      "finding": "A Bandung opinion article reports that young people find cafés through social media such as TikTok and Instagram Reels.",
+      "evidence_status": "observed",
+      "source": {
+        "type": "third_party",
+        "reference": "https://ayobandung.id/ayo-netizen/01167704/21112025/bukan-sekedar-gaya-hidup-inilah-alasan-work-from-cafe-wfc-menjadi-penunjang-produktivitas-di-kalangan-muda",
+        "accessedAt": "2026-12-03T20:28:00+07:00",
+        "note": "AyoBandung.id opinion piece, 21 November 2025. Anecdotal."
+      },
+      "confidence": "low",
+      "reasoning": "The claim is anecdotal and comes from an opinion article. It is consistent with the owner's report that Instagram is the main discovery channel, but does not measure channel share.",
+      "design_implication": "Keep Instagram as a key discovery surface and give the website a clear role as the place where interest becomes a visit decision."
+    },
+    {
+      "id": "R-006",
+      "dimension": "audience_culture",
+      "finding": "Meta advertising data reported by DataReportal put Instagram's advertising reach in Indonesia at about 100.9 million users in early 2024, equal to 54.5% of the internet user base.",
+      "evidence_status": "observed",
+      "source": {
+        "type": "third_party",
+        "reference": "https://datareportal.com/reports/digital-2024-indonesia",
+        "accessedAt": "2026-12-03T20:28:00+07:00",
+        "note": "DataReportal, Digital 2024: Indonesia, published 21 February 2024, based on Meta advertising tools."
+      },
+      "confidence": "medium",
+      "reasoning": "The figure is platform ad reach, not monthly active users, and it is national rather than Bandung-specific. It supports Instagram's scale but cannot be used as a local audience estimate.",
+      "design_implication": "Instagram is a credible discovery channel, so the site should link to it and maintain visual consistency, but no performance claim should be based on this figure."
+    },
+    {
+      "id": "R-007",
+      "dimension": "audience_culture",
+      "finding": "Indonesia had about 139.0 million social media users in January 2024, and 75.0% of internet users used at least one social media platform, according to DataReportal.",
+      "evidence_status": "observed",
+      "source": {
+        "type": "third_party",
+        "reference": "https://datareportal.com/reports/digital-2024-indonesia",
+        "accessedAt": "2026-12-03T20:28:00+07:00",
+        "note": "DataReportal, Digital 2024: Indonesia, 21 February 2024."
+      },
+      "confidence": "medium",
+      "reasoning": "National data, not Bandung-specific, and social media user identities may not equal unique people. It still establishes that social platforms are a mainstream discovery context.",
+      "design_implication": "The website should work as a mobile destination reached from social platforms, with fast access to menu, location, and directions."
+    },
+    {
+      "id": "R-008",
+      "dimension": "customer_experience",
+      "finding": "Google states that local results are mainly based on relevance, distance, and prominence, and that complete business information, reviews, and photos can improve local visibility.",
+      "evidence_status": "verified",
+      "source": {
+        "type": "third_party",
+        "reference": "https://support.google.com/business/answer/7091?hl=en",
+        "accessedAt": "2026-12-03T20:28:00+07:00",
+        "note": "Google Business Profile Help, 'Tips to improve your local ranking on Google'."
+      },
+      "confidence": "high",
+      "reasoning": "This is Google's own documentation of how local ranking works. It does not guarantee rankings or reveal algorithm weights.",
+      "design_implication": "A complete, accurate Google Business Profile with hours, photos, and genuine reviews matters for local discovery; the website should link to it and keep its information consistent."
+    },
+    {
+      "id": "R-009",
+      "dimension": "customer_experience",
+      "finding": "Google states that when customers search for a business or place near their location, they find local results on Google Maps and Search, and that businesses with complete and accurate information are more likely to appear.",
+      "evidence_status": "verified",
+      "source": {
+        "type": "third_party",
+        "reference": "https://support.google.com/business/answer/7091?hl=en",
+        "accessedAt": "2026-12-03T20:28:00+07:00",
+        "note": "Google Business Profile Help."
+      },
+      "confidence": "high",
+      "reasoning": "Google's own documentation. It establishes the mechanism, not the volume of local searches for Ruang Rasa.",
+      "design_implication": "Location, hours, and directions should be treated as core content, and the Google Business Profile should be verified and kept current."
+    },
+    {
+      "id": "R-010",
+      "dimension": "customer_experience",
+      "finding": "The owner reports that prospective customers repeatedly ask about menu, price, location, and opening hours through Instagram DM, and wants the website to answer these questions before contact.",
+      "evidence_status": "observed",
+      "source": {
+        "type": "interview",
+        "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#customer-triggers-and-hesitation",
+        "accessedAt": "2026-12-03T20:28:00+07:00",
+        "note": "Owner statement, P1 interview. No DM logs or counts were supplied."
+      },
+      "confidence": "high",
+      "reasoning": "The owner directly described a recurring operational pattern. The frequency is not measured, but the existence of the questions is credible because the owner handles them.",
+      "design_implication": "Menu, prices, location, and hours should be explicit, complete, and easy to find; an FAQ may help, but core answers should not be buried."
+    },
+    {
+      "id": "R-011",
+      "dimension": "products_services",
+      "finding": "Ruang Rasa's menu is known only from owner description: five categories and six focus items, with no menu document, prices, photos, portion details, or sales data supplied.",
+      "evidence_status": "unknown",
+      "source": {
+        "type": "interview",
+        "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#offer",
+        "accessedAt": "2026-12-03T20:28:00+07:00",
+        "note": "Owner description; menu and prices pending verification."
+      },
+      "confidence": "high",
+      "reasoning": "The absence of a menu file and sales data is established. The actual item list, prices, presentation, and popularity are not.",
+      "design_implication": "Menu content cannot be finalised or priced until the owner supplies and verifies the latest menu; do not invent prices or best-seller claims."
+    },
+    {
+      "id": "R-012",
+      "dimension": "physical_environment",
+      "finding": "No photographs, storefront images, map listing, or site visit was available, so the café's interior, layout, lighting, furniture, and physical atmosphere cannot be assessed.",
+      "evidence_status": "unknown",
+      "source": {
+        "type": "unavailable",
+        "reference": "No physical-environment evidence supplied; asset inventory is empty",
+        "accessedAt": "2026-12-03T20:28:00+07:00",
+        "note": "Logo, interior photos, and food photos were promised but not supplied at P0/P1."
+      },
+      "confidence": "high",
+      "reasoning": "The absence of evidence is confirmed by the empty asset inventory. Nothing can be concluded about the premises.",
+      "design_implication": "Art direction and photography planning must wait for actual images or a site visit; do not describe or imply a physical atmosphere that has not been seen."
+    },
+    {
+      "id": "R-013",
+      "dimension": "existing_visual_identity",
+      "finding": "No logo, brand guideline, typography, colour reference, or social profile was supplied, so the existing visual identity cannot be audited.",
+      "evidence_status": "unknown",
+      "source": {
+        "type": "unavailable",
+        "reference": "No visual-identity evidence supplied; logo is a promised PNG",
+        "accessedAt": "2026-12-03T20:28:00+07:00",
+        "note": "Owner reported a PNG logo exists but has not uploaded it."
+      },
+      "confidence": "high",
+      "reasoning": "The asset inventory is empty and no brand files exist in the workspace. The owner's desired tone is known, but current visual cues are not.",
+      "design_implication": "P3/P4 cannot audit or extend the identity until the logo and samples are supplied; avoid assuming colours, fonts, or existing graphic devices."
+    },
+    {
+      "id": "R-014",
+      "dimension": "market_competitors",
+      "finding": "No named competitors, address, Instagram URL, or existing website was supplied, so a direct competitor set and local trade-area analysis cannot be established.",
+      "evidence_status": "unknown",
+      "source": {
+        "type": "interview",
+        "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#positioning",
+        "accessedAt": "2026-12-03T20:28:00+07:00",
+        "note": "Owner could not name competitors; address and Instagram URL also pending."
+      },
+      "confidence": "high",
+      "reasoning": "The owner explicitly said no competitor analysis exists and could not name competitors. Without a location, nearby alternatives cannot be identified reliably.",
+      "design_implication": "Do not imitate or benchmark a guessed competitor set; P3 positioning must stay evidence-based and modest until local research is possible."
+    },
+    {
+      "id": "R-015",
+      "dimension": "customer_experience",
+      "finding": "The owner reports that not knowing the price range is one of the main reasons prospective customers hesitate before visiting.",
+      "evidence_status": "observed",
+      "source": {
+        "type": "interview",
+        "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#customer-triggers-and-hesitation",
+        "accessedAt": "2026-12-03T20:28:00+07:00",
+        "note": "Owner statement; no customer interviews or survey data."
+      },
+      "confidence": "medium",
+      "reasoning": "A direct owner observation, but not independently measured. It is consistent with the reported DM questions about price.",
+      "design_implication": "Show a clear price range or item prices once verified; avoid vague 'affordable' claims without numbers."
+    }
+  ],
+  "unknownInformation": [
+    {
+      "dimension": "physical_environment",
+      "item": "Interior photos, storefront, layout, lighting, furniture, and seating capacity",
+      "impact": "Prevents an evidence-based atmosphere description and art-direction brief."
+    },
+    {
+      "dimension": "products_services",
+      "item": "Verified menu, prices, portion sizes, presentation photos, and sales ranking",
+      "impact": "Blocks a complete Menu page and any best-seller or price claim."
+    },
+    {
+      "dimension": "customer_experience",
+      "item": "Instagram DM volume, website analytics, Google Business Profile insights, and visit counts",
+      "impact": "Prevents measurement of the current funnel or a baseline for success."
+    },
+    {
+      "dimension": "customer_experience",
+      "item": "Exact address, opening hours, delivery coverage, and Google Business Profile status",
+      "impact": "Blocks the Location & Hours page, directions accuracy, and local SEO work."
+    },
+    {
+      "dimension": "existing_visual_identity",
+      "item": "Logo files, brand guidelines, typography, colour usage, and social-media visual consistency",
+      "impact": "Prevents a visual audit and risks misrepresenting the existing brand."
+    },
+    {
+      "dimension": "market_competitors",
+      "item": "Direct competitors, trade area, competitor pricing, and local demand",
+      "impact": "Prevents a defensible local positioning and competitive comparison."
+    },
+    {
+      "dimension": "audience_culture",
+      "item": "Bandung-specific customer demographics, spend, visit frequency, and channel mix",
+      "impact": "Limits audience conclusions to owner observation and national context."
+    },
+    {
+      "dimension": "market_competitors",
+      "item": "Search demand and keyword volume for café-related queries in the trade area",
+      "impact": "Prevents demand sizing and keyword prioritisation."
+    }
+  ],
+  "opportunities": [
+    {
+      "opportunity": "Own the practical local-search moment by verifying and completing the Google Business Profile and keeping it consistent with the website.",
+      "findingIds": ["R-001", "R-008", "R-009"],
+      "designImplication": "Make location, hours, and directions core content and keep name, address, hours, and photos consistent across site and Google."
+    },
+    {
+      "opportunity": "Turn the website into the answer hub for the questions currently arriving by Instagram DM.",
+      "findingIds": ["R-010", "R-015"],
+      "designImplication": "Expose menu, price range, location, and hours directly in page content, not only in a buried FAQ."
+    },
+    {
+      "opportunity": "Use Instagram as the discovery layer and the website as the decision layer.",
+      "findingIds": ["R-005", "R-006", "R-007"],
+      "designImplication": "Provide a clear Instagram link and a mobile-first path from atmosphere and food imagery to directions."
+    },
+    {
+      "opportunity": "Differentiate on the café-plus-meal proposition in a saturated market, without overclaiming superiority.",
+      "findingIds": ["R-001", "R-002", "R-003"],
+      "designImplication": "Lead with the combination of comfortable café atmosphere and a full food menu, using evidence-based wording and owner-verified menu content."
+    },
+    {
+      "opportunity": "Reduce price hesitation with transparent, verified pricing.",
+      "findingIds": ["R-015", "R-011"],
+      "designImplication": "Show actual prices or a clear range once the owner verifies them; do not use unsupported affordability claims."
+    },
+    {
+      "opportunity": "Plan photography and atmosphere content once assets arrive, because visual presentation is part of competition.",
+      "findingIds": ["R-002", "R-012", "R-013"],
+      "designImplication": "Assess the supplied photos before art direction and plan selection or a photo shoot if quality is insufficient."
+    }
+  ],
+  "designConstraints": [
+    {
+      "constraint": "Do not invent or imply the physical atmosphere, interior, or view before seeing evidence.",
+      "findingIds": ["R-012"],
+      "reason": "No photographs or site visit exist; describing the space would be fabrication."
+    },
+    {
+      "constraint": "Do not assume existing colours, typography, logo treatment, or graphic devices.",
+      "findingIds": ["R-013"],
+      "reason": "No visual identity assets were supplied."
+    },
+    {
+      "constraint": "Do not publish menu prices, best-seller rankings, or availability until the owner verifies them.",
+      "findingIds": ["R-011", "R-015"],
+      "reason": "The only menu information is an owner description with no document or sales data."
+    },
+    {
+      "constraint": "Do not imitate a guessed competitor or use competitor-derived visual material.",
+      "findingIds": ["R-014"],
+      "reason": "No direct competitor set or local trade area has been identified."
+    },
+    {
+      "constraint": "Local discovery depends on a verified address, hours, and Google Business Profile, which are currently unknown.",
+      "findingIds": ["R-008", "R-009"],
+      "reason": "Google local ranking and directions content cannot be completed without those facts."
+    },
+    {
+      "constraint": "Avoid generic 'cozy café' differentiation without evidence.",
+      "findingIds": ["R-001", "R-002"],
+      "reason": "The market is crowded and visual/experiential claims are common; generic claims will not distinguish Ruang Rasa."
+    },
+    {
+      "constraint": "Do not fabricate reviews, ratings, or customer counts to improve perceived prominence.",
+      "findingIds": ["R-008"],
+      "reason": "Google prominence includes reviews, but inventing them is prohibited and unethical."
+    }
+  ],
+  "limitations": [
+    "No business address, Instagram URL, existing website, logo, photos, or menu document was available, so no business-specific online or visual audit was possible.",
+    "No direct competitors could be identified; competitor analysis is limited to market-level context.",
+    "No analytics, Search Console, Google Business Profile insights, or sales data were supplied.",
+    "Bandung market evidence relies on secondary sources: local journalism (Bandung Bergerak, detikJabar) and one opinion article (AyoBandung). The underlying government dataset was not accessed.",
+    "DataReportal figures are national, from early 2024, and Instagram/TikTok numbers are advertising reach, not active users.",
+    "Google's local-ranking guidance is global documentation and does not guarantee a local ranking outcome.",
+    "A journal article on Google Maps ratings and café purchase intention was inaccessible due to a CAPTCHA challenge and was not used.",
+    "No search-volume or keyword data was available, so demand cannot be sized."
+  ]
+}

@@ -1,0 +1,495 @@
+{
+  "projectId": "ruang-rasa",
+  "demo": true,
+  "status": "demo",
+  "statusNote": "Tampilan demo dengan konten dan foto contoh. Bukan data resmi Ruang Rasa dan tidak boleh diterbitkan.",
+  "business": {
+    "name": "Ruang Rasa",
+    "type": "Kafe dan casual dining",
+    "area": "Bandung",
+    "proposition": "Makan dan ngopi, satu kunjungan",
+    "address": "Jl. Contoh No. 123, Sukajadi",
+    "addressNote": "Alamat fiktif untuk demo.",
+    "hours": [
+      {
+        "day": "Senin",
+        "open": "09:00",
+        "close": "22:00"
+      },
+      {
+        "day": "Selasa",
+        "open": "09:00",
+        "close": "22:00"
+      },
+      {
+        "day": "Rabu",
+        "open": "09:00",
+        "close": "22:00"
+      },
+      {
+        "day": "Kamis",
+        "open": "09:00",
+        "close": "22:00"
+      },
+      {
+        "day": "Jumat",
+        "open": "09:00",
+        "close": "23:00"
+      },
+      {
+        "day": "Sabtu",
+        "open": "09:00",
+        "close": "23:00"
+      },
+      {
+        "day": "Minggu",
+        "open": "09:00",
+        "close": "22:00"
+      }
+    ],
+    "hoursLastVerified": "2026-12-03",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Bandung",
+    "whatsapp": "620000000000",
+    "instagramUrl": "https://instagram.com/contoh.ruangrasa",
+    "takeaway": true,
+    "delivery": "Area Bandung melalui aplikasi pesan antar (contoh)."
+  },
+  "copy": {
+    "homeLead": "Tempat untuk makan enak dan ngopi tanpa harus pindah meja. Menu harian, kopi rumahan, dan ruang yang cukup lega untuk berlama-lama.",
+    "about": {
+      "intro": "Ruang Rasa adalah kafe dan casual dining di Bandung yang menggabungkan makanan utama, camilan, dan kopi dalam satu kunjungan. Contoh teks ini dipakai untuk memperlihatkan bagaimana halaman akan terasa saat sudah terisi.",
+      "serving": "Kami menyajikan makanan yang mengenyangkan berdampingan dengan kopi yang diracik segar. Menu dibagi menjadi kopi, non-kopi, makanan utama, camilan, dan dessert, sehingga satu meja bisa memesan makan besar sekaligus minumannya.",
+      "occasions": [
+        {
+          "label": "Teman",
+          "text": "Ngobrol santai dan berbagi camilan."
+        },
+        {
+          "label": "Jeda kerja",
+          "text": "Makan siang cepat atau kopi sore."
+        },
+        {
+          "label": "Akhir pekan keluarga",
+          "text": "Meja yang lega untuk makan bersama."
+        }
+      ],
+      "introPhoto": {
+        "file": "assets/demo-interior.jpg",
+        "alt": "Interior kafe dengan meja panjang dan cahaya alami",
+        "caption": "Ruang makan yang lega untuk berlama-lama."
+      },
+      "servingPhoto": {
+        "file": "assets/demo-coffee-hands.jpg",
+        "alt": "Dua cangkir kopi dengan latte art diangkat bersama",
+        "caption": "Kopi dan makanan disajikan dalam satu meja."
+      }
+    },
+    "heroPhoto": {
+      "file": "assets/demo-window-table.jpg",
+      "alt": "Meja kayu di dekat jendela dengan tanaman dan peralatan kopi",
+      "caption": "Meja dekat jendela untuk ngopi sore."
+    },
+    "homeGallery": [
+      "assets/demo-window-table.jpg",
+      "assets/demo-dining-room.jpg",
+      "assets/demo-coffee-hands.jpg"
+    ],
+    "categoriesLead": "Dari kopi pagi sampai dessert penutup, satu dapur menyiapkan makanan besar dan minumannya sekaligus.",
+    "pairingLead": "Tiga cara paling mudah mencoba menu: satu hidangan, satu minuman, dan satu meja yang sama.",
+    "galleryLead": "Suasana ruang makan, hidangan, dan kopi yang disajikan setiap hari.",
+    "locationLead": "Ruang Rasa berada di Sukajadi, Bandung. Halaman ini merangkum alamat, jam buka, dan cara menuju ke sini.",
+    "locationPhoto": {
+      "file": "assets/demo-dining-room.jpg",
+      "alt": "Ruang makan kafe dengan meja panjang dan area bar",
+      "caption": "Ruang makan utama."
+    },
+    "contactLead": "Untuk pertanyaan menu, ketersediaan meja, atau pesanan, hubungi kami lewat WhatsApp atau Instagram.",
+    "contactPhoto": {
+      "file": "assets/demo-window-table.jpg",
+      "alt": "Meja kayu di dekat jendela dengan tanaman",
+      "caption": "Meja dekat jendela."
+    }
+  },
+  "menu": {
+    "intro": "Menu contoh dengan nama hidangan, deskripsi singkat, dan harga. Susunannya memperlihatkan bagaimana halaman akan terbaca saat menu resmi tersedia.",
+    "priceNote": "Harga contoh dalam Rupiah, belum termasuk pajak. Seluruh item adalah contoh pratinjau.",
+    "lastUpdated": "2026-12-03",
+    "sections": [
+      {
+        "id": "drinks",
+        "heading": "Kopi dan Non-Kopi",
+        "intro": null,
+        "groups": [
+          {
+            "id": "kopi",
+            "name": "Kopi",
+            "items": [
+              {
+                "name": "Espresso",
+                "description": "Dua shot espresso, pekat dan pendek.",
+                "price": 22000,
+                "signature": false,
+                "image": "assets/demo-espresso.jpg",
+                "imageAlt": "Secangkir espresso pekat di atas meja gelap"
+              },
+              {
+                "name": "Americano",
+                "description": "Espresso dengan air panas atau es.",
+                "price": 25000,
+                "signature": false,
+                "image": "assets/demo-americano.jpg",
+                "imageAlt": "Gelas kopi hitam dengan bayangan di atas meja terang"
+              },
+              {
+                "name": "Café Latte",
+                "description": "Espresso dan susu segar dengan lapisan crema.",
+                "price": 30000,
+                "signature": true,
+                "image": "assets/demo-latte.jpg",
+                "imageAlt": "Secangkir latte dengan latte art di atas meja"
+              },
+              {
+                "name": "Cappuccino",
+                "description": "Espresso, susu, dan busa tebal.",
+                "price": 30000,
+                "signature": false,
+                "image": "assets/demo-cappuccino.jpg",
+                "imageAlt": "Cappuccino dengan latte art di atas cangkir putih"
+              },
+              {
+                "name": "Iced Aren Latte",
+                "description": "Latte dingin dengan gula aren dan es batu.",
+                "price": 34000,
+                "signature": true,
+                "image": "assets/demo-iced-coffee.jpg",
+                "imageAlt": "Gelas kopi dingin dengan es batu"
+              }
+            ]
+          },
+          {
+            "id": "non-kopi",
+            "name": "Non-Kopi",
+            "items": [
+              {
+                "name": "Chocolate",
+                "description": "Cokelat panas atau dingin dengan susu.",
+                "price": 30000,
+                "signature": false,
+                "image": "assets/demo-chocolate.jpg",
+                "imageAlt": "Cokelat panas dituang ke dalam cangkir"
+              },
+              {
+                "name": "Matcha Latte",
+                "description": "Matcha upacara dengan susu segar.",
+                "price": 33000,
+                "signature": false,
+                "image": "assets/demo-matcha.jpg",
+                "imageAlt": "Secangkir matcha latte hijau dengan latte art"
+              },
+              {
+                "name": "Lemon Tea",
+                "description": "Teh hitam dengan lemon segar, disajikan dingin.",
+                "price": 26000,
+                "signature": false,
+                "image": "assets/demo-lemon-tea.jpg",
+                "imageAlt": "Gelas teh lemon dingin dengan irisan jeruk nipis"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mains",
+        "heading": "Makanan Utama",
+        "intro": null,
+        "groups": [
+          {
+            "id": "makanan-utama",
+            "name": null,
+            "items": [
+              {
+                "name": "Rice Bowl Ayam Sambal Matah",
+                "description": "Nasi, ayam panggang, sambal matah, dan telur.",
+                "price": 48000,
+                "signature": true,
+                "image": "assets/demo-rice-bowl.jpg",
+                "imageAlt": "Semangkuk nasi dengan ayam, sayur, dan irisan lemon"
+              },
+              {
+                "name": "Rice Bowl Sayur Telur",
+                "description": "Nasi, telur, sayuran panggang, dan saus wijen.",
+                "price": 52000,
+                "signature": false,
+                "image": "assets/demo-beef-bowl.jpg",
+                "imageAlt": "Semangkuk nasi dengan telur, sayuran, dan saus"
+              },
+              {
+                "name": "Spaghetti Mushroom Cream",
+                "description": "Spaghetti dengan jamur, saus krim, dan keju parut.",
+                "price": 45000,
+                "signature": false,
+                "image": "assets/demo-pasta.jpg",
+                "imageAlt": "Sepiring spaghetti dengan jamur dan saus krim"
+              },
+              {
+                "name": "Fettuccine Carbonara",
+                "description": "Fettuccine dengan saus krim, beef asap, dan keju.",
+                "price": 50000,
+                "signature": false,
+                "image": "assets/demo-carbonara.jpg",
+                "imageAlt": "Sepiring pasta dengan saus krim dan beef asap"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "snacks",
+        "heading": "Camilan dan Pembuka",
+        "intro": null,
+        "groups": [
+          {
+            "id": "camilan",
+            "name": null,
+            "items": [
+              {
+                "name": "French Fries",
+                "description": "Kentang goreng dengan parutan keju dan parsley.",
+                "price": 28000,
+                "signature": false,
+                "image": "assets/demo-fries.jpg",
+                "imageAlt": "Keranjang kentang goreng dengan parutan keju"
+              },
+              {
+                "name": "Chicken Wings",
+                "description": "Sayap ayam panggang dengan saus madu pedas.",
+                "price": 42000,
+                "signature": false,
+                "image": "assets/demo-wings.jpg",
+                "imageAlt": "Sayap ayam panggang dengan saus di atas piring"
+              },
+              {
+                "name": "Sharing Fries",
+                "description": "Kentang goreng porsi besar dengan saus untuk dibagi.",
+                "price": 75000,
+                "signature": true,
+                "image": "assets/demo-platter.jpg",
+                "imageAlt": "Sepiring kentang goreng untuk dibagi"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dessert",
+        "heading": "Dessert",
+        "intro": null,
+        "groups": [
+          {
+            "id": "dessert",
+            "name": null,
+            "items": [
+              {
+                "name": "Cheesecake",
+                "description": "Cheesecake panggang dengan saus berry.",
+                "price": 38000,
+                "signature": false,
+                "image": "assets/demo-dessert.jpg",
+                "imageAlt": "Sepotong cheesecake dengan saus berry di atas piring"
+              },
+              {
+                "name": "Tiramisu",
+                "description": "Lapisan kopi, mascarpone, dan bubuk kakao.",
+                "price": 40000,
+                "signature": false,
+                "image": "assets/demo-tiramisu.jpg",
+                "imageAlt": "Sepotong tiramisu dengan bubuk kakao"
+              },
+              {
+                "name": "Butter Croissant",
+                "description": "Croissant mentega, dipanggang ulang sebelum disajikan.",
+                "price": 28000,
+                "signature": false,
+                "image": "assets/demo-croissant.jpg",
+                "imageAlt": "Croissant mentega di atas meja"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "pairings": [
+    {
+      "food": "Rice Bowl Ayam Sambal Matah",
+      "drink": "Iced Aren Latte",
+      "caption": "Pedas segar dari sambal matah bertemu manisnya gula aren.",
+      "photo": "assets/demo-rice-bowl.jpg",
+      "alt": "Semangkuk nasi dengan ayam, sayur, dan irisan lemon"
+    },
+    {
+      "food": "Spaghetti Mushroom Cream",
+      "drink": "Café Latte",
+      "caption": "Pasta ringan dengan kopi susu yang menenangkan.",
+      "photo": "assets/demo-pasta.jpg",
+      "alt": "Sepiring pasta dengan saus tomat dan daun basil"
+    },
+    {
+      "food": "Cheesecake",
+      "drink": "Americano",
+      "caption": "Dessert lembut dengan kopi hitam yang tegas.",
+      "photo": "assets/demo-dessert.jpg",
+      "alt": "Sepotong cheesecake dengan tekstur panggang di atas piring"
+    }
+  ],
+  "photos": [
+    {
+      "file": "assets/demo-interior.jpg",
+      "subject": "Interior kafe",
+      "caption": "Meja panjang dan cahaya alami di ruang makan.",
+      "alt": "Interior kafe dengan meja kayu dan jendela besar",
+      "rights": "Unsplash (demo)",
+      "ratio": "wide"
+    },
+    {
+      "file": "assets/demo-latte.jpg",
+      "subject": "Café Latte",
+      "caption": "Café Latte dengan latte art sederhana.",
+      "alt": "Secangkir kopi latte dengan latte art di atas meja",
+      "rights": "Unsplash (demo)",
+      "ratio": "square"
+    },
+    {
+      "file": "assets/demo-rice-bowl.jpg",
+      "subject": "Rice bowl",
+      "caption": "Rice bowl ayam dengan sayur segar.",
+      "alt": "Semangkuk nasi dengan ayam, sayur, dan irisan lemon",
+      "rights": "Unsplash (demo)",
+      "ratio": "portrait"
+    },
+    {
+      "file": "assets/demo-matcha.jpg",
+      "subject": "Matcha Latte",
+      "caption": "Matcha Latte dengan busa susu.",
+      "alt": "Secangkir matcha latte hijau dengan latte art",
+      "rights": "Unsplash (demo)",
+      "ratio": "landscape"
+    },
+    {
+      "file": "assets/demo-pasta.jpg",
+      "subject": "Pasta",
+      "caption": "Spaghetti dengan jamur dan saus krim.",
+      "alt": "Sepiring spaghetti dengan jamur dan saus krim",
+      "rights": "Unsplash (demo)",
+      "ratio": "tall"
+    },
+    {
+      "file": "assets/demo-fries.jpg",
+      "subject": "French fries",
+      "caption": "Kentang goreng dengan keju parut.",
+      "alt": "Keranjang kentang goreng dengan parutan keju",
+      "rights": "Unsplash (demo)",
+      "ratio": "square"
+    },
+    {
+      "file": "assets/demo-croissant.jpg",
+      "subject": "Croissant",
+      "caption": "Croissant mentega untuk teman kopi.",
+      "alt": "Croissant mentega di atas meja",
+      "rights": "Unsplash (demo)",
+      "ratio": "portrait"
+    },
+    {
+      "file": "assets/demo-dessert.jpg",
+      "subject": "Cheesecake",
+      "caption": "Cheesecake dengan saus berry.",
+      "alt": "Sepotong cheesecake dengan saus berry di atas piring",
+      "rights": "Unsplash (demo)",
+      "ratio": "tall"
+    },
+    {
+      "file": "assets/demo-iced-coffee.jpg",
+      "subject": "Iced coffee",
+      "caption": "Kopi dingin untuk sore hari.",
+      "alt": "Gelas kopi dingin dengan es batu",
+      "rights": "Unsplash (demo)",
+      "ratio": "landscape"
+    },
+    {
+      "file": "assets/demo-window-table.jpg",
+      "subject": "Meja jendela",
+      "caption": "Sudut tenang di dekat jendela.",
+      "alt": "Meja kayu di dekat jendela dengan tanaman",
+      "rights": "Unsplash (demo)",
+      "ratio": "portrait"
+    },
+    {
+      "file": "assets/demo-dining-room.jpg",
+      "subject": "Ruang makan",
+      "caption": "Ruang makan dengan meja panjang dan bar kopi.",
+      "alt": "Ruang kafe dengan meja panjang dan area bar",
+      "rights": "Unsplash (demo)",
+      "ratio": "wide"
+    },
+    {
+      "file": "assets/demo-coffee-hands.jpg",
+      "subject": "Kopi bersama",
+      "caption": "Dua cangkir kopi untuk dua orang.",
+      "alt": "Dua cangkir kopi dengan latte art diangkat bersama",
+      "rights": "Unsplash (demo)",
+      "ratio": "square"
+    },
+    {
+      "file": "assets/demo-pour-over.jpg",
+      "subject": "Pour over",
+      "caption": "Kopi diseduh manual di bar.",
+      "alt": "Alat pour over dan cangkir kopi di bar kafe",
+      "rights": "Unsplash (demo)",
+      "ratio": "landscape"
+    }
+  ],
+  "pages": [
+    {
+      "id": "P-01",
+      "path": "index.html",
+      "navLabel": "Beranda",
+      "title": "Ruang Rasa — Kafe dan casual dining di Bandung",
+      "description": "Ruang Rasa, kafe dan casual dining di Bandung. Contoh tampilan dengan menu, lokasi, dan jam buka."
+    },
+    {
+      "id": "P-02",
+      "path": "menu.html",
+      "navLabel": "Menu",
+      "title": "Menu — Ruang Rasa",
+      "description": "Contoh menu Ruang Rasa: kopi, non-kopi, makanan utama, camilan, dan dessert."
+    },
+    {
+      "id": "P-03",
+      "path": "tentang-kami.html",
+      "navLabel": "Tentang Kami",
+      "title": "Tentang Kami — Ruang Rasa",
+      "description": "Contoh halaman tentang Ruang Rasa, kafe dan casual dining di Bandung."
+    },
+    {
+      "id": "P-04",
+      "path": "galeri.html",
+      "navLabel": "Galeri",
+      "title": "Galeri — Ruang Rasa",
+      "description": "Contoh galeri foto makanan, minuman, dan ruang Ruang Rasa."
+    },
+    {
+      "id": "P-05",
+      "path": "lokasi.html",
+      "navLabel": "Lokasi",
+      "title": "Lokasi dan Jam Buka — Ruang Rasa",
+      "description": "Contoh alamat, jam buka, dan petunjuk arah menuju Ruang Rasa."
+    },
+    {
+      "id": "P-06",
+      "path": "kontak.html",
+      "navLabel": "Kontak",
+      "title": "Kontak — Ruang Rasa",
+      "description": "Contoh halaman kontak Ruang Rasa melalui WhatsApp atau Instagram."
+    }
+  ]
+}

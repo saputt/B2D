@@ -1,0 +1,272 @@
+{
+  "schemaVersion": "1.0.0",
+  "stage": "P7",
+  "version": 1,
+  "status": "blocked",
+  "revisionOf": null,
+  "inputs": [
+    {
+      "path": "project.json",
+      "kind": "project_manifest",
+      "note": "P6 approved 2026-12-03T21:17:00+07:00; P7 current."
+    },
+    {
+      "path": "internal/stages/P6-design-system/v1/gate.json",
+      "kind": "approval",
+      "note": "Approved P6 gate with carried-forward content, logo and operational blockers."
+    },
+    {
+      "path": "internal/stages/P5-ux-ia/v1/gate.json",
+      "kind": "approval",
+      "note": "Approved P5 gate; six pages, section order S-01–S-24, journeys and content requirements."
+    },
+    {
+      "path": "experience/sitemap.json",
+      "kind": "stage_output",
+      "note": "Page IDs P-01–P-06 and routes used by the build."
+    },
+    {
+      "path": "experience/page-structure.json",
+      "kind": "stage_output",
+      "note": "Section order and headings rendered on each page."
+    },
+    {
+      "path": "experience/content-requirements.json",
+      "kind": "stage_output",
+      "note": "Content types, owners and gaps reflected in content-migration.md."
+    },
+    {
+      "path": "design/design-tokens.json",
+      "kind": "stage_output",
+      "note": "Token values implemented in src/tokens.css."
+    },
+    {
+      "path": "design/typography.json",
+      "kind": "stage_output",
+      "note": "Fraunces and IBM Plex Sans scale implemented in styles.css."
+    },
+    {
+      "path": "design/color-palette.json",
+      "kind": "stage_output",
+      "note": "Semantic palette and contrast checks implemented without substitution."
+    },
+    {
+      "path": "design/layout-spec.json",
+      "kind": "stage_output",
+      "note": "Container, spacing and breakpoints implemented in styles.css."
+    },
+    {
+      "path": "design/components.json",
+      "kind": "stage_output",
+      "note": "Fifteen components implemented, including header, actions, menu rows, hours, gallery and footer."
+    },
+    {
+      "path": "design/interaction-spec.json",
+      "kind": "stage_output",
+      "note": "Focus, hover, reduced-motion and mobile-panel behaviour implemented and tested."
+    },
+    {
+      "path": "design/art-direction.json",
+      "kind": "stage_output",
+      "note": "C-01 Meja Panjang composition and pairing rule carried into the rendered pages."
+    },
+    {
+      "path": "deliverables/design-system/tokens.css",
+      "kind": "stage_output",
+      "note": "Released tokens copied into the site source."
+    },
+    {
+      "path": "deliverables/website/content/site.json",
+      "kind": "client_input",
+      "note": "Content model with all unverified business fields explicitly null."
+    },
+    {
+      "path": "inputs/asset-inventory.json",
+      "kind": "client_input",
+      "note": "Empty; no logo, photography or supplied files exist."
+    },
+    {
+      "path": "/home/sauki/Developer/business-to-design/PIPELINE_CONTRACT.md",
+      "kind": "other",
+      "note": "Authoritative stage contract, section P7."
+    }
+  ],
+  "outputs": [
+    {
+      "path": "internal/stages/P7-build-qa/v1/build-plan.md",
+      "audience": "internal",
+      "note": "Stack, environments, deployment, accessibility and performance approach."
+    },
+    {
+      "path": "internal/stages/P7-build-qa/v1/content-migration.md",
+      "audience": "internal",
+      "note": "Approved content migrated, missing fields, owners and placeholder handling."
+    },
+    {
+      "path": "internal/stages/P7-build-qa/v1/qa-report.md",
+      "audience": "internal",
+      "note": "Checks, five fixed defects, screenshots, limitations and not-ready verdict."
+    },
+    {
+      "path": "internal/stages/P7-build-qa/v1/launch-checklist.md",
+      "audience": "internal",
+      "note": "Content, hosting, DNS, analytics, consent, backup and rollback checklist; nothing performed."
+    },
+    {
+      "path": "internal/stages/P7-build-qa/v1/handoff.md",
+      "audience": "internal",
+      "note": "Access transfer, support boundaries and maintenance recommendation."
+    },
+    {
+      "path": "internal/stages/P7-build-qa/v1/screenshots/",
+      "audience": "internal",
+      "note": "Eighteen page captures at 390, 768 and 1440 plus the mobile-panel state."
+    },
+    {
+      "path": "internal/stages/P7-build-qa/v1/gate.json",
+      "audience": "internal",
+      "note": "This gate record."
+    },
+    {
+      "path": "delivery/qa-report.json",
+      "audience": "internal",
+      "note": "Schema-valid QA record with viewports, tests, accessibility, defects, performance, screenshots and not_ready verdict."
+    },
+    {
+      "path": "delivery/qa-report.md",
+      "audience": "internal",
+      "note": "Readable QA report with fixed defects and remaining issues."
+    },
+    {
+      "path": "delivery/handover-report.md",
+      "audience": "internal",
+      "note": "Website overview, stack, assets, deployment, limitations and maintenance."
+    },
+    {
+      "path": "deliverables/website/",
+      "audience": "deliverable",
+      "note": "Static website source, content model and generated public output. Not released: preview only."
+    },
+    {
+      "path": "deliverables/website/README.md",
+      "audience": "deliverable",
+      "note": "Build, preview, deployment and content-editing instructions."
+    },
+    {
+      "path": "deliverables/website/content/README.md",
+      "audience": "deliverable",
+      "note": "Owner-facing guide to editing site.json and the menu."
+    }
+  ],
+  "validation": {
+    "passed": false,
+    "validatedAt": "2026-12-03T21:45:00+07:00",
+    "validatedBy": "B2D agent via scripts/validate.mjs, headless Chrome rendering, DevTools Protocol checks and manual screenshot inspection",
+    "checks": [
+      {
+        "id": "inputs-present",
+        "status": "pass",
+        "notes": "Approved P6 gate and all P5/P6 design inputs exist. Client content and assets are absent and are recorded as blockers."
+      },
+      {
+        "id": "outputs-exist",
+        "status": "pass",
+        "notes": "All five stage documents, the gate, delivery reports and the website source/output exist."
+      },
+      {
+        "id": "audience-placement",
+        "status": "pass",
+        "notes": "Stage evidence is internal; only the website build and owner content guide are in deliverables; no internal notes or credentials are in public/."
+      },
+      {
+        "id": "evidence-recorded",
+        "status": "pass",
+        "notes": "Eighteen inspected screenshots and one panel state are referenced by existing paths; QA defects and remaining issues are recorded."
+      },
+      {
+        "id": "no-invented-claims",
+        "status": "pass",
+        "notes": "No price, address, hour, menu item, phone number, social URL, history, rating or testimonial was created. Missing facts render as notices and disabled actions."
+      },
+      {
+        "id": "responsive-check",
+        "status": "pass",
+        "notes": "No horizontal overflow at 390, 768 or 1440; layouts inspected at all three widths."
+      },
+      {
+        "id": "keyboard-check",
+        "status": "pass",
+        "notes": "Mobile panel opens to the first nav link, traps focus, closes on Escape, restores focus and unlocks scroll."
+      },
+      {
+        "id": "reduced-motion-check",
+        "status": "pass",
+        "notes": "Computed animation and transition durations resolve to 0.01ms under prefers-reduced-motion: reduce."
+      },
+      {
+        "id": "metadata-indexing-check",
+        "status": "pass",
+        "notes": "Language, unique titles/descriptions, noindex/nofollow and disallow-all robots.txt verified."
+      },
+      {
+        "id": "visual-qa",
+        "status": "pass",
+        "notes": "Five defects found and fixed (one major, four minor); no open critical or major visual defect remains."
+      },
+      {
+        "id": "content-complete",
+        "status": "fail",
+        "notes": "Address, hours, menu items, prices, contacts, map link and final page copy are missing or unapproved."
+      },
+      {
+        "id": "assets-present",
+        "status": "fail",
+        "notes": "Photography, logo decision and rights confirmation are missing."
+      },
+      {
+        "id": "performance-measured",
+        "status": "fail",
+        "notes": "First-view size and request count measured; LCP and field performance were not measured against an agreed target."
+      },
+      {
+        "id": "launch-access",
+        "status": "fail",
+        "notes": "No hosting, domain, DNS, TLS, analytics, consent, map key or Google Business Profile access exists."
+      },
+      {
+        "id": "client-acceptance",
+        "status": "fail",
+        "notes": "No client acceptance and no human approval of this gate; the P7 output is a blocked preview."
+      },
+      {
+        "id": "validator-pass",
+        "status": "pass",
+        "notes": "scripts/validate.mjs returns PASS KOPI with this gate present and project.json pointing at P7 v1."
+      },
+      {
+        "id": "stage-checklist",
+        "status": "fail",
+        "notes": "Build and visual QA are complete for a preview, but launch readiness fails because required content, assets and access are missing."
+      }
+    ]
+  },
+  "approval": {
+    "required": true,
+    "approvedBy": null,
+    "approvedAt": null,
+    "notes": null
+  },
+  "openIssues": [
+    "Blocking: verified address, opening hours, menu items with prices, WhatsApp number, Instagram URL, Google Maps place link and Google Business Profile access are all missing.",
+    "Blocking: final Bahasa Indonesia page copy is not written or approved; the site currently renders approved headings plus “belum dikonfirmasi” notices.",
+    "Blocking: no photography with confirmed usage rights; Home pairings and Gallery cannot be produced.",
+    "Blocking: hosting, domain, DNS, TLS, analytics and consent decisions are unmade; no production environment exists.",
+    "Blocking: no human approval of this P7 version and no client acceptance of the site.",
+    "Logo keep-or-replace decision remains unresolved; only the provisional text wordmark is implemented.",
+    "Menu presentation (full list versus dense board) and menu update mechanism remain client decisions.",
+    "Runtime testing is limited to headless Chrome; 200% zoom, screen-reader behaviour, real mobile devices and non-Chrome browsers are untested.",
+    "Performance targets are not agreed and LCP has not been measured.",
+    "Any cookie-based analytics would require a privacy page and consent treatment as a change request."
+  ],
+  "nextStage": null
+}

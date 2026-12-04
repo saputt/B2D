@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa-sim-05",
+  "updatedAt": "2026-12-03T16:07:17.353Z",
+  "assets": [
+    {
+      "id": "A-001",
+      "originalFilename": "logo.png",
+      "storedPath": "inputs/assets/A-001-logo.png",
+      "mediaType": "image/png",
+      "category": "logo",
+      "description": "Primary logo with the café wordmark",
+      "inspected": true,
+      "inspectionMethod": "image",
+      "inspectionNotes": null,
+      "byteSize": 78,
+      "sha256": "26e5c4924fdb7e6170622d98b75b3d792e1fd0819bad51b5bae7a030af3b5b55",
+      "source": {
+        "type": "client_upload",
+        "reference": "/tmp/b2d-cafe-arft8y/sources/logo.png",
+        "capturedAt": "2026-12-03T16:07:17.138Z"
+      },
+      "recordedAt": "2026-12-03T16:07:17.138Z"
+    },
+    {
+      "id": "A-002",
+      "originalFilename": "interior-1.png",
+      "storedPath": "inputs/assets/A-002-interior-1.png",
+      "mediaType": "image/png",
+      "category": "business_photo",
+      "description": "Plant-filled seating area with long tables",
+      "inspected": true,
+      "inspectionMethod": "image",
+      "inspectionNotes": null,
+      "byteSize": 84,
+      "sha256": "4afbeb5981ecdedf40b799cfd4efe327b783c9df0da24198b4ab410d4c5acd92",
+      "source": {
+        "type": "client_upload",
+        "reference": "/tmp/b2d-cafe-arft8y/sources/interior-1.png",
+        "capturedAt": "2026-12-03T16:07:17.247Z"
+      },
+      "recordedAt": "2026-12-03T16:07:17.247Z"
+    },
+    {
+      "id": "A-003",
+      "originalFilename": "menu.md",
+      "storedPath": "inputs/assets/A-003-menu.md",
+      "mediaType": "text/markdown",
+      "category": "menu",
+      "description": "Current drinks and pastry list",
+      "inspected": true,
+      "inspectionMethod": "text",
+      "inspectionNotes": null,
+      "byteSize": 42,
+      "sha256": "c1fa3019dbfba1ec946a972cb118617060f9134f47e120469aafb343c01f81b8",
+      "source": {
+        "type": "client_upload",
+        "reference": "/tmp/b2d-cafe-arft8y/sources/menu.md",
+        "capturedAt": "2026-12-03T16:07:17.353Z"
+      },
+      "recordedAt": "2026-12-03T16:07:17.353Z"
+    }
+  ]
+}

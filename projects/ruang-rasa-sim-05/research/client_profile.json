@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa-sim-05",
+  "collectedAt": "2026-12-03T16:07:16.844Z",
+  "updatedAt": "2026-12-03T16:07:16.844Z",
+  "businessName": "Ruang Rasa",
+  "businessCategory": "Café",
+  "businessLocation": "Location pending confirmation",
+  "websiteGoal": "Bring more students and young professionals in for dine-in afternoons",
+  "requestedScope": "Five-page site: home, menu, story, location, contact",
+  "primaryContact": "Ayu (owner)",
+  "decisionMaker": "Ayu (owner)",
+  "existingWebsite": null,
+  "socialMedia": [
+    {
+      "platform": "Instagram",
+      "url": "https://instagram.com/ruangrasa",
+      "handle": "@ruangrasa"
+    }
+  ],
+  "existingAssetsSummary": "logo: Primary logo with the café wordmark; business_photo: Plant-filled seating area with long tables; menu: Current drinks and pastry list",
+  "deadline": null,
+  "budget": null,
+  "preferredChannel": null,
+  "additionalNotes": null,
+  "unknowns": [
+    "opening hours",
+    "exact budget"
+  ],
+  "assumptions": [
+    "Most weekday customers arrive between 09:00 and 15:00"
+  ]
+}

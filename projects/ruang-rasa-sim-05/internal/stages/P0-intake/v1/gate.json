@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0.0",
+  "stage": "P0",
+  "version": 1,
+  "revisionOf": null,
+  "status": "approved",
+  "inputs": [
+    {
+      "path": "project.json",
+      "kind": "project_manifest"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "research/client_profile.json",
+      "audience": "internal"
+    },
+    {
+      "path": "inputs/client-brief.md",
+      "audience": "internal"
+    },
+    {
+      "path": "inputs/asset-inventory.json",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P0-intake/v1/intake.md",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P0-intake/v1/engagement.md",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P0-intake/v1/open-questions.md",
+      "audience": "internal"
+    },
+    {
+      "path": "client/brief/intake-confirmation.md",
+      "audience": "client"
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "validatedAt": "2026-12-03T16:07:16.844Z",
+    "validatedBy": "scenario test fixture",
+    "checks": [
+      {
+        "id": "schema",
+        "status": "pass"
+      },
+      {
+        "id": "required-fields",
+        "status": "pass"
+      },
+      {
+        "id": "asset-provenance",
+        "status": "pass"
+      },
+      {
+        "id": "no-design-solutions",
+        "status": "pass"
+      }
+    ]
+  },
+  "approval": {
+    "required": true,
+    "approvedBy": "Synthetic test approver",
+    "approvedAt": "2026-12-03T16:07:16.844Z",
+    "notes": "Test fixture only; not a real client approval."
+  },
+  "openIssues": [
+    "opening hours",
+    "exact budget"
+  ],
+  "nextStage": "P1"
+}

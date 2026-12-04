@@ -1,0 +1,142 @@
+{
+  "schemaVersion": "1.0.0",
+  "stage": "P6",
+  "version": 1,
+  "revisionOf": null,
+  "status": "approved",
+  "inputs": [
+    {
+      "path": "project.json",
+      "kind": "project_manifest"
+    },
+    {
+      "path": "internal/stages/P4-art-direction/v1/gate.json",
+      "kind": "approval"
+    },
+    {
+      "path": "internal/stages/P5-ux-ia/v1/gate.json",
+      "kind": "approval"
+    },
+    {
+      "path": "design/art-direction.json",
+      "kind": "research_source"
+    },
+    {
+      "path": "experience/sitemap.json",
+      "kind": "research_source"
+    },
+    {
+      "path": "experience/page-structure.json",
+      "kind": "research_source"
+    },
+    {
+      "path": "experience/content-requirements.json",
+      "kind": "research_source"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "design/design-tokens.json",
+      "audience": "internal"
+    },
+    {
+      "path": "design/typography.json",
+      "audience": "internal"
+    },
+    {
+      "path": "design/color-palette.json",
+      "audience": "internal"
+    },
+    {
+      "path": "design/layout-spec.json",
+      "audience": "internal"
+    },
+    {
+      "path": "design/components.json",
+      "audience": "internal"
+    },
+    {
+      "path": "design/interaction-spec.json",
+      "audience": "internal"
+    },
+    {
+      "path": "design/asset-direction.md",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P6-design-system/v1/tokens.json",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P6-design-system/v1/components.md",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P6-design-system/v1/accessibility.md",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P6-design-system/v1/usage.md",
+      "audience": "internal"
+    },
+    {
+      "path": "client/reviews/design-system-review.md",
+      "audience": "client"
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "validatedAt": "2026-12-03T16:07:16.844Z",
+    "validatedBy": "scenario test fixture",
+    "checks": [
+      {
+        "id": "schema",
+        "status": "pass"
+      },
+      {
+        "id": "traces-to-selected-concept",
+        "status": "pass"
+      },
+      {
+        "id": "typography-scale-and-responsive-defined",
+        "status": "pass"
+      },
+      {
+        "id": "colour-roles-and-contrast-verified",
+        "status": "pass"
+      },
+      {
+        "id": "layout-and-breakpoints-defined",
+        "status": "pass"
+      },
+      {
+        "id": "components-match-approved-pages",
+        "status": "pass"
+      },
+      {
+        "id": "interaction-states-and-accessibility-defined",
+        "status": "pass"
+      },
+      {
+        "id": "asset-direction-covers-required-images",
+        "status": "pass"
+      },
+      {
+        "id": "no-website-implementation",
+        "status": "pass"
+      }
+    ]
+  },
+  "approval": {
+    "required": true,
+    "approvedBy": "Synthetic test approver",
+    "approvedAt": "2026-12-03T16:07:16.844Z",
+    "notes": "Test fixture only; not a real client approval."
+  },
+  "openIssues": [
+    "Photography for A-01, A-02, and A-03 must be supplied or commissioned.",
+    "Fonts are planned and must be licensed and self-hosted.",
+    "Technical feasibility needs confirmation from the P7 stack."
+  ],
+  "nextStage": "P7"
+}

@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa",
+  "createdAt": "2026-12-03T20:37:00+07:00",
+  "brandEssence": {
+    "statement": "Satu tempat untuk makan dan ngopi dalam satu kunjungan — tanpa perlu pindah, tanpa perlu menebak.",
+    "evidenceStatus": "inferred",
+    "findingIds": ["R-001", "R-003", "R-010", "R-015"],
+    "reasoning": "The first half comes from the client's described offer: a full food menu alongside coffee, in a market where cafés compete on atmosphere and image rather than food range (R-001). R-003 shows the audience already uses cafés for eating, gathering, and spending time, so the meal-plus-coffee occasion is plausible. The second half comes from the strongest business-specific evidence: repeated Instagram DM questions about menu, price, location, and hours (R-010), and price uncertainty as a reported hesitation (R-015). It is an interpretation, not a measured customer belief."
+  },
+  "personality": {
+    "dominant": [
+      {
+        "attribute": "Ramah dan menerima",
+        "evidenceStatus": "inferred",
+        "findingIds": ["R-003"],
+        "reasoning": "The audience profile spans students, young workers, friend groups, couples, and weekend families (owner observation recorded in P1). A broad, mixed audience implies a host-like, non-exclusive manner rather than a specialist or premium posture. The attribute is a proposal, not a measured perception."
+      },
+      {
+        "attribute": "Terbuka dan apa adanya",
+        "evidenceStatus": "inferred",
+        "findingIds": ["R-010", "R-015"],
+        "reasoning": "People keep asking the same practical questions because the answers are not visible (R-010), and price uncertainty delays visits (R-015). A brand that volunteers the facts behaves as plain-spoken and unguarded rather than elusive."
+      },
+      {
+        "attribute": "Santai, tidak formal",
+        "evidenceStatus": "inferred",
+        "findingIds": ["R-003", "R-002"],
+        "reasoning": "Bandung reporting describes café visits as everyday social, study, and work occasions (R-003), and competitive pressure there is on image rather than formality (R-002). A formal or ceremonial tone would misread the occasion."
+      }
+    ],
+    "emotional": [
+      {
+        "attribute": "Tidak perlu ragu",
+        "evidenceStatus": "inferred",
+        "findingIds": ["R-010", "R-015"],
+        "reasoning": "The intended feeling is the relief of knowing menu, price, place, and hours before travelling. This is a design intention, not a measured customer response."
+      },
+      {
+        "attribute": "Diterima dan nyaman",
+        "evidenceStatus": "inferred",
+        "findingIds": ["R-003"],
+        "reasoning": "Derived from the mixture of visit occasions and the client's stated desire that customers feel accepted. No customer research confirms the feeling occurs today."
+      },
+      {
+        "attribute": "Kenyang dan puas",
+        "evidenceStatus": "inferred",
+        "findingIds": ["R-011", "R-003"],
+        "reasoning": "The meal proposition is meant to end the visit satisfied rather than still hungry. It depends on the unverified menu (R-011), so the feeling is an intention, not an observed outcome."
+      }
+    ]
+  },
+  "desiredPerception": {
+    "statement": "Ruang Rasa adalah tempat yang nyaman untuk menikmati makanan enak, minuman favorit, dan menghabiskan waktu bersama orang-orang terdekat — hangat dan ramah, santai, mudah didekati, dan tidak berkesan mewah atau eksklusif.",
+    "source": "client_desired",
+    "evidenceStatus": "observed",
+    "findingIds": ["R-003", "R-010"],
+    "reasoning": "This is the owner's stated ambition, recorded in P1 and restated in P2. It is observed as a client statement, not verified as market perception. R-003 supports that the described occasions exist in Bandung café culture; R-010 shows that the current experience begins with unanswered practical questions, which this perception has to survive."
+  },
+  "positioning": {
+    "category": "Café dan casual dining",
+    "promise": "Makan kenyang dan minum enak dalam satu kunjungan, tanpa harus pindah tempat lain.",
+    "difference": "A full food menu — main courses, snacks, and desserts — sits alongside coffee and non-coffee drinks, so a meal and a coffee belong to the same visit. It is positioned against two alternatives the owner named: a coffee shop with only light snacks, and a restaurant without a café's drink range.",
+    "proofPoints": [
+      "Five menu categories: Coffee, Non-Coffee, Main Course, Snacks & Appetizers, Desserts.",
+      "Main courses include rice bowls and pasta, not only snacks.",
+      "Non-coffee options (matcha, chocolate, milk-based drinks) widen the group that can visit together.",
+      "Desserts are intended to accompany coffee.",
+      "Dine-in is the primary channel, estimated at about 70% of revenue (owner estimate)."
+    ],
+    "evidenceStatus": "observed",
+    "findingIds": ["R-003", "R-011", "R-014"],
+    "reasoning": "The offer and the category come from the owner's confirmed description. R-003 shows the multi-occasion visit is normal in Bandung, which makes the promise credible. It is not a verified competitive advantage: R-014 records that no competitor was named or measured, and R-011 records that the menu itself is unverified. The promise is therefore a positioning intent, not a superiority claim."
+  },
+  "currentIdentity": {
+    "summary": "No auditable identity. No logo, brand guideline, photography, social profile, or website was supplied, so nothing can be said about how Ruang Rasa currently looks or sounds. The only current-perception evidence is informal customer comment describing it as a comfortable place to hang out, eat, and chat — not a visual observation.",
+    "visualCues": [],
+    "assetReferences": [],
+    "evidenceStatus": "unknown",
+    "findingIds": ["R-013", "R-012"]
+  },
+  "desiredIdentity": {
+    "summary": "Warm, welcoming, relaxed, approachable, and versatile, with its own character; explicitly not luxurious or exclusive. The owner wants to be seen as a place for good food, favourite drinks, and time with close people.",
+    "relationshipToCurrent": "undetermined",
+    "evidenceStatus": "observed",
+    "findingIds": ["R-013", "R-003"],
+    "note": "The relationship cannot be classified yet. Because no identity asset exists to audit (R-013), neither 'strengthen' nor 'evolve' can be justified — this is a build, not a refinement. Whether the owner intends to keep the existing PNG logo is also unconfirmed. The client must resolve this before P4."
+  },
+  "b2dInterpretation": {
+    "summary": "Ruang Rasa should behave like a host who has already thought of your questions: the meal-and-coffee visit is stated plainly, and everything needed to decide — what is served, roughly what it costs, where it is, when it is open — is answered before you ask. Warmth is delivered through clarity and welcome, not through decoration or claims of luxury.",
+    "rationale": "This is the only interpretation the evidence can carry. The market is crowded and increasingly visual (R-001, R-002), but visual distinctiveness cannot be proposed because no photographs or identity exist (R-012, R-013). The repeat DM questions and price hesitation (R-010, R-015) are concrete and business-specific, and they point to a brand behaviour rather than a visual style. The food range gives a legitimate differentiator without needing competitor proof, as long as it is described honestly (R-011, R-014).",
+    "evidenceStatus": "inferred",
+    "findingIds": ["R-001", "R-002", "R-010", "R-012", "R-013", "R-015"]
+  },
+  "visualOpportunities": [
+    {
+      "opportunity": "Let real food and drink photography carry the brand, with the meal and the coffee shown as one visit rather than separate menus.",
+      "findingIds": ["R-002", "R-003", "R-011"],
+      "designImplication": "Photography should be the primary brand asset once supplied. Commission or select images that show a plated main course and a drink together; avoid stock imagery and avoid inventing dishes or portions."
+    },
+    {
+      "opportunity": "Treat practical information as a designed element, not fine print: menu, price band, location, and hours given visual priority.",
+      "findingIds": ["R-010", "R-015"],
+      "designImplication": "Give hours, area, and price information dedicated, legible placement on Home and Location & Hours. Do not bury them in an FAQ or footer."
+    },
+    {
+      "opportunity": "Design the site as the landing surface for Instagram and Google Maps arrivals, so the first screen works on a phone held in one hand.",
+      "findingIds": ["R-006", "R-007", "R-009"],
+      "designImplication": "Mobile-first layout with the primary directions action reachable immediately; Instagram presented as the place to see more, not as the only source of detail."
+    },
+    {
+      "opportunity": "Give the brand a small, repeatable recognisable device — a wordmark treatment, a caption style, a way of naming dishes — so it has 'its own character' without a redesign.",
+      "findingIds": ["R-002", "R-013"],
+      "designImplication": "This depends on the logo being supplied. Until then, no graphic device may be finalised; P4 may propose a territory but must not present it as the existing identity."
+    },
+    {
+      "opportunity": "Write in Bahasa Indonesia with the plain, unhurried register of a host explaining the place, not the promotional register of a chain.",
+      "findingIds": ["R-003", "R-010"],
+      "designImplication": "Short declarative sentences, concrete nouns (nasi, pasta, kopi, jam buka), no superlatives. Selective English café terms only where customers already use them."
+    }
+  ],
+  "visualConstraints": [
+    {
+      "constraint": "Do not design around an existing logo, colour palette, typography, or graphic device, because none has been supplied.",
+      "findingIds": ["R-013"],
+      "reason": "Any palette or type choice would be an invention presented as brand continuity. P4 must treat the identity as new and label it as a proposal."
+    },
+    {
+      "constraint": "Do not depict or describe the interior, view, seating, or atmosphere.",
+      "findingIds": ["R-012"],
+      "reason": "No photograph, map listing, or site visit exists. Atmosphere claims would be fabrication and are a legal and trust risk."
+    },
+    {
+      "constraint": "Do not show prices, price ranges, best-seller badges, or item availability until the menu is verified.",
+      "findingIds": ["R-011", "R-015"],
+      "reason": "Only an owner description of the menu exists. The design must reserve space for prices without filling it with invented numbers."
+    },
+    {
+      "constraint": "Do not use luxury, exclusive, or fine-dining visual codes.",
+      "findingIds": ["R-003"],
+      "reason": "The audience is students and young professionals in everyday visit occasions, and the owner explicitly does not want a luxurious or exclusive impression."
+    },
+    {
+      "constraint": "Do not build the identity on superiority, ranking, or 'best in Bandung' framing.",
+      "findingIds": ["R-001", "R-014"],
+      "reason": "The market is saturated and no competitor was measured. Superiority claims are unprovable and would trivialise the brand."
+    },
+    {
+      "constraint": "Do not treat Instagram as the content layer inside the site for the initial build.",
+      "findingIds": ["R-006"],
+      "reason": "The approved scope is an Instagram link only, no embedded feed. The design must not depend on a feed for content completeness."
+    }
+  ],
+  "prohibitedClaims": [
+    "Any specific price, price range, or 'murah/terjangkau' claim before the menu is verified.",
+    "Any statement that an item is the best-seller, most ordered, or a customer favourite.",
+    "Any rating, review count, customer count, or testimonial.",
+    "Any award, certification, or recognition.",
+    "Any founding year, history, or 'sejak ...' statement.",
+    "Any claim about Wi-Fi speed, power outlets, air conditioning, quietness, or work-friendliness.",
+    "Any claim about interior, view, seating capacity, or atmosphere.",
+    "Any claim of halal certification, organic sourcing, single-origin beans, or specialty-grade coffee.",
+    "Any claim about reservation, private rooms, live music, or events.",
+    "Any comparison with a named competitor, or any 'best in Bandung' framing."
+  ],
+  "unknowns": [
+    { "item": "Whether the owner keeps the existing PNG logo or starts a new identity", "impact": "Determines whether P4 works within supplied cues or proposes a new mark; changes the whole visual brief." },
+    { "item": "Full address, area, and opening hours", "impact": "Blocks the Location & Hours content and any local positioning language." },
+    { "item": "Verified menu, prices, and current availability", "impact": "Blocks menu content, price transparency, and any proof of the meal proposition." },
+    { "item": "Photography of food, drinks, and interior", "impact": "Blocks the primary visual opportunity; art direction has nothing real to work with." },
+    { "item": "Instagram URL and current visual style", "impact": "Prevents checking whether the proposed identity contradicts existing content." },
+    { "item": "Google Business Profile ownership and accuracy", "impact": "Affects the directions journey and whether local discovery can be supported." },
+    { "item": "Named competitors or a trade area", "impact": "Prevents testing whether the meal-plus-coffee difference is actually distinctive." },
+    { "item": "Customer language from reviews, DMs, or comments", "impact": "Voice principles remain inferred from a single stakeholder rather than from customer words." },
+    { "item": "Budget and timeline", "impact": "Constrains how much photography or identity work can be recommended." }
+  ],
+  "limitations": [
+    "No customer interviews, surveys, reviews, or message logs were available; all audience and perception statements are owner observation or third-party market context.",
+    "A single stakeholder supplied every business fact, so there is no internal check on the desired perception.",
+    "No competitor was named or measured, so the positioning difference is an intent, not a tested advantage.",
+    "No brand assets exist to audit, so the current identity is 'unknown' rather than 'weak'.",
+    "The menu is unverified, so proof points rest on the owner's description of categories and focus items.",
+    "Bandung evidence is secondary local journalism plus one opinion article; national DataReportal figures are not city-specific.",
+    "A dangling `R-016` reference in the approved P2 analysis is recorded in `internal/stages/P2-research/v1/erratum-01.md`; no P3 conclusion relies on it."
+  ]
+}

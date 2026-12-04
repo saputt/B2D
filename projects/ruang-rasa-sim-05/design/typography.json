@@ -1,0 +1,142 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa-sim-05",
+  "createdAt": "2026-12-03T16:07:16.844Z",
+  "sourceConceptId": "C-01",
+  "families": [
+    {
+      "role": "primary",
+      "name": "Fraunces",
+      "fallback": "Georgia, 'Times New Roman', serif",
+      "weights": [
+        400,
+        600
+      ],
+      "source": "Open-source font to be self-hosted",
+      "license": "SIL Open Font License 1.1",
+      "status": "planned"
+    },
+    {
+      "role": "secondary",
+      "name": "Source Sans 3",
+      "fallback": "'Helvetica Neue', Arial, sans-serif",
+      "weights": [
+        400,
+        600
+      ],
+      "source": "Open-source font to be self-hosted",
+      "license": "SIL Open Font License 1.1",
+      "status": "planned"
+    }
+  ],
+  "scale": [
+    {
+      "name": "display",
+      "size": "clamp(2.5rem, 5vw, 4rem)",
+      "lineHeight": "1.05",
+      "weight": 600,
+      "letterSpacing": "-0.02em",
+      "usage": "Home offer headline only"
+    },
+    {
+      "name": "h1",
+      "size": "2.25rem",
+      "lineHeight": "1.15",
+      "weight": 600,
+      "letterSpacing": "-0.01em",
+      "usage": "Page title"
+    },
+    {
+      "name": "h2",
+      "size": "1.75rem",
+      "lineHeight": "1.2",
+      "weight": 600,
+      "letterSpacing": "0",
+      "usage": "Section heading"
+    },
+    {
+      "name": "h3",
+      "size": "1.25rem",
+      "lineHeight": "1.3",
+      "weight": 600,
+      "letterSpacing": "0",
+      "usage": "Subsection or card title"
+    },
+    {
+      "name": "body",
+      "size": "1.0625rem",
+      "lineHeight": "1.6",
+      "weight": 400,
+      "letterSpacing": "0",
+      "usage": "Primary reading text"
+    },
+    {
+      "name": "small",
+      "size": "0.875rem",
+      "lineHeight": "1.5",
+      "weight": 400,
+      "letterSpacing": "0.01em",
+      "usage": "Labels, captions, and supporting notes"
+    }
+  ],
+  "headings": [
+    {
+      "level": "h1",
+      "token": "size.h1",
+      "size": "2.25rem",
+      "lineHeight": "1.15",
+      "weight": 600
+    },
+    {
+      "level": "h2",
+      "token": "size.h2",
+      "size": "1.75rem",
+      "lineHeight": "1.2",
+      "weight": 600
+    },
+    {
+      "level": "h3",
+      "token": "size.h3",
+      "size": "1.25rem",
+      "lineHeight": "1.3",
+      "weight": 600
+    },
+    {
+      "level": "h4",
+      "token": "size.h4",
+      "size": "1.0625rem",
+      "lineHeight": "1.4",
+      "weight": 600
+    }
+  ],
+  "responsive": [
+    {
+      "breakpoint": "mobile",
+      "bodySize": "1rem",
+      "headingScale": "h1 1.875rem, h2 1.5rem, h3 1.125rem",
+      "behavior": "Single reading column; display headline may wrap to three lines."
+    },
+    {
+      "breakpoint": "tablet",
+      "bodySize": "1.0625rem",
+      "headingScale": "h1 2.0625rem, h2 1.625rem, h3 1.1875rem",
+      "behavior": "Same scale with larger section spacing."
+    },
+    {
+      "breakpoint": "desktop",
+      "bodySize": "1.0625rem",
+      "headingScale": "h1 2.25rem, h2 1.75rem, h3 1.25rem",
+      "behavior": "Headline lines capped for a readable measure."
+    }
+  ],
+  "rules": [
+    "Use no more than two families.",
+    "Body copy never falls below 1rem.",
+    "Use one h1 per page.",
+    "Do not fake bold or italic with synthetic weights."
+  ],
+  "limitations": [
+    "Fonts are planned, not yet licensed or self-hosted.",
+    "Final rendering must be checked after font loading is implemented."
+  ]
+}

@@ -1,0 +1,1841 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa",
+  "findings": [
+    {
+      "id": "F-001",
+      "stage": "P0",
+      "category": "offer",
+      "statement": "Ruang Rasa is a café and casual dining business focused on a comfortable dining experience with a varied food and drink selection.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P0-intake/v1/intake.md#1-business-identity",
+          "capturedAt": "2026-12-03T20:10:00+07:00",
+          "excerpt": "Ruang Rasa adalah café & casual dining ... pengalaman bersantap yang nyaman dengan pilihan makanan dan minuman yang beragam."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "The site should communicate both café informality and a proper dining offer, not position Ruang Rasa as a quick-stop coffee counter only.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:10:00+07:00"
+    },
+    {
+      "id": "F-002",
+      "stage": "P0",
+      "category": "operations",
+      "statement": "Ruang Rasa is located in Bandung, Jawa Barat, Indonesia.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P0-intake/v1/intake.md#2-location-and-service-area",
+          "capturedAt": "2026-12-03T20:10:00+07:00",
+          "excerpt": "Ruang Rasa berlokasi di Bandung, Jawa Barat, Indonesia."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "Location content and local discovery should reference Bandung; the full address is still needed for the Location & Hours page and Maps.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:10:00+07:00"
+    },
+    {
+      "id": "F-003",
+      "stage": "P0",
+      "category": "audience",
+      "statement": "The stated audience includes people who want to relax, gather with friends, or eat together.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P0-intake/v1/intake.md#1-business-identity",
+          "capturedAt": "2026-12-03T20:10:00+07:00",
+          "excerpt": "pelanggan yang ingin menikmati waktu santai, berkumpul bersama teman, atau makan bersama."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "Content and imagery should show social and relaxed dining occasions, not only individual quick purchases.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:10:00+07:00"
+    },
+    {
+      "id": "F-004",
+      "stage": "P0",
+      "category": "goal",
+      "statement": "The primary website goal is to increase the number of dine-in visitors.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P0-intake/v1/intake.md#3-website-goal",
+          "capturedAt": "2026-12-03T20:10:00+07:00",
+          "excerpt": "Prioritas utama saya adalah meningkatkan jumlah pengunjung yang datang langsung (dine-in)."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "The primary conversion path should lead to visit intent: menu, atmosphere, location, hours, and directions, with WhatsApp as a supporting question channel.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:10:00+07:00"
+    },
+    {
+      "id": "F-005",
+      "stage": "P0",
+      "category": "goal",
+      "statement": "Supporting website goals are brand awareness, introducing signature food and drinks, showing location and hours, and increasing visitor confidence.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P0-intake/v1/intake.md#3-website-goal",
+          "capturedAt": "2026-12-03T20:10:00+07:00",
+          "excerpt": "Meningkatkan brand awareness. Memperkenalkan makanan dan minuman unggulan. Menampilkan lokasi dan jam operasional. Membuat calon pelanggan lebih yakin sebelum berkunjung."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "Each supporting goal needs a visible content area rather than a single generic homepage statement.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:10:00+07:00"
+    },
+    {
+      "id": "F-006",
+      "stage": "P0",
+      "category": "scope",
+      "statement": "The requested initial website has six pages: Home, Menu, About Us, Gallery, Location & Hours, and Contact.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P0-intake/v1/intake.md#4-requested-scope",
+          "capturedAt": "2026-12-03T20:10:00+07:00",
+          "excerpt": "Halaman yang saya inginkan: Home, Menu, About Us, Gallery, Location & Hours, Contact."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "The sitemap should start from these six pages; Page structure and navigation should avoid adding sections without a scope change.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:10:00+07:00"
+    },
+    {
+      "id": "F-007",
+      "stage": "P0",
+      "category": "scope",
+      "statement": "The requested functions are a WhatsApp button, Google Maps, and an Instagram link; an embedded Instagram feed is not required and is acceptable only if it does not add weight or disrupt the design.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P0-intake/v1/intake.md#4-requested-scope",
+          "capturedAt": "2026-12-03T20:10:00+07:00",
+          "excerpt": "Tombol WhatsApp ... Google Maps ... Link Instagram ... cukup gunakan link menuju Instagram saja."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "Use a lightweight Instagram link rather than an embedded feed; keep WhatsApp and Maps prominent on visit-intent pages.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:10:00+07:00"
+    },
+    {
+      "id": "F-008",
+      "stage": "P0",
+      "category": "scope",
+      "statement": "Reservations and online food ordering are not current priorities and are excluded from the initial scope.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P0-intake/v1/intake.md#4-requested-scope",
+          "capturedAt": "2026-12-03T20:10:00+07:00",
+          "excerpt": "Saya belum merasa perlu fitur reservasi atau pemesanan makanan online."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "Do not build booking or ordering flows; keep calls to action focused on visiting, directions, and WhatsApp questions.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:10:00+07:00"
+    },
+    {
+      "id": "F-009",
+      "stage": "P0",
+      "category": "engagement",
+      "statement": "The primary contact is the Owner of Ruang Rasa, who prefers WhatsApp and withholds the publishable number until the website is launched.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P0-intake/v1/intake.md#5-primary-contact",
+          "capturedAt": "2026-12-03T20:10:00+07:00",
+          "excerpt": "Saya lebih nyaman dihubungi melalui WhatsApp ... nomor WhatsApp belum ingin dicantumkan sebelum website dipublikasikan."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "Plan the WhatsApp call to action but do not publish a number until the owner supplies and approves it.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:10:00+07:00"
+    },
+    {
+      "id": "F-010",
+      "stage": "P0",
+      "category": "engagement",
+      "statement": "The Owner of Ruang Rasa is the sole decision maker for scope, design direction, content, and launch.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P0-intake/v1/intake.md#6-decision-maker",
+          "capturedAt": "2026-12-03T20:10:00+07:00",
+          "excerpt": "Keputusan akhir ada di saya sendiri sebagai pemilik Ruang Rasa ... saya yang memberikan persetujuan akhir."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "Approval requests can go directly to the owner; no secondary stakeholder approval is required.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:10:00+07:00"
+    },
+    {
+      "id": "F-011",
+      "stage": "P0",
+      "category": "constraint",
+      "statement": "The owner does not consider themselves experienced in design or web development and expects recommendations with reasons before deciding.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P0-intake/v1/intake.md#6-decision-maker",
+          "capturedAt": "2026-12-03T20:10:00+07:00",
+          "excerpt": "Karena saya tidak terlalu memahami desain dan pengembangan website, saya berharap developer bisa memberikan rekomendasi dan menjelaskan alasannya."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "Client review materials should explain trade-offs plainly and present a clear recommendation, not an unguided menu of options.",
+      "clientFacing": false,
+      "recordedAt": "2026-12-03T20:10:00+07:00"
+    },
+    {
+      "id": "F-012",
+      "stage": "P0",
+      "category": "goal",
+      "statement": "The owner will judge success by more dine-in visitors, more WhatsApp questions, more Google Maps direction clicks, and more Instagram visits from the website.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P0-intake/v1/intake.md#7-success-criteria",
+          "capturedAt": "2026-12-03T20:10:00+07:00",
+          "excerpt": "Peningkatan pengunjung dine-in ... pertanyaan melalui WhatsApp ... petunjuk arah Google Maps ... kunjungan ke Instagram."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "The site needs clear visit-intent actions and measurable link events for WhatsApp, Maps, and Instagram.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:10:00+07:00"
+    },
+    {
+      "id": "F-013",
+      "stage": "P0",
+      "category": "constraint",
+      "statement": "There is no visitor tracking system, baseline, or numeric success target at present.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P0-intake/v1/intake.md#7-success-criteria",
+          "capturedAt": "2026-12-03T20:10:00+07:00",
+          "excerpt": "Kami belum punya sistem pencatatan khusus dan belum memiliki angka target yang pasti."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "Propose a lightweight measurement plan and analytics setup; do not claim performance improvements without baseline data.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:10:00+07:00"
+    },
+    {
+      "id": "F-014",
+      "stage": "P0",
+      "category": "constraint",
+      "statement": "The target timeline is a tentative 1–2 months with no fixed launch date and no special event deadline.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P0-intake/v1/intake.md#8-timeline-and-budget",
+          "capturedAt": "2026-12-03T20:10:00+07:00",
+          "excerpt": "Sekitar 1–2 bulan ... belum ada tanggal peluncuran yang benar-benar ditetapkan ... tidak ada acara khusus."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "Schedule backwards from a tentative 1–2 month window, with content collection as the main dependency.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:10:00+07:00"
+    },
+    {
+      "id": "F-015",
+      "stage": "P0",
+      "category": "constraint",
+      "statement": "The budget is not yet decided; the owner is open to a scope-based recommendation.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P0-intake/v1/intake.md#8-timeline-and-budget",
+          "capturedAt": "2026-12-03T20:10:00+07:00",
+          "excerpt": "Saya belum menentukan anggaran ... Open to discussing recommendations based on project scope."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "Prepare a scope-based estimate before committing to production choices such as custom photography or advanced features.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:10:00+07:00"
+    },
+    {
+      "id": "F-016",
+      "stage": "P0",
+      "category": "constraint",
+      "statement": "Logo, food and drink photos, interior photos, and the menu list exist but have not been supplied; their quality and completeness are unverified.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P0-intake/v1/intake.md#9-supplied-materials",
+          "capturedAt": "2026-12-03T20:10:00+07:00",
+          "excerpt": "Dicatat sebagai to be supplied later ... jangan anggap semua materi tersebut sudah siap digunakan sebelum diperiksa."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "Do not design around specific photos or a logo until files arrive and are inspected; plan for selection and possible re-shooting.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:10:00+07:00"
+    },
+    {
+      "id": "F-017",
+      "stage": "P0",
+      "category": "constraint",
+      "statement": "Ruang Rasa has no previous website.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P0-intake/v1/intake.md#9-supplied-materials",
+          "capturedAt": "2026-12-03T20:10:00+07:00",
+          "excerpt": "Website: Belum punya website sebelumnya."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "There is no existing content, analytics, or SEO to migrate; content and discovery must be built from scratch.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:10:00+07:00"
+    },
+    {
+      "id": "F-018",
+      "stage": "P0",
+      "category": "risk",
+      "statement": "The menu list and prices require verification because some prices may already have changed.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P0-intake/v1/intake.md#9-supplied-materials",
+          "capturedAt": "2026-12-03T20:10:00+07:00",
+          "excerpt": "Menu dan harga ... masih perlu diperiksa karena beberapa harga mungkin sudah berubah."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "Menu content must be owner-verified before publication; do not publish unverified prices.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:10:00+07:00"
+    },
+    {
+      "id": "F-019",
+      "stage": "P0",
+      "category": "unknown",
+      "statement": "The full address, specific area, opening hours, and delivery coverage of Ruang Rasa are not yet determined.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P0-intake/v1/intake.md#2-location-and-service-area",
+          "capturedAt": "2026-12-03T20:10:00+07:00",
+          "excerpt": "Untuk alamat lengkap, area spesifik, dan jangkauan delivery, saya belum menentukan."
+        }
+      ],
+      "evidenceStatus": "unknown",
+      "confidence": "low",
+      "designImplication": "Location & Hours and Contact pages cannot be finalised until these facts are supplied and confirmed.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:10:00+07:00"
+    },
+    {
+      "id": "F-020",
+      "stage": "P0",
+      "category": "unknown",
+      "statement": "The Instagram URL and the existence, ownership, and accuracy of the Google Business Profile are unconfirmed.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P0-intake/v1/intake.md#9-supplied-materials",
+          "capturedAt": "2026-12-03T20:10:00+07:00",
+          "excerpt": "Instagram ... belum menyiapkan link-nya ... Google Business Profile ... perlu memastikan akses dan informasinya."
+        }
+      ],
+      "evidenceStatus": "unknown",
+      "confidence": "low",
+      "designImplication": "Do not add social or Maps links until the URLs and profile are verified; plan consistency between site, Instagram, and Google.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:10:00+07:00"
+    },
+    {
+      "id": "F-021",
+      "stage": "P0",
+      "category": "constraint",
+      "statement": "The logo exists only as a PNG; no vector or brand guideline file is available.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P0-intake/v1/intake.md#9-supplied-materials",
+          "capturedAt": "2026-12-03T20:10:00+07:00",
+          "excerpt": "Logo ... format PNG. Saya belum punya file vector seperti SVG atau AI."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "Check PNG resolution and background before use; a vector version may be needed for favicon, signage-style crops, or crisp scaling.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:10:00+07:00"
+    },
+    {
+      "id": "F-022",
+      "stage": "P0",
+      "category": "constraint",
+      "statement": "No reference websites have been provided; the owner prefers to react to examples rather than specify a direction upfront.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P0-intake/v1/intake.md#9-supplied-materials",
+          "capturedAt": "2026-12-03T20:10:00+07:00",
+          "excerpt": "Belum punya referensi website khusus. Saya lebih mudah memberikan pendapat kalau sudah melihat beberapa contoh desain."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "Art direction should present distinct, clearly explained visual territories for the owner to react to.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:10:00+07:00"
+    },
+    {
+      "id": "F-023",
+      "stage": "P0",
+      "category": "unknown",
+      "statement": "The website language — Indonesian, English, or both — is not yet decided.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P0-intake/v1/open-questions.md#q-16",
+          "capturedAt": "2026-12-03T20:10:00+07:00",
+          "excerpt": "Question recorded as unknown during intake; not discussed yet."
+        }
+      ],
+      "evidenceStatus": "unknown",
+      "confidence": "low",
+      "designImplication": "Language affects content length, navigation labels, and typography; resolve before page structure is finalised.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:10:00+07:00"
+    },
+    {
+      "id": "F-024",
+      "stage": "P1",
+      "category": "business_model",
+      "statement": "The owner estimates revenue at roughly 70% dine-in, 20% takeaway, and 10% online delivery, with events and catering not regular; the split is observational, not measured.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#business-model",
+          "capturedAt": "2026-12-03T20:20:00+07:00",
+          "excerpt": "Dine-in: sekitar 70%; Takeaway: sekitar 20%; Delivery online: sekitar 10% ... hanya perkiraan berdasarkan pengamatan kami."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "medium",
+      "designImplication": "Content and calls to action should prioritise the dine-in experience, while takeaway and delivery remain clearly secondary.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:20:00+07:00"
+    },
+    {
+      "id": "F-025",
+      "stage": "P1",
+      "category": "business_model",
+      "statement": "Dine-in is the most important channel because the owner wants customers to enjoy the atmosphere and dining experience at Ruang Rasa.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#business-model",
+          "capturedAt": "2026-12-03T20:20:00+07:00",
+          "excerpt": "Dine-in tetap menjadi channel paling penting karena kami ingin pelanggan menikmati suasana dan pengalaman bersantap."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "The website should sell the experience of being there, not function primarily as a takeaway or delivery menu.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:20:00+07:00"
+    },
+    {
+      "id": "F-026",
+      "stage": "P1",
+      "category": "offer",
+      "statement": "The menu has five main categories: Coffee, Non-Coffee, Main Course, Snacks & Appetizers, and Desserts.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#offer",
+          "capturedAt": "2026-12-03T20:20:00+07:00",
+          "excerpt": "Kategori utama yang kami punya: Coffee, Non-Coffee, Main Course, Snacks & Appetizers, Desserts."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "The menu page should use these categories and make the food range immediately visible, not bury it under a coffee-only framing.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:20:00+07:00"
+    },
+    {
+      "id": "F-027",
+      "stage": "P1",
+      "category": "offer",
+      "statement": "Six focus items are proposed for first-time visitors: Signature Latte, Iced Aren Latte, Matcha Latte, Chicken Katsu Rice Bowl, Creamy Chicken Pasta, and Sharing Platter; they are not ranked by sales data.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#offer",
+          "capturedAt": "2026-12-03T20:20:00+07:00",
+          "excerpt": "Saya belum punya data penjualan yang bisa memastikan urutan best-seller ... lebih berdasarkan menu yang sering dipesan."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "medium",
+      "designImplication": "Feature these items as recommended highlights, but do not label them best-sellers or use unsupported popularity claims.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:20:00+07:00"
+    },
+    {
+      "id": "F-028",
+      "stage": "P1",
+      "category": "positioning",
+      "statement": "The owner's main differentiator is offering both a café experience and a comfortable place to eat, so customers do not need to move elsewhere for a meal.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#differentiation-and-value",
+          "capturedAt": "2026-12-03T20:20:00+07:00",
+          "excerpt": "Kami menawarkan pengalaman café sekaligus tempat makan yang nyaman ... mereka tidak harus mencari tempat lain ketika ingin makan sekaligus bersantai."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "medium",
+      "designImplication": "Messaging should combine atmosphere and food credibility; the site must not read as either a coffee-only café or a plain restaurant.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:20:00+07:00"
+    },
+    {
+      "id": "F-029",
+      "stage": "P1",
+      "category": "positioning",
+      "statement": "The owner believes customers value the relaxed atmosphere, comfortable seating, menu variety, affordable pricing for students and young workers, and friendly service.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#differentiation-and-value",
+          "capturedAt": "2026-12-03T20:20:00+07:00",
+          "excerpt": "Suasana santai ... tempat duduk cukup nyaman ... pilihan menu ... harga terjangkau ... pelayanan yang ramah."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "medium",
+      "designImplication": "Show seating and atmosphere, communicate the food range, and avoid a premium or exclusive visual tone.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:20:00+07:00"
+    },
+    {
+      "id": "F-030",
+      "stage": "P1",
+      "category": "audience",
+      "statement": "The primary customer segments are students and young professionals; students often come with friends and young professionals come after work or at meal times.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#audience",
+          "capturedAt": "2026-12-03T20:20:00+07:00",
+          "excerpt": "Pelanggan utama: Mahasiswa ... Young professionals ... belum memiliki data demografis yang tercatat secara resmi."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "medium",
+      "designImplication": "Tone and imagery should feel approachable and age-relevant without inventing demographic precision.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:20:00+07:00"
+    },
+    {
+      "id": "F-031",
+      "stage": "P1",
+      "category": "audience",
+      "statement": "Secondary segments are friend groups, couples, and families, with families more common on weekends.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#audience",
+          "capturedAt": "2026-12-03T20:20:00+07:00",
+          "excerpt": "Pelanggan sekunder: Friend groups ... Couples ... Families ... lebih banyak datang saat akhir pekan."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "medium",
+      "designImplication": "Content should show multiple visit occasions: groups, couples, and family meals, not a single persona.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:20:00+07:00"
+    },
+    {
+      "id": "F-032",
+      "stage": "P1",
+      "category": "problem",
+      "statement": "New customers usually discover Ruang Rasa through Instagram, recommendations from friends, or passing by the café.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#customer-triggers-and-hesitation",
+          "capturedAt": "2026-12-03T20:20:00+07:00",
+          "excerpt": "Melalui Instagram, rekomendasi teman, atau kebetulan melewati café kami."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "medium",
+      "designImplication": "The site should support the Instagram-to-visit path and be findable when people search by name or location.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:20:00+07:00"
+    },
+    {
+      "id": "F-033",
+      "stage": "P1",
+      "category": "problem",
+      "statement": "Common hesitation points are not knowing the price range, difficulty finding the location, uncertainty about menu fit, no clear picture of the atmosphere, and worry about crowding or seating.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#customer-triggers-and-hesitation",
+          "capturedAt": "2026-12-03T20:20:00+07:00",
+          "excerpt": "Belum mengetahui kisaran harga ... tidak tahu lokasi ... tidak yakin ... belum punya gambaran suasana ... khawatir tempat terlalu ramai."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "medium",
+      "designImplication": "Answer price, location, menu, atmosphere, and seating concerns directly in visible content rather than only in a FAQ.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:20:00+07:00"
+    },
+    {
+      "id": "F-034",
+      "stage": "P1",
+      "category": "problem",
+      "statement": "Prospective customers repeatedly ask about menu, price, location, and opening hours through Instagram DM; the owner wants the website to answer these before contact.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#customer-triggers-and-hesitation",
+          "capturedAt": "2026-12-03T20:20:00+07:00",
+          "excerpt": "Calon pelanggan bertanya melalui Instagram DM tentang menu, harga, lokasi, dan jam operasional ... website membantu menjawab pertanyaan-pertanyaan tersebut."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "Menu, prices, location, and hours must be easy to find and complete; this is a concrete operational goal for the site.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:20:00+07:00"
+    },
+    {
+      "id": "F-035",
+      "stage": "P1",
+      "category": "positioning",
+      "statement": "No formal competitor analysis or named competitor exists; the owner observes alternatives as specialty coffee cafés, casual dining restaurants, aesthetic hangout cafés, and cheaper coffee shops.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#positioning",
+          "capturedAt": "2026-12-03T20:20:00+07:00",
+          "excerpt": "Belum pernah melakukan analisis kompetitor secara khusus ... Named competitors: Unknown."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "low",
+      "designImplication": "Do not build differentiation on unverified competitor claims; P2 should test the market before P3 positioning.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:20:00+07:00"
+    },
+    {
+      "id": "F-036",
+      "stage": "P1",
+      "category": "positioning",
+      "statement": "The owner acknowledges possible competitor advantages in brand identity, specialty coffee, interior, and location, and cannot confirm Ruang Rasa's advantage is stronger.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#positioning",
+          "capturedAt": "2026-12-03T20:20:00+07:00",
+          "excerpt": "Keunggulan yang belum kami miliki ... Saya belum bisa memastikan apakah keunggulan tersebut benar-benar lebih baik."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "low",
+      "designImplication": "Positioning claims must stay modest and evidence-based; avoid superiority or 'best in Bandung' language.",
+      "clientFacing": false,
+      "recordedAt": "2026-12-03T20:20:00+07:00"
+    },
+    {
+      "id": "F-037",
+      "stage": "P1",
+      "category": "brand",
+      "statement": "Informal customer comments describe Ruang Rasa as a comfortable place to hang out, eat, and chat with friends.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#brand-perception",
+          "capturedAt": "2026-12-03T20:20:00+07:00",
+          "excerpt": "Tempat yang nyaman untuk nongkrong, makan, dan ngobrol bersama teman ... berdasarkan komentar informal, belum survei."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "low",
+      "designImplication": "Reinforce comfort and sociability, but do not present this as survey-validated brand research.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:20:00+07:00"
+    },
+    {
+      "id": "F-038",
+      "stage": "P1",
+      "category": "brand",
+      "statement": "The desired brand perception is warm and welcoming, relaxed, approachable, and versatile, and explicitly not luxurious or exclusive.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#brand-perception",
+          "capturedAt": "2026-12-03T20:20:00+07:00",
+          "excerpt": "Warm and welcoming ... Relaxed ... Approachable ... Versatile ... tidak ingin brand kami terlihat terlalu mewah atau eksklusif."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "Art direction should avoid luxury cues and communicate warmth, approachability, and character.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:20:00+07:00"
+    },
+    {
+      "id": "F-039",
+      "stage": "P1",
+      "category": "conversion",
+      "statement": "The primary conversion is Get Directions via Google Maps, the secondary action is browsing the menu, and WhatsApp is the supporting action.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#conversion",
+          "capturedAt": "2026-12-03T20:20:00+07:00",
+          "excerpt": "Primary CTA: Get Directions (Google Maps). Secondary CTA: Browse Menu. Supporting CTA: Contact via WhatsApp."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "Directions must be the most prominent visit action on Home and Location & Hours; menu and WhatsApp support rather than compete with it.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:20:00+07:00"
+    },
+    {
+      "id": "F-040",
+      "stage": "P1",
+      "category": "operations",
+      "statement": "Menu prices may change every few months, new items are added irregularly, and seasonal promotions are not a routine programme.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#maintenance-and-language",
+          "capturedAt": "2026-12-03T20:20:00+07:00",
+          "excerpt": "Harga mungkin berubah setiap beberapa bulan ... Menu baru tidak rutin ... Menu musiman/promo belum menjadi program rutin."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "Menu content needs a straightforward update path, but a complex CMS is not automatically justified by frequency alone.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:20:00+07:00"
+    },
+    {
+      "id": "F-041",
+      "stage": "P1",
+      "category": "requirement",
+      "statement": "The owner or a staff member would update the site, but there is no IT staff and no coding knowledge; a no-code editing method is desired and still needs a cost/usability recommendation.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#maintenance-and-language",
+          "capturedAt": "2026-12-03T20:20:00+07:00",
+          "excerpt": "Tidak memiliki staf khusus IT ... lebih suka sistem yang mudah digunakan ... memperbarui menu sendiri tanpa harus memahami coding."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "Evaluate a lightweight CMS or editable content source; do not require the owner to edit code, and do not promise a CMS before cost is agreed.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:20:00+07:00"
+    },
+    {
+      "id": "F-042",
+      "stage": "P1",
+      "category": "requirement",
+      "statement": "Bahasa Indonesia is the primary website language; common English café terms are acceptable, and a full bilingual version is not an initial priority.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#maintenance-and-language",
+          "capturedAt": "2026-12-03T20:20:00+07:00",
+          "excerpt": "Bahasa Indonesia sebagai bahasa utama ... istilah bahasa Inggris yang umum ... versi bahasa Inggris secara keseluruhan belum menjadi prioritas."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "Write navigation and content in Bahasa Indonesia, allowing familiar café terms where they aid recognition.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:20:00+07:00",
+      "supersedes": [
+        "F-023"
+      ]
+    },
+    {
+      "id": "F-043",
+      "stage": "P1",
+      "category": "operations",
+      "statement": "Instagram is the only actively managed online channel; a Google Business Profile appears to exist but ownership is unverified, and TikTok, Facebook, and delivery listings are inactive or unverified.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#online-presence",
+          "capturedAt": "2026-12-03T20:20:00+07:00",
+          "excerpt": "Instagram aktif ... Google Business Profile sepertinya sudah ada ... belum memastikan apakah sudah diklaim ... TikTok belum aktif ... Facebook ... tidak terlalu aktif."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "medium",
+      "designImplication": "Plan an Instagram-linked site and a verified Google Business Profile; do not assume other channels are usable until confirmed.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:20:00+07:00"
+    },
+    {
+      "id": "F-044",
+      "stage": "P1",
+      "category": "requirement",
+      "statement": "The owner wants the Google Business Profile connected with the website later to help customers find the location and see café information.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#online-presence",
+          "capturedAt": "2026-12-03T20:20:00+07:00",
+          "excerpt": "Saya ingin Google Business Profile nantinya bisa terhubung dengan website ... membantu pelanggan menemukan lokasi."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "medium",
+      "designImplication": "Include a verified Google Business Profile link and keep name, address, hours, and photos consistent once access is confirmed.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:20:00+07:00"
+    },
+    {
+      "id": "F-045",
+      "stage": "P2",
+      "category": "market",
+      "statement": "Bandung had more than 1,200 coffee shops operating by the end of 2024, according to city tourism-office data cited by local publication Bandung Bergerak.",
+      "sources": [
+        {
+          "type": "third_party",
+          "reference": "https://bandungbergerak.id/article/detail/1546036591/kabar-dari-redaksi-di-balik-menjamurnya-kafe-di-bandung",
+          "capturedAt": "2026-12-03T20:28:00+07:00",
+          "excerpt": "Data Dinas Kebudayaan dan Pariwisata Kota Bandung mencatat lebih dari 1.200 kedai kopi beroperasi hingga akhir 2024."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "medium",
+      "designImplication": "The market is crowded; generic café messaging is weak. The site needs a clear, evidence-based reason to choose Ruang Rasa.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:28:00+07:00"
+    },
+    {
+      "id": "F-046",
+      "stage": "P2",
+      "category": "market",
+      "statement": "Competition in Bandung's café market is increasingly shaped by visual presentation, interior design, and digital image, not only the coffee product.",
+      "sources": [
+        {
+          "type": "third_party",
+          "reference": "https://bandungbergerak.id/article/detail/1546036591/kabar-dari-redaksi-di-balik-menjamurnya-kafe-di-bandung",
+          "capturedAt": "2026-12-03T20:28:00+07:00",
+          "excerpt": "Kafe tidak hanya bersaing pada kualitas produk, tetapi juga pada kekuatan visual, desain ruang, dan kemampuan membangun citra digital."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "medium",
+      "designImplication": "Photography, atmosphere, and coherent digital presentation matter, but must be paired with practical decision information.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:28:00+07:00"
+    },
+    {
+      "id": "F-047",
+      "stage": "P2",
+      "category": "audience",
+      "statement": "Bandung media report that Gen Z uses coffee shops as spaces for hanging out, studying, and working from cafés, not only for drinking coffee.",
+      "sources": [
+        {
+          "type": "third_party",
+          "reference": "https://www.detik.com/jabar/kuliner/d-8335306/harmoni-dua-dunia-di-kawan-kopi-ciumbuleuit",
+          "capturedAt": "2026-12-03T20:28:00+07:00",
+          "excerpt": "Coffee shop kini menjadi wadah berbagai aktivitas, mulai dari nongkrong santai, mengerjakan tugas, hingga work from cafe."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "medium",
+      "designImplication": "Support multiple visit intentions: a meal, coffee, gathering, or spending time; do not frame the café around coffee alone.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:28:00+07:00"
+    },
+    {
+      "id": "F-048",
+      "stage": "P2",
+      "category": "audience",
+      "statement": "A Bandung opinion article describes work-from-café users as mainly 18–30 years old, including students and freelancers, and lists Wi-Fi, power outlets, comfortable seating, air conditioning, and quiet as ideal café criteria.",
+      "sources": [
+        {
+          "type": "third_party",
+          "reference": "https://ayobandung.id/ayo-netizen/01167704/21112025/bukan-sekedar-gaya-hidup-inilah-alasan-work-from-cafe-wfc-menjadi-penunjang-produktivitas-di-kalangan-muda",
+          "capturedAt": "2026-12-03T20:28:00+07:00",
+          "excerpt": "Pelaku WFC ini mayoritas berada pada rentang usia 18 hingga 30 tahun ... Wi-Fi ... stopkontak ... tempat duduk yang nyaman ... suasana yang tidak bising."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "low",
+      "designImplication": "If Wi-Fi, outlets, or work-friendly seating exist, they could be stated; never claim them until the owner confirms.",
+      "clientFacing": false,
+      "recordedAt": "2026-12-03T20:28:00+07:00"
+    },
+    {
+      "id": "F-049",
+      "stage": "P2",
+      "category": "customer_experience",
+      "statement": "A Bandung opinion article reports that young people find cafés through social media such as TikTok and Instagram Reels.",
+      "sources": [
+        {
+          "type": "third_party",
+          "reference": "https://ayobandung.id/ayo-netizen/01167704/21112025/bukan-sekedar-gaya-hidup-inilah-alasan-work-from-cafe-wfc-menjadi-penunjang-produktivitas-di-kalangan-muda",
+          "capturedAt": "2026-12-03T20:28:00+07:00",
+          "excerpt": "Mencari café yang sesuai dengan kebutuhan dapat dilakukan melalui media sosial seperti TikTok dan Reels Instagram."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "low",
+      "designImplication": "Keep Instagram as a key discovery surface and define the website as the place where interest becomes a visit decision.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:28:00+07:00"
+    },
+    {
+      "id": "F-050",
+      "stage": "P2",
+      "category": "audience",
+      "statement": "Meta advertising data reported by DataReportal put Instagram's advertising reach in Indonesia at about 100.9 million users in early 2024, equal to 54.5% of the internet user base.",
+      "sources": [
+        {
+          "type": "third_party",
+          "reference": "https://datareportal.com/reports/digital-2024-indonesia",
+          "capturedAt": "2026-12-03T20:28:00+07:00",
+          "excerpt": "Instagram had 100.9 million users in Indonesia in early 2024 ... equivalent to 54.5 percent of the local internet user base."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "medium",
+      "designImplication": "Instagram is a credible discovery channel; link to it and maintain visual consistency, without using the figure as a local performance claim.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:28:00+07:00"
+    },
+    {
+      "id": "F-051",
+      "stage": "P2",
+      "category": "audience",
+      "statement": "Indonesia had about 139.0 million social media users in January 2024, and 75.0% of internet users used at least one social media platform.",
+      "sources": [
+        {
+          "type": "third_party",
+          "reference": "https://datareportal.com/reports/digital-2024-indonesia",
+          "capturedAt": "2026-12-03T20:28:00+07:00",
+          "excerpt": "139.0 million social media users ... 75.0 percent of Indonesia's total internet user base used at least one social media platform."
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "medium",
+      "designImplication": "The website should work as a mobile destination reached from social platforms, with fast access to menu, location, and directions.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:28:00+07:00"
+    },
+    {
+      "id": "F-052",
+      "stage": "P2",
+      "category": "customer_experience",
+      "statement": "Google states that local results are mainly based on relevance, distance, and prominence, and that complete business information, reviews, and photos can improve local visibility.",
+      "sources": [
+        {
+          "type": "third_party",
+          "reference": "https://support.google.com/business/answer/7091?hl=en",
+          "capturedAt": "2026-12-03T20:28:00+07:00",
+          "excerpt": "Local results are mainly based on relevance, distance, and popularity ... More reviews and positive ratings can help your business's local ranking."
+        }
+      ],
+      "evidenceStatus": "verified",
+      "confidence": "high",
+      "designImplication": "A complete, accurate Google Business Profile with hours, photos, and genuine reviews matters; keep site information consistent with it.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:28:00+07:00"
+    },
+    {
+      "id": "F-053",
+      "stage": "P2",
+      "category": "customer_experience",
+      "statement": "Google states that nearby searches surface local results on Google Maps and Search, and that businesses with complete and accurate information are more likely to appear.",
+      "sources": [
+        {
+          "type": "third_party",
+          "reference": "https://support.google.com/business/answer/7091?hl=en",
+          "capturedAt": "2026-12-03T20:28:00+07:00",
+          "excerpt": "When a customer searches for a business or place near their location, they'll find local results on Google Maps and Search ... Businesses with complete and accurate info are more likely to show up."
+        }
+      ],
+      "evidenceStatus": "verified",
+      "confidence": "high",
+      "designImplication": "Treat location, hours, and directions as core content, and verify the Google Business Profile.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:28:00+07:00"
+    },
+    {
+      "id": "F-054",
+      "stage": "P2",
+      "category": "unknown",
+      "statement": "Ruang Rasa's menu is known only from owner description; no menu document, prices, photos, portion details, or sales data were supplied.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#offer",
+          "capturedAt": "2026-12-03T20:28:00+07:00",
+          "excerpt": "Saya belum punya data penjualan ... Harga bisa kita verifikasi nanti dari daftar menu terbaru."
+        }
+      ],
+      "evidenceStatus": "unknown",
+      "confidence": "high",
+      "designImplication": "Menu content cannot be finalised or priced until the owner supplies and verifies the latest menu; no invented prices or best-seller claims.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:28:00+07:00"
+    },
+    {
+      "id": "F-055",
+      "stage": "P2",
+      "category": "unknown",
+      "statement": "No photographs, storefront images, map listing, or site visit was available, so the café's interior, layout, lighting, furniture, and physical atmosphere cannot be assessed.",
+      "sources": [
+        {
+          "type": "unavailable",
+          "reference": "inputs/asset-inventory.json (empty); no interior or storefront images supplied",
+          "capturedAt": "2026-12-03T20:28:00+07:00"
+        }
+      ],
+      "evidenceStatus": "unknown",
+      "confidence": "high",
+      "designImplication": "Art direction and photography planning must wait for actual images or a site visit; do not describe an unseen atmosphere.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:28:00+07:00"
+    },
+    {
+      "id": "F-056",
+      "stage": "P2",
+      "category": "unknown",
+      "statement": "No logo, brand guideline, typography, colour reference, or social profile was supplied, so the existing visual identity cannot be audited.",
+      "sources": [
+        {
+          "type": "unavailable",
+          "reference": "inputs/asset-inventory.json (empty); logo is a promised PNG that has not been uploaded",
+          "capturedAt": "2026-12-03T20:28:00+07:00"
+        }
+      ],
+      "evidenceStatus": "unknown",
+      "confidence": "high",
+      "designImplication": "Do not assume existing colours, fonts, or graphic devices; wait for the logo and samples before auditing or extending the identity.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:28:00+07:00"
+    },
+    {
+      "id": "F-057",
+      "stage": "P2",
+      "category": "unknown",
+      "statement": "No named competitors, address, Instagram URL, or existing website was supplied, so a direct competitor set and local trade-area analysis cannot be established.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#positioning",
+          "capturedAt": "2026-12-03T20:28:00+07:00",
+          "excerpt": "Belum pernah melakukan analisis kompetitor secara khusus ... Named competitors: Unknown."
+        }
+      ],
+      "evidenceStatus": "unknown",
+      "confidence": "high",
+      "designImplication": "Do not imitate a guessed competitor; keep positioning evidence-based and modest until local research is possible.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:28:00+07:00"
+    },
+    {
+      "id": "F-058",
+      "stage": "P3",
+      "category": "brand",
+      "statement": "The proposed brand essence is 'Satu tempat untuk makan dan ngopi dalam satu kunjungan — tanpa perlu pindah, tanpa perlu menebak', combining the meal-plus-coffee offer with the removal of pre-visit uncertainty.",
+      "sources": [
+        {
+          "type": "observation",
+          "reference": "strategy/brand_interpretation.json#brandEssence",
+          "capturedAt": "2026-12-03T20:37:00+07:00"
+        },
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#positioning",
+          "capturedAt": "2026-12-03T20:37:00+07:00"
+        }
+      ],
+      "evidenceStatus": "inferred",
+      "confidence": "medium",
+      "designImplication": "Site messaging should pair the meal-and-coffee offer with immediate practical answers; the essence is a working proposal, not a measured customer belief.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:37:00+07:00",
+      "notes": "B2D interpretation derived from R-001, R-003, R-010, R-015. Owner-described offer and intended advantage."
+    },
+    {
+      "id": "F-059",
+      "stage": "P3",
+      "category": "positioning",
+      "statement": "The proposed positioning is 'Café dan casual dining' with the promise 'Makan kenyang dan minum enak dalam satu kunjungan, tanpa harus pindah tempat lain', differentiated by a full food menu alongside coffee and non-coffee drinks.",
+      "sources": [
+        {
+          "type": "observation",
+          "reference": "strategy/brand_interpretation.json#positioning",
+          "capturedAt": "2026-12-03T20:37:00+07:00"
+        },
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#offer",
+          "capturedAt": "2026-12-03T20:37:00+07:00"
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "medium",
+      "designImplication": "Home and Menu must make the food range legible, not present Ruang Rasa as a coffee-only café; no superiority claim may be attached to the difference.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:37:00+07:00",
+      "notes": "Built from owner-confirmed menu categories; not benchmarked against competitors (R-014). Five menu categories and six focus items."
+    },
+    {
+      "id": "F-060",
+      "stage": "P3",
+      "category": "brand",
+      "statement": "The proposed dominant personality attributes are 'ramah dan menerima', 'terbuka dan apa adanya', and 'santai, tidak formal'.",
+      "sources": [
+        {
+          "type": "observation",
+          "reference": "strategy/brand_interpretation.json#personality.dominant",
+          "capturedAt": "2026-12-03T20:37:00+07:00"
+        }
+      ],
+      "evidenceStatus": "inferred",
+      "confidence": "medium",
+      "designImplication": "Tone should be everyday and plain-spoken, suitable for students and young professionals alike; no specialist or premium register.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:37:00+07:00",
+      "notes": "Inferred from audience breadth (R-003) and the information gap (R-010, R-015)."
+    },
+    {
+      "id": "F-061",
+      "stage": "P3",
+      "category": "brand",
+      "statement": "The proposed emotional attributes are 'tidak perlu ragu', 'diterima dan nyaman', and 'kenyang dan puas'.",
+      "sources": [
+        {
+          "type": "observation",
+          "reference": "strategy/brand_interpretation.json#personality.emotional",
+          "capturedAt": "2026-12-03T20:37:00+07:00"
+        }
+      ],
+      "evidenceStatus": "inferred",
+      "confidence": "medium",
+      "designImplication": "Design should reduce hesitation and signal a complete meal; these feelings must never be written as customer testimonials.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:37:00+07:00",
+      "notes": "Design intentions derived from R-010, R-015, R-003, R-011; no customer measurement."
+    },
+    {
+      "id": "F-062",
+      "stage": "P3",
+      "category": "brand",
+      "statement": "The owner's desired perception is recorded as: 'Ruang Rasa adalah tempat yang nyaman untuk menikmati makanan enak, minuman favorit, dan menghabiskan waktu bersama orang-orang terdekat', explicitly not luxurious or exclusive.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#brand-perception",
+          "capturedAt": "2026-12-03T20:37:00+07:00"
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "Treat as client_desired in all outputs; never present it as what customers currently say. Exclude luxury and exclusive visual codes.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:37:00+07:00",
+      "notes": "Owner statement; aspiration, not market perception."
+    },
+    {
+      "id": "F-063",
+      "stage": "P3",
+      "category": "constraint",
+      "statement": "The relationship between the current and desired identity is 'undetermined' because no logo, guideline, photography, or profile exists to audit; this is a brand build rather than a refinement.",
+      "sources": [
+        {
+          "type": "observation",
+          "reference": "internal/stages/P3-brand/v1/visual-audit.md",
+          "capturedAt": "2026-12-03T20:37:00+07:00"
+        }
+      ],
+      "evidenceStatus": "unknown",
+      "confidence": "high",
+      "designImplication": "P4 must label any palette, typeface, or mark as a new proposal, never as existing brand continuity; whether the PNG logo is kept is a blocking client decision.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:37:00+07:00",
+      "notes": "Asset inventory empty; R-013 unknown."
+    },
+    {
+      "id": "F-064",
+      "stage": "P3",
+      "category": "constraint",
+      "statement": "No interior, view, seating, or atmosphere may be depicted or described until photographs or a site visit exist.",
+      "sources": [
+        {
+          "type": "observation",
+          "reference": "strategy/brand_interpretation.json#visualConstraints",
+          "capturedAt": "2026-12-03T20:37:00+07:00"
+        }
+      ],
+      "evidenceStatus": "unknown",
+      "confidence": "high",
+      "designImplication": "Exclude atmosphere copy and placeholder interior imagery; structure and typography must carry the brand until real photographs exist.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:37:00+07:00",
+      "notes": "R-012 unknown; no images supplied."
+    },
+    {
+      "id": "F-065",
+      "stage": "P3",
+      "category": "constraint",
+      "statement": "Luxury, exclusive, and fine-dining visual codes are excluded because the audience is students and young professionals in everyday visit occasions, and the owner explicitly rejects a luxurious or exclusive impression.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#brand-perception",
+          "capturedAt": "2026-12-03T20:37:00+07:00"
+        },
+        {
+          "type": "observation",
+          "reference": "research/business_analysis.json#findings.R-003",
+          "capturedAt": "2026-12-03T20:37:00+07:00"
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "Art direction must feel accessible and everyday; reject dark-luxury, gold-foil, and fine-dining conventions.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:37:00+07:00",
+      "notes": "Owner: 'tidak ingin terlihat terlalu mewah atau eksklusif'. Everyday café occasions."
+    },
+    {
+      "id": "F-066",
+      "stage": "P3",
+      "category": "brand",
+      "statement": "Five voice principles are proposed: answer before selling, be concrete rather than adjectival, stay calm, speak as an equal, and write in Bahasa Indonesia with only established English café terms.",
+      "sources": [
+        {
+          "type": "observation",
+          "reference": "internal/stages/P3-brand/v1/messaging-platform.md#4-voice-principles",
+          "capturedAt": "2026-12-03T20:37:00+07:00"
+        }
+      ],
+      "evidenceStatus": "inferred",
+      "confidence": "medium",
+      "designImplication": "Copy should lead with facts, use short declarative sentences, and avoid superlatives, urgency devices, and luxury vocabulary.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:37:00+07:00",
+      "notes": "Inferred from R-010, R-015, R-003 and the approved language requirement."
+    },
+    {
+      "id": "F-067",
+      "stage": "P3",
+      "category": "prohibited_claim",
+      "statement": "Ten categories of claim are prohibited until evidenced: prices and affordability, best-sellers, ratings and testimonials, awards, founding history, facilities such as Wi-Fi and outlets, interior and atmosphere, halal/organic/specialty provenance, reservations and events, and named-competitor or 'best in Bandung' comparisons.",
+      "sources": [
+        {
+          "type": "observation",
+          "reference": "strategy/brand_interpretation.json#prohibitedClaims",
+          "capturedAt": "2026-12-03T20:37:00+07:00"
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "All content in P5–P7 must pass this list; the absence of a claim must be visible in layout, not filled with a placeholder assertion.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:37:00+07:00",
+      "notes": "Derived from R-011, R-012, R-013, R-014 and the absence of sales, review, and facility data."
+    },
+    {
+      "id": "F-068",
+      "stage": "P3",
+      "category": "risk",
+      "statement": "The meal-plus-coffee difference is owner-perceived and has not been tested against any competitor, so it may not be distinctive in the actual trade area.",
+      "sources": [
+        {
+          "type": "observation",
+          "reference": "research/business_analysis.json#findings.R-014",
+          "capturedAt": "2026-12-03T20:37:00+07:00"
+        }
+      ],
+      "evidenceStatus": "unknown",
+      "confidence": "high",
+      "designImplication": "Positioning stays modest and descriptive; re-test if the owner supplies a trade area or competitor menus before or after launch.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:37:00+07:00",
+      "notes": "No competitor named, visited, or measured."
+    },
+    {
+      "id": "F-069",
+      "stage": "P3",
+      "category": "risk",
+      "statement": "In a market that competes increasingly on interior and visual image, Ruang Rasa's stated difference is product range — a difference that is harder to convey through photography than an interior, and no photography exists yet.",
+      "sources": [
+        {
+          "type": "observation",
+          "reference": "research/business_analysis.json#findings.R-002",
+          "capturedAt": "2026-12-03T20:37:00+07:00"
+        },
+        {
+          "type": "observation",
+          "reference": "research/business_analysis.json#findings.R-012",
+          "capturedAt": "2026-12-03T20:37:00+07:00"
+        }
+      ],
+      "evidenceStatus": "inferred",
+      "confidence": "medium",
+      "designImplication": "Message structure and menu presentation must carry the difference; art direction cannot rely on atmosphere to do the work.",
+      "clientFacing": false,
+      "recordedAt": "2026-12-03T20:37:00+07:00",
+      "notes": "Visual and spatial competition reported by Bandung Bergerak. No physical-environment evidence."
+    },
+    {
+      "id": "F-070",
+      "stage": "P3",
+      "category": "constraint",
+      "statement": "The approved P2 analysis contains a dangling reference to a non-existent finding R-016; it is recorded as an erratum and no later stage may cite it.",
+      "sources": [
+        {
+          "type": "other",
+          "reference": "internal/stages/P2-research/v1/erratum-01.md",
+          "capturedAt": "2026-12-03T20:37:00+07:00"
+        }
+      ],
+      "evidenceStatus": "verified",
+      "confidence": "high",
+      "designImplication": "P3 and later stages cite R-010 and R-015 for the customer-experience dimension instead; no conclusion depends on R-016.",
+      "clientFacing": false,
+      "recordedAt": "2026-12-03T20:37:00+07:00",
+      "notes": "Found during P3 preparation; approved P2 files preserved unchanged."
+    },
+    {
+      "id": "F-071",
+      "stage": "P4",
+      "category": "art_direction",
+      "statement": "Three distinct art directions were developed: C-01 Meja Panjang (banded sequence performing the meal-plus-coffee visit), C-02 Papan Menu (information-first board, viable without photography), and C-03 Satu Ruang (low-density single-image spatial direction).",
+      "sources": [
+        {
+          "type": "observation",
+          "reference": "design/art-direction.json#concepts",
+          "capturedAt": "2026-12-03T20:45:00+07:00"
+        }
+      ],
+      "evidenceStatus": "inferred",
+      "confidence": "medium",
+      "designImplication": "The client must choose a territory before UX structure or design system work begins; each direction implies different content and production requirements.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:45:00+07:00"
+    },
+    {
+      "id": "F-072",
+      "stage": "P4",
+      "category": "art_direction",
+      "statement": "C-01 Meja Panjang is the recommended direction because it both performs the positioning through layout and gives menu, price, location, and hours designed prominence, without requiring interior photography.",
+      "sources": [
+        {
+          "type": "observation",
+          "reference": "design/art-direction.json#recommendation",
+          "capturedAt": "2026-12-03T20:45:00+07:00"
+        }
+      ],
+      "evidenceStatus": "inferred",
+      "confidence": "medium",
+      "designImplication": "Adoption would make the pairing rule (one food joined to one drink) the site's signature element, and would require an 8–14 frame paired food-and-drink photo set.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:45:00+07:00"
+    },
+    {
+      "id": "F-073",
+      "stage": "P4",
+      "category": "constraint",
+      "statement": "C-02 Papan Menu is the only direction that reaches full quality with zero photography, making it the lowest-cost fallback if no photo production is possible.",
+      "sources": [
+        {
+          "type": "observation",
+          "reference": "design/art-direction.json#concepts.1",
+          "capturedAt": "2026-12-03T20:45:00+07:00"
+        }
+      ],
+      "evidenceStatus": "inferred",
+      "confidence": "high",
+      "designImplication": "If the owner cannot supply or commission photography, the information-first direction should replace the recommendation rather than force placeholder imagery.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:45:00+07:00"
+    },
+    {
+      "id": "F-074",
+      "stage": "P4",
+      "category": "risk",
+      "statement": "C-03 Satu Ruang cannot be evaluated before an interior shoot, because the space has never been photographed or visited and the direction depends entirely on the quality of that space.",
+      "sources": [
+        {
+          "type": "observation",
+          "reference": "design/art-direction.json#concepts.2",
+          "capturedAt": "2026-12-03T20:45:00+07:00"
+        },
+        {
+          "type": "other",
+          "reference": "research/business_analysis.json#findings.R-012",
+          "capturedAt": "2026-12-03T20:45:00+07:00"
+        }
+      ],
+      "evidenceStatus": "unknown",
+      "confidence": "high",
+      "designImplication": "Selecting C-03 before a shoot is a financial risk; it is presented as an option with an explicit dependency, not as a safe choice.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:45:00+07:00"
+    },
+    {
+      "id": "F-075",
+      "stage": "P4",
+      "category": "constraint",
+      "statement": "No client references, moodboards, or dislikes were supplied; three public websites were analyzed for composition only, with unknown licences and no assets stored or copied.",
+      "sources": [
+        {
+          "type": "observation",
+          "reference": "internal/stages/P4-art-direction/v1/moodboard.md",
+          "capturedAt": "2026-12-03T20:45:00+07:00"
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "Directions derive from evidence rather than a shared visual mood; the client should confirm the territory before P6 commits to any surface treatment.",
+      "clientFacing": false,
+      "recordedAt": "2026-12-03T20:45:00+07:00"
+    },
+    {
+      "id": "F-076",
+      "stage": "P4",
+      "category": "art_direction",
+      "statement": "The three directions differ by unit of composition — band for C-01, row for C-02, viewport for C-03 — rather than by palette or typeface, and each makes a different production trade-off.",
+      "sources": [
+        {
+          "type": "observation",
+          "reference": "internal/stages/P4-art-direction/v1/direction-options.md#distinctiveness-check",
+          "capturedAt": "2026-12-03T20:45:00+07:00"
+        }
+      ],
+      "evidenceStatus": "inferred",
+      "confidence": "high",
+      "designImplication": "The choice is strategic, not cosmetic; combining directions would require recording the base concept and the borrowed characteristics explicitly.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:45:00+07:00"
+    },
+    {
+      "id": "F-077",
+      "stage": "P5",
+      "category": "ia",
+      "statement": "The site is structured as six flat pages directly under Home (Beranda, Menu, Tentang Kami, Galeri, Lokasi & Jam Buka, Kontak) with five primary navigation labels and Kontak in the secondary slot.",
+      "sources": [
+        {
+          "type": "observation",
+          "reference": "experience/sitemap.json",
+          "capturedAt": "2026-12-03T20:52:00+07:00"
+        },
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#website",
+          "capturedAt": "2026-12-03T20:52:00+07:00"
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "No nested navigation, dropdowns, or breadcrumbs are needed; six pages map to one flat navigation and one persistent directions action.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:52:00+07:00"
+    },
+    {
+      "id": "F-078",
+      "stage": "P5",
+      "category": "ia",
+      "statement": "The Home page is the persuasion surface and the Location page is the decision surface; both carry the directions action so the visitor never has to back-track.",
+      "sources": [
+        {
+          "type": "observation",
+          "reference": "experience/user-flows.json",
+          "capturedAt": "2026-12-03T20:52:00+07:00"
+        },
+        {
+          "type": "other",
+          "reference": "research/business_analysis.json#findings.R-009",
+          "capturedAt": "2026-12-03T20:52:00+07:00"
+        }
+      ],
+      "evidenceStatus": "inferred",
+      "confidence": "medium",
+      "designImplication": "Location must lead with address, hours, and directions rather than with brand storytelling, because search arrivals land there directly.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:52:00+07:00"
+    },
+    {
+      "id": "F-079",
+      "stage": "P5",
+      "category": "ia",
+      "statement": "No FAQ page is created; answers to recurring pre-visit questions are embedded in the menu, location, and contact sections instead.",
+      "sources": [
+        {
+          "type": "other",
+          "reference": "research/business_analysis.json#findings.R-010",
+          "capturedAt": "2026-12-03T20:52:00+07:00"
+        }
+      ],
+      "evidenceStatus": "inferred",
+      "confidence": "medium",
+      "designImplication": "Content must answer menu, price, location, and hours in place; a separate help page would split the information the visitor came for.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:52:00+07:00"
+    },
+    {
+      "id": "F-080",
+      "stage": "P5",
+      "category": "constraint",
+      "statement": "Every business-critical content item is currently missing and owner-supplied: address, opening hours, menu with prices, WhatsApp number, Instagram URL, and all photography.",
+      "sources": [
+        {
+          "type": "observation",
+          "reference": "experience/content-requirements.json",
+          "capturedAt": "2026-12-03T20:52:00+07:00"
+        },
+        {
+          "type": "other",
+          "reference": "inputs/asset-inventory.json",
+          "capturedAt": "2026-12-03T20:52:00+07:00"
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "The structure can be built but not launched; these items are launch blockers, not nice-to-haves, and each must have an owner and a date.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:52:00+07:00"
+    },
+    {
+      "id": "F-081",
+      "stage": "P5",
+      "category": "requirement",
+      "statement": "Menu editing without code is a requirement, but no mechanism is chosen; options range from freelancer-edited content files to a headless CMS, with the decision deferred to P6.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#maintenance-and-language",
+          "capturedAt": "2026-12-03T20:52:00+07:00"
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "Update frequency is only described as every few months and irregular; a CMS may not be justified, so the decision must be made on evidence rather than assumption.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:52:00+07:00"
+    },
+    {
+      "id": "F-082",
+      "stage": "P5",
+      "category": "ia",
+      "statement": "No contact form is included; contact is limited to WhatsApp and Instagram because there is no confirmed inbox owner or backend.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#conversion",
+          "capturedAt": "2026-12-03T20:52:00+07:00"
+        }
+      ],
+      "evidenceStatus": "inferred",
+      "confidence": "medium",
+      "designImplication": "The WhatsApp number must be shown as readable, copyable text as well as a deep link, since there is no form fallback.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:52:00+07:00"
+    },
+    {
+      "id": "F-083",
+      "stage": "P5",
+      "category": "risk",
+      "statement": "Site and Google Business Profile hours will be read side by side; divergence would trigger failed visits and damage trust in both sources.",
+      "sources": [
+        {
+          "type": "other",
+          "reference": "research/business_analysis.json#findings.R-008",
+          "capturedAt": "2026-12-03T20:52:00+07:00"
+        },
+        {
+          "type": "observation",
+          "reference": "internal/stages/P5-ux-ia/v1/requirements.md#integrations",
+          "capturedAt": "2026-12-03T20:52:00+07:00"
+        }
+      ],
+      "evidenceStatus": "inferred",
+      "confidence": "high",
+      "designImplication": "Show a last-verified date for hours, require monthly owner confirmation, and update both sources together.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T20:52:00+07:00"
+    },
+    {
+      "id": "F-084",
+      "stage": "P5",
+      "category": "requirement",
+      "statement": "Accessibility target is WCAG 2.2 AA, with mobile-first constraints: directions within the first screen, 44px tap targets, no horizontal scroll at 320px, and essential actions usable without JavaScript.",
+      "sources": [
+        {
+          "type": "observation",
+          "reference": "internal/stages/P5-ux-ia/v1/requirements.md#accessibility",
+          "capturedAt": "2026-12-03T20:52:00+07:00"
+        }
+      ],
+      "evidenceStatus": "inferred",
+      "confidence": "high",
+      "designImplication": "P6 must verify contrast with real values, provide focus states and a map text alternative, and avoid hover-only navigation.",
+      "clientFacing": false,
+      "recordedAt": "2026-12-03T20:52:00+07:00"
+    },
+    {
+      "id": "F-085",
+      "stage": "P6",
+      "category": "design",
+      "statement": "Typography uses two licensed voices: Fraunces 500 for display and dish names, and IBM Plex Sans 400/500/600 for body, prices, hours and labels, with tabular numerals for all prices.",
+      "sources": [
+        {
+          "type": "observation",
+          "reference": "design/typography.json",
+          "capturedAt": "2026-12-03T21:10:00+07:00"
+        },
+        {
+          "type": "other",
+          "reference": "design/art-direction.json#concepts.C-01.typographyDirection",
+          "capturedAt": "2026-12-03T21:10:00+07:00"
+        }
+      ],
+      "evidenceStatus": "inferred",
+      "confidence": "high",
+      "designImplication": "Both families are SIL OFL 1.1 and can be self-hosted. Display never carries long copy and prices never use the display face, so the price-transparency goal is not softened by character.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T21:10:00+07:00"
+    },
+    {
+      "id": "F-086",
+      "stage": "P6",
+      "category": "design",
+      "statement": "The palette is a warm paper ground (#F6F1E7), ink text (#1F1B16), a brown-black display ink (#2E231A) and a single rust accent (#A6401F) reserved for the directions action and active navigation.",
+      "sources": [
+        {
+          "type": "observation",
+          "reference": "design/color-palette.json",
+          "capturedAt": "2026-12-03T21:10:00+07:00"
+        },
+        {
+          "type": "other",
+          "reference": "design/art-direction.json#concepts.C-01.colorStrategy",
+          "capturedAt": "2026-12-03T21:10:00+07:00"
+        }
+      ],
+      "evidenceStatus": "inferred",
+      "confidence": "high",
+      "designImplication": "Colour is carried by photography, not the interface. The accent is a signal and never a background wash, which keeps the directions action unambiguous and avoids the excluded gold/brass and dark-luxury codes.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T21:10:00+07:00"
+    },
+    {
+      "id": "F-087",
+      "stage": "P6",
+      "category": "design",
+      "statement": "All fifteen text and non-text colour pairs used by the system pass WCAG AA; the tightest is accent on surface at 4.97:1 and the body text pair is 15.21:1.",
+      "sources": [
+        {
+          "type": "observation",
+          "reference": "design/color-palette.json#contrastChecks",
+          "capturedAt": "2026-12-03T21:10:00+07:00"
+        },
+        {
+          "type": "observation",
+          "reference": "internal/stages/P6-design-system/v1/accessibility.md",
+          "capturedAt": "2026-12-03T21:10:00+07:00"
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "No accessibility exception is requested. The accent may not be lightened, and no text may be placed over photography, because neither combination has headroom or a controlled background.",
+      "clientFacing": false,
+      "recordedAt": "2026-12-03T21:10:00+07:00"
+    },
+    {
+      "id": "F-088",
+      "stage": "P6",
+      "category": "design",
+      "statement": "The pairing rule is specified as a real component (CMP-04) with a hero, section-divider and menu-highlight variant, limited to one food and one drink and to three appearances on Home.",
+      "sources": [
+        {
+          "type": "observation",
+          "reference": "design/components.json#CMP-04",
+          "capturedAt": "2026-12-03T21:10:00+07:00"
+        },
+        {
+          "type": "other",
+          "reference": "design/art-direction.json#concepts.C-01.signatureElement",
+          "capturedAt": "2026-12-03T21:10:00+07:00"
+        }
+      ],
+      "evidenceStatus": "inferred",
+      "confidence": "high",
+      "designImplication": "The device carries the positioning rather than decorating the page. It must not render with unverified item names, so the Home pairings remain blocked until the menu is confirmed.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T21:10:00+07:00"
+    },
+    {
+      "id": "F-089",
+      "stage": "P6",
+      "category": "requirement",
+      "statement": "The component inventory is limited to fifteen components, each mapped to at least one approved page, with no carousel, tab set, modal gallery, accordion or contact form component.",
+      "sources": [
+        {
+          "type": "observation",
+          "reference": "design/components.json",
+          "capturedAt": "2026-12-03T21:10:00+07:00"
+        },
+        {
+          "type": "other",
+          "reference": "experience/sitemap.json#pages",
+          "capturedAt": "2026-12-03T21:10:00+07:00"
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "high",
+      "designImplication": "No component exists without a page and section that use it. This prevents a generic café template from re-entering the build through an unused component library.",
+      "clientFacing": false,
+      "recordedAt": "2026-12-03T21:10:00+07:00"
+    },
+    {
+      "id": "F-090",
+      "stage": "P6",
+      "category": "constraint",
+      "statement": "The system has no elevation, no dark mode, no gradients, no card stacks, no sticky header and no scroll-triggered motion; the only motion is 80–320ms state change and the mobile panel.",
+      "sources": [
+        {
+          "type": "observation",
+          "reference": "design/design-tokens.json#tokens",
+          "capturedAt": "2026-12-03T21:10:00+07:00"
+        },
+        {
+          "type": "observation",
+          "reference": "design/interaction-spec.json",
+          "capturedAt": "2026-12-03T21:10:00+07:00"
+        }
+      ],
+      "evidenceStatus": "inferred",
+      "confidence": "high",
+      "designImplication": "Hierarchy must come from scale, rule and space. A build that introduces shadow, card depth or a sticky bar is out of system even if it looks acceptable in isolation.",
+      "clientFacing": false,
+      "recordedAt": "2026-12-03T21:10:00+07:00"
+    },
+    {
+      "id": "F-091",
+      "stage": "P6",
+      "category": "asset_direction",
+      "statement": "Photography must be owner-supplied or commissioned, composed as paired frames of one dish and one drink on a real table, with 8–14 masters at 4:5, 3:2 and 1:1 and no stock, AI or borrowed interiors.",
+      "sources": [
+        {
+          "type": "observation",
+          "reference": "design/asset-direction.md",
+          "capturedAt": "2026-12-03T21:10:00+07:00"
+        },
+        {
+          "type": "other",
+          "reference": "research/business_analysis.json#findings.R-012",
+          "capturedAt": "2026-12-03T21:10:00+07:00"
+        }
+      ],
+      "evidenceStatus": "inferred",
+      "confidence": "high",
+      "designImplication": "The Home sequence cannot reach its intended quality without the paired set; Gallery and Menu thumbnails remain blocked. Missing images use the text-only or empty variant, never a placeholder image.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T21:10:00+07:00"
+    },
+    {
+      "id": "F-092",
+      "stage": "P6",
+      "category": "operations",
+      "statement": "A structured content file edited by the freelancer is recommended for launch menu updates; a headless CMS is not justified by the owner's reported update frequency of every few months and irregular.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#maintenance-and-language",
+          "capturedAt": "2026-12-03T21:10:00+07:00"
+        },
+        {
+          "type": "observation",
+          "reference": "internal/stages/P6-design-system/v1/usage.md#menu-update-mechanism",
+          "capturedAt": "2026-12-03T21:10:00+07:00"
+        }
+      ],
+      "evidenceStatus": "inferred",
+      "confidence": "medium",
+      "designImplication": "The decision remains with the client, but the default assumption for P7 is a content file plus a one-page update guide, not an admin interface. Revisit if updates become monthly or the owner insists on self-editing.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T21:10:00+07:00"
+    },
+    {
+      "id": "F-093",
+      "stage": "P6",
+      "category": "risk",
+      "statement": "Type rendering, focus visibility, keyboard order, 200% zoom and reduced motion are specified but not yet verified in a browser or assistive technology.",
+      "sources": [
+        {
+          "type": "observation",
+          "reference": "internal/stages/P6-design-system/v1/accessibility.md#verification-status",
+          "capturedAt": "2026-12-03T21:10:00+07:00"
+        },
+        {
+          "type": "observation",
+          "reference": "design/typography.json#limitations",
+          "capturedAt": "2026-12-03T21:10:00+07:00"
+        }
+      ],
+      "evidenceStatus": "unknown",
+      "confidence": "high",
+      "designImplication": "P7 must test at 390px, 768px and 1440px, with keyboard, screen reader and reduced motion, before delivery. P6 approval is approval of the specification, not proof of runtime accessibility.",
+      "clientFacing": false,
+      "recordedAt": "2026-12-03T21:10:00+07:00"
+    }
+  ]
+}

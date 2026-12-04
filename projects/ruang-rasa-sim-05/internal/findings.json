@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa-sim-05",
+  "findings": [
+    {
+      "id": "F-001",
+      "stage": "P0",
+      "category": "scope",
+      "statement": "Ruang Rasa requested: Five-page site: home, menu, story, location, contact.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "research/client_profile.json",
+          "capturedAt": "2026-12-03T16:07:16.844Z"
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "medium",
+      "designImplication": "Scope shapes page structure and the content to collect.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T16:07:16.844Z"
+    },
+    {
+      "id": "F-002",
+      "stage": "P1",
+      "category": "offer",
+      "statement": "The primary offer is Coffee, non-coffee drinks, and simple plates.",
+      "sources": [
+        {
+          "type": "client_statement",
+          "reference": "internal/stages/P1-discovery/v1/discovery-notes.md",
+          "capturedAt": "2026-12-03T16:07:16.844Z"
+        }
+      ],
+      "evidenceStatus": "observed",
+      "confidence": "medium",
+      "designImplication": "The primary offer determines the home page hierarchy.",
+      "clientFacing": true,
+      "recordedAt": "2026-12-03T16:07:16.844Z"
+    }
+  ]
+}

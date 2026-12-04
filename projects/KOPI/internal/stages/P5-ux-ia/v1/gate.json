@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "1.0.0",
+  "stage": "P5",
+  "version": 1,
+  "status": "approved",
+  "revisionOf": null,
+  "inputs": [
+    {
+      "path": "project.json",
+      "kind": "project_manifest",
+      "note": "P4 approved 2026-12-03T20:51:00+07:00 with C-01 selected; P5 current."
+    },
+    {
+      "path": "internal/stages/P4-art-direction/v1/gate.json",
+      "kind": "approval",
+      "note": "Approved P4 gate; C-01 Meja Panjang selected by Owner Ruang Rasa."
+    },
+    {
+      "path": "design/art-direction.json",
+      "kind": "stage_output",
+      "note": "Selected direction and its sequence, composition, and signature-element rules."
+    },
+    {
+      "path": "internal/stages/P4-art-direction/v1/art-direction.md",
+      "kind": "stage_output",
+      "note": "Direction rules: one idea per band, sequence order, deferred decisions."
+    },
+    {
+      "path": "strategy/brand_interpretation.json",
+      "kind": "stage_output",
+      "note": "Approved essence, positioning, constraints, and prohibited claims."
+    },
+    {
+      "path": "internal/stages/P3-brand/v1/messaging-platform.md",
+      "kind": "stage_output",
+      "note": "Message hierarchy and voice principles reflected in page copy requirements."
+    },
+    {
+      "path": "research/business_analysis.json",
+      "kind": "stage_output",
+      "note": "R-003, R-008, R-009, R-010, R-011, R-012, R-015 used for structure and flows."
+    },
+    {
+      "path": "research/business_profile.json",
+      "kind": "stage_output",
+      "note": "Website objectives, conversion priority, functional requirements, current state."
+    },
+    {
+      "path": "inputs/asset-inventory.json",
+      "kind": "client_input",
+      "note": "Empty; all business-critical content is marked missing."
+    },
+    {
+      "path": "/home/sauki/Developer/business-to-design/PIPELINE_CONTRACT.md",
+      "kind": "other",
+      "note": "Authoritative stage contract, section P5."
+    }
+  ],
+  "outputs": [
+    {
+      "path": "experience/sitemap.json",
+      "audience": "internal",
+      "note": "Page inventory, navigation, sections with purpose and content requirements, conversion points, scope notes."
+    },
+    {
+      "path": "experience/user-flows.json",
+      "audience": "internal",
+      "note": "Four journeys with steps, friction, conversion points, accessibility notes, and research references."
+    },
+    {
+      "path": "experience/page-structure.json",
+      "audience": "internal",
+      "note": "Section order and content hierarchy per page; mobile priorities."
+    },
+    {
+      "path": "experience/content-requirements.json",
+      "audience": "internal",
+      "note": "Seven content types, per-page content and gaps, content risks, all gaps owned."
+    },
+    {
+      "path": "experience/ux-proposal.md",
+      "audience": "internal",
+      "note": "Readable UX and scope proposal with sitemap, purposes, journeys, requirements, decisions."
+    },
+    {
+      "path": "internal/stages/P5-ux-ia/v1/sitemap.md",
+      "audience": "internal",
+      "note": "Hierarchy, navigation, exclusions and rationale."
+    },
+    {
+      "path": "internal/stages/P5-ux-ia/v1/page-inventory.md",
+      "audience": "internal",
+      "note": "Per-page audience, goal, sections, content status, blockers."
+    },
+    {
+      "path": "internal/stages/P5-ux-ia/v1/user-flows.md",
+      "audience": "internal",
+      "note": "Journeys, friction, conversions, assumptions."
+    },
+    {
+      "path": "internal/stages/P5-ux-ia/v1/content-model.md",
+      "audience": "internal",
+      "note": "Content types and fields, owner supply list, drafting scope, risks."
+    },
+    {
+      "path": "internal/stages/P5-ux-ia/v1/requirements.md",
+      "audience": "internal",
+      "note": "Functional, integration, SEO, accessibility, mobile, maintenance, measurement requirements."
+    },
+    {
+      "path": "internal/stages/P5-ux-ia/v1/gate.json",
+      "audience": "internal",
+      "note": "This gate record."
+    },
+    {
+      "path": "client/reviews/ia-review.md",
+      "audience": "client",
+      "note": "Curated structure review; released only after approval."
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "validatedAt": "2026-12-03T20:56:00+07:00",
+    "validatedBy": "B2D agent via scripts/validate.mjs",
+    "checks": [
+      {
+        "id": "schema",
+        "status": "pass",
+        "notes": "All four experience/*.json files validate against their schemas; internal/findings.json validates."
+      },
+      {
+        "id": "every-page-has-purpose-audience-goal",
+        "status": "pass",
+        "notes": "Six pages each record purpose, audience need, business goal, CTA, and at least one section."
+      },
+      {
+        "id": "every-section-has-purpose-and-content",
+        "status": "pass",
+        "notes": "All 24 sections record purpose, audience need, content requirements, CTA (nullable), and business goal."
+      },
+      {
+        "id": "primary-journey-covers-conversion",
+        "status": "pass",
+        "notes": "UF-01 runs from Instagram entry to a directions click on P-05; UF-02 covers the Google/Maps entry to the same conversion."
+      },
+      {
+        "id": "page-and-section-references-resolve",
+        "status": "pass",
+        "notes": "Navigation page IDs, flow step page IDs, page-structure page and section IDs, and content-requirements page IDs all resolve to the sitemap."
+      },
+      {
+        "id": "content-gaps-owned",
+        "status": "pass",
+        "notes": "Every content gap names an owner (Owner Ruang Rasa, B2D draft, or photographer) and a status; none is filled with invented copy."
+      },
+      {
+        "id": "mobile-and-accessibility-addressed",
+        "status": "pass",
+        "notes": "Seven mobile priorities and ten accessibility requirements recorded; WCAG 2.2 AA named as the target with contrast verification deferred to P6."
+      },
+      {
+        "id": "scope-matches-engagement",
+        "status": "pass",
+        "notes": "Six confirmed pages only; no reservation, ordering, form, blog, or FAQ page added. Exclusions are stated with reasons. No change requests raised."
+      },
+      {
+        "id": "client-review-curated",
+        "status": "pass",
+        "notes": "Client review contains the page set, Home order, exclusions, content requests, and decisions; no internal scoring or speculative claims."
+      },
+      {
+        "id": "no-premature-visual-specification",
+        "status": "pass",
+        "notes": "No grid, spacing token, colour value, or component style specified; only section order and hierarchy."
+      },
+      {
+        "id": "validator-pass",
+        "status": "pass",
+        "notes": "node scripts/validate.mjs passed for this workspace."
+      }
+    ]
+  },
+  "approval": {
+    "required": true,
+    "approvedBy": "Owner Ruang Rasa",
+    "approvedAt": "2026-12-03T20:59:00+07:00",
+    "notes": "P5 v1 approved by the owner on 2026-12-03: six-page sitemap, navigation labels, Home section order, and content responsibilities accepted. Menu presentation and the menu-update mechanism remain open and are carried into P6. All missing business content remains a launch blocker."
+  },
+  "openIssues": [
+    "All business-critical content is missing: address, opening hours, menu with prices, WhatsApp number, Instagram URL, and photography. These are launch blockers.",
+    "Menu presentation undecided: full list with descriptions (C-01) or dense price board (C-02 characteristic).",
+    "Menu update mechanism undecided: freelancer-edited content files, owner-editable files, headless CMS, or spreadsheet-driven menu. Depends on real update frequency.",
+    "Google Business Profile ownership unverified, so site/profile consistency cannot be guaranteed.",
+    "No analytics, DM logs, or session data, so journeys and mobile-first assumptions are designed, not measured.",
+    "Photography owner and timing unconfirmed; the Gallery page cannot be populated.",
+    "Takeaway and delivery status unknown, so section S-21 may be omitted.",
+    "Logo keep-or-replace decision still open and blocks P6 execution.",
+    "If cookie-based analytics is introduced, a privacy notice becomes a scope change."
+  ],
+  "nextStage": "P6"
+}

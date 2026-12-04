@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa",
+  "createdAt": "2026-12-03T20:45:00+07:00",
+  "references": [
+    {
+      "id": "REF-01",
+      "source": "https://onyxcoffeelab.com",
+      "type": "website",
+      "analysis": {
+        "composition": "Long vertical editorial sequence: full-bleed image bands alternate with centred headline blocks, each band carrying one message. Content is stacked rather than arranged in a grid, so the page reads as a magazine scroll.",
+        "typography": "Moderate display scale against a small body size; heavy contrast between headline and supporting text. Lettering is used as image in several places (logo-type headlines replacing text).",
+        "spacing": "Generous vertical padding between bands, tight leading inside blocks. Density comes from the number of bands, not from compact text.",
+        "photography": "Product and portrait photography with warm neutral grounds; images carry the colour while the interface stays near-monochrome.",
+        "colorRelationships": "Off-white and warm beige grounds with near-black text; colour is delegated almost entirely to photography and to a handful of saturated accents in imagery.",
+        "interactionPatterns": "Hover reveals on product cards, carousels, and scroll-triggered band reveals. Motion is present but secondary to the reading sequence.",
+        "visualHierarchy": "One idea per band, clear single call to action beneath each. The visitor is never asked to choose between competing focal points."
+      },
+      "use": "Evidence for the 'one idea per band' rhythm and for letting photography carry colour. Informs Concept A's sequencing, not its surface.",
+      "credit": "Onyx Coffee Lab",
+      "license": "Unknown. Public site viewed for analysis only; no assets, layout, or code copied or stored.",
+      "copyingRisk": "High if imitated literally: the stacked full-bleed editorial band sequence is recognisable trade dress. Used only as structural evidence; no layout will be reproduced."
+    },
+    {
+      "id": "REF-02",
+      "source": "https://seycoffee.com",
+      "type": "website",
+      "analysis": {
+        "composition": "Sparse and near-symmetrical: one short statement, one full-width image, one paragraph block, repeated. Very few elements per screen.",
+        "typography": "Small, tightly set sans-serif used as a quiet voice; display scale is restrained rather than dramatic. Typography does the identity work that imagery would otherwise do.",
+        "spacing": "Large margins and long vertical gaps; the page breathes at the cost of information density.",
+        "photography": "Single documentary-style images, often overhead or process-focused, presented without overlays or decorative framing.",
+        "colorRelationships": "Near-monochrome, high-contrast text on light ground with almost no accent colour.",
+        "interactionPatterns": "Minimal. Standard navigation and inline links; little decorative interaction.",
+        "visualHierarchy": "Heading, image, paragraph, link — one path down the page with no competing modules."
+      },
+      "use": "Evidence for a low-density, statement-led direction and for typography carrying identity when imagery is scarce. Informs Concept C's restraint.",
+      "credit": "SEY Coffee",
+      "license": "Unknown. Public site viewed for analysis only; nothing copied or stored.",
+      "copyingRisk": "High for the monochrome sparse gallery pattern, which is a widespread style but easily imitated wholesale. Recorded as evidence, not as a template."
+    },
+    {
+      "id": "REF-03",
+      "source": "https://tanameracoffee.com",
+      "type": "website",
+      "analysis": {
+        "composition": "Multi-module commerce homepage: hero carousel, review cards, category grid, promotional countdown, news list, then a long outlet grid. Each module is a self-contained block.",
+        "typography": "Neutral sans across UI and headings with minimal display contrast; emphasis carried by price, label, and button weight rather than by type scale.",
+        "spacing": "Moderate padding; density is high because many modules compete in one scroll.",
+        "photography": "Product cut-outs on flat grounds, plus outlet cover photos with addresses beneath each card.",
+        "colorRelationships": "White ground with brand-colour accents in buttons and badges; photography provides the variation.",
+        "interactionPatterns": "Carousels, countdown timer, tabs, add-to-cart, outlet filter by region.",
+        "visualHierarchy": "Weak at page level — many equally weighted modules — but strong inside each card, where image, name, price, and action are tightly ordered."
+      },
+      "use": "Evidence of how an Indonesian café brand structures outlet and address information, and a cautionary example of module competition. Informs Concept B's address and hours treatment; its density is deliberately not adopted.",
+      "credit": "Tanamera Coffee Indonesia",
+      "license": "Unknown. Public site viewed for analysis only; nothing copied or stored.",
+      "copyingRisk": "High for the commerce module stack, outlet card pattern, and countdown. Only the information ordering (name, address, action) is noted; no visual pattern will be reproduced."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "C-01",
+      "name": "Meja Panjang",
+      "visualThesis": "The site is laid out like a table being set: one thing placed at a time, in the order a visit happens — drink, food, table, address.",
+      "designRationale": "The approved essence is a meal and a coffee in one visit. A sequence that presents the drink, then the food, then the table, then the way there dramatises that combination instead of merely stating it. It also answers the information gap by giving menu, price, location, and hours their own deliberate moments rather than burying them (R-010, R-015).",
+      "emotionalDirection": "Welcoming and generous, unhurried but not sparse. The feeling of being handed a menu and told to take your time.",
+      "typographyDirection": "A clear two-voice hierarchy: a warm, slightly characterful display voice for dish and section names, and a plain, highly legible text voice for prices, hours, and addresses. Display sizes stay moderate — the page is a table, not a poster. Final families deferred to P6.",
+      "colorStrategy": "Warm paper-like light ground as the dominant surface, ink-dark text, and one functional accent reserved for the directions action. Colour temperature warm but not creamy-sweet; no gold, no dark luxury surfaces. Final values deferred to P6.",
+      "photographyDirection": "Paired frames: one plated dish and one drink in the same composition or in an adjacent pair, shot on a real table. Honest, naturally lit, close to the guest's eye level. No stock, no staged pours, no interior claims until interior photos exist.",
+      "layoutPhilosophy": "Medium density, strong horizontal rhythm. Alternating full-width image bands and quiet text bands, one idea per band, with the sequence controlling pace. Generous margins around text; images allowed to run edge to edge.",
+      "signatureElement": "A recurring pairing rule: a thin horizontal line that always joins one food name to one drink name, used in the hero, in menu highlights, and as a section divider. It states the proposition every time it appears.",
+      "risks": [
+        "Depends on a real paired photo set that does not yet exist; the sequence is weak with placeholder images.",
+        "The pairing rule could become a decorative tic if repeated without content.",
+        "Warm paper grounds risk reading as generic 'artisan café' if the typography is not specific."
+      ],
+      "strengths": [
+        "Dramatises the approved positioning rather than describing it.",
+        "Gives practical information designed moments instead of footer treatment.",
+        "Works at medium density: enough rhythm to feel intentional, enough content to answer questions."
+      ],
+      "weaknesses": [
+        "Needs photography to reach its intended quality.",
+        "The sequence assumes a scroll; a visitor who lands mid-page on mobile may miss the proposition."
+      ],
+      "distinctiveness": "Compositional and sequential: meaning comes from the order of bands and the food-drink pairing rule. Concept B is informational and list-driven with almost no imagery; Concept C is spatial and low-density with a single dominant image. Meja Panjang is the only one where the layout itself performs the meal.",
+      "businessEvidence": ["R-003", "R-010", "R-015", "R-002"],
+      "accessibilityConsiderations": [
+        "Paired images need descriptive alt text that names the dish and drink, not 'food photo'.",
+        "Warm light grounds must still meet text contrast at body size; the accent colour may not be used for small text on the ground.",
+        "The pairing line must not be the only indicator of relationship; keep it adjacent to text labels."
+      ],
+      "productionConsiderations": [
+        "Requires one photo session producing 8–14 paired or adjacent food-and-drink frames.",
+        "Buildable as a static site with a small content collection for menu items.",
+        "Pairing rule is a simple repeating layout primitive, cheap to implement consistently."
+      ]
+    },
+    {
+      "id": "C-02",
+      "name": "Papan Menu",
+      "visualThesis": "The site behaves like the board outside a neighbourhood eatery: the menu, the prices, and the hours are the design, and nothing is hidden behind a photo.",
+      "designRationale": "The strongest business-specific evidence is that people ask the same four questions before visiting (R-010) and that price uncertainty delays them (R-015). This direction treats those answers as the primary content and the primary aesthetic. It is also the only direction that reaches full quality with zero photography, which matters because no images exist (R-012).",
+      "emotionalDirection": "Straightforward, unpretentious, quietly confident. The relief of a place that tells you what things cost.",
+      "typographyDirection": "Typography is the entire visual system: a sturdy, highly legible text face with a second, more expressive face used sparingly for section names and prices. Strong tabular alignment for the menu, dotted or ruled leaders between item and price, numerals treated as content rather than decoration. Final families deferred to P6.",
+      "colorStrategy": "A dark board-like surface for menu regions and a light reading surface for long text, or the inverse; high contrast either way. One accent for the directions action only. The palette is functional, not atmospheric — it cannot lean on materials it has never seen. Final values deferred to P6.",
+      "photographyDirection": "Minimal and optional: at most a small number of honest dish close-ups used as evidence, never as atmosphere. The direction must be complete and credible with no photographs at all.",
+      "layoutPhilosophy": "High density, list-driven, grid-disciplined. Two clear columns on desktop for the menu, one on mobile. Section headers act as signposts, not decoration. Rhythm comes from consistent row heights and rules, not from large images or varying band sizes.",
+      "signatureElement": "The board itself: a menu block styled as a physical board with item, description, and price aligned on a strict rule, reused on Home, Menu, and Location & Hours as the brand's most repeated object.",
+      "risks": [
+        "Dense list layouts can read as cheap or dated if the typography is not carefully crafted.",
+        "With no imagery, the site may fail to create desire in a market that competes visually (R-002).",
+        "Prices are currently unknown, so the signature element launches empty or with placeholders."
+      ],
+      "strengths": [
+        "Directly solves the strongest evidenced business problem.",
+        "Fully buildable before any photography exists.",
+        "Highest information clarity and best accessibility profile of the three.",
+        "Ages well; low dependence on visual trends."
+      ],
+      "weaknesses": [
+        "Weakest emotional pull; little to make someone want to come rather than merely decide.",
+        "Under-serves the atmosphere and occasion messages the owner wants to convey.",
+        "Relies almost entirely on copy quality and menu completeness."
+      ],
+      "distinctiveness": "Informational rather than compositional: the page is organised by data (item, price, hours) and the visual interest comes from typographic craft alone. Concept A sequences imagery and food-drink pairing; Concept C gives space and a single image dominance. Papan Menu is the only direction that would look complete with no photographs.",
+      "businessEvidence": ["R-010", "R-015", "R-012"],
+      "accessibilityConsiderations": [
+        "Dotted leaders and rules must not be the only alignment cue; keep item and price in the same reading order for screen readers.",
+        "High-density lists need clear heading structure so screen-reader users can skip sections.",
+        "Dark menu surfaces require checking contrast for secondary text, not only item names."
+      ],
+      "productionConsiderations": [
+        "Requires no photo production, making it the lowest-cost direction.",
+        "Menu content must be structured data so the board can be generated and updated without code.",
+        "Price display requires the verified menu before launch; placeholders must be visibly provisional."
+      ]
+    },
+    {
+      "id": "C-03",
+      "name": "Satu Ruang",
+      "visualThesis": "The site is built around one room at a time: a single large image, a short statement, and a lot of quiet space around it.",
+      "designRationale": "Café choice in Bandung is increasingly about the space and the image of the place (R-002), and the owner's desired perception is about comfort and time spent together. A spatial, low-density direction speaks to that desire more directly than a menu does. It is presented with an explicit warning: it depends on interior photography that does not exist and on an interior whose qualities are unknown (R-012).",
+      "emotionalDirection": "Calm, settled, slightly slow. The feeling of arriving somewhere quiet and putting your bag down.",
+      "typographyDirection": "A restrained hierarchy with a small text voice and a modest display face; type is set quietly and lets the image hold attention. Wide margins, short line lengths, few weights. Final families deferred to P6.",
+      "colorStrategy": "Near-monochrome with a single warm neutral and ink text; colour is carried by photography rather than by the interface. No bright accents except the directions action, which must still be unmistakable. Final values deferred to P6.",
+      "photographyDirection": "One dominant atmospheric image per screen — real interior, real light, real furniture, people only if they have consented. Absolutely no stock interiors, no borrowed rooms, no implied views. If the space does not photograph well, this direction must be revised rather than faked.",
+      "layoutPhilosophy": "Low density, strong vertical pacing, large negative space. One image and one idea per viewport; sections separated by long pauses. Navigation kept minimal so the image is not crowded.",
+      "signatureElement": "A single framed 'room' window: one large image with a thin inset border and a short caption block anchored to its lower corner, repeated as the site's main image treatment.",
+      "risks": [
+        "Cannot be judged honestly until the interior is photographed; the whole direction rests on an unseen space.",
+        "Low density pushes practical information down the page, working against the information-gap evidence.",
+        "Slow pacing can frustrate mobile visitors arriving from Instagram with a decision to make.",
+        "Highest risk of reading as a generic minimalist café site."
+      ],
+      "strengths": [
+        "Strongest emotional and atmospheric potential if the space is genuinely good.",
+        "Distinctive pacing in a market of dense café sites.",
+        "Photography-led approach matches how the audience discovers places on Instagram."
+      ],
+      "weaknesses": [
+        "Fully asset-dependent and currently unbuildable at intended quality.",
+        "Weakest fit with the 'no guessing' half of the brand essence.",
+        "Requires more copy discipline to avoid empty-sounding minimalism."
+      ],
+      "distinctiveness": "Spatial and atmospheric: the unit of composition is one room-sized image and silence around it. Concept A uses many paired images in sequence; Concept B uses almost none and organises by data. Satu Ruang is the only direction where the photograph of the place is the primary content.",
+      "businessEvidence": ["R-002", "R-012", "R-003"],
+      "accessibilityConsiderations": [
+        "Large images need real alt text describing the room, not 'interior'.",
+        "Low-density layouts must still expose hours, address, and directions within the first screens for keyboard and screen-reader users.",
+        "Text over imagery requires a guaranteed contrast layer, not an assumption about the photo."
+      ],
+      "productionConsiderations": [
+        "Requires a professional interior shoot, ideally at two times of day.",
+        "Image weight will be the main performance cost; needs responsive delivery and lazy loading.",
+        "Costs the most of the three directions and cannot start until a shoot is scheduled."
+      ]
+    }
+  ],
+  "recommendation": {
+    "conceptId": "C-01",
+    "rationale": "Meja Panjang is the only direction that performs the approved positioning instead of describing it, while still giving menu, price, location, and hours designed moments of their own. It balances the two halves of the brand essence: the meal-and-coffee combination is shown as a sequence, and the uncertainty problem is answered in the same structure. It does not require a full interior shoot to be credible, unlike Satu Ruang, and it can create desire in a visually competitive market, unlike Papan Menu, which is honest but emotionally flat.",
+    "tradeoffs": [
+      "Requires a paired food-and-drink photo set; until then it is a plan, not a finished look.",
+      "Less information-dense than Papan Menu, so menu scanning is slightly slower.",
+      "Softer and warmer than the other two, which makes it less immediately distinctive as a graphic identity.",
+      "Depends on the pairing rule being implemented consistently, or it degrades into a generic banded layout."
+    ]
+  },
+  "decision": {
+    "status": "approved",
+    "selectedConceptId": "C-01",
+    "combinedCharacteristics": [],
+    "notes": "Owner selected C-01 Meja Panjang as the direction on 2026-12-03. No characteristics were combined from other concepts. Rejected alternatives: C-02 Papan Menu (retained as the fallback if no photo production is possible) and C-03 Satu Ruang (deferred; unverifiable until an interior shoot). Photography, menu-page density, and the logo keep-or-replace decision remain open and are carried into P5/P6.",
+    "approvedBy": "Owner Ruang Rasa",
+    "approvedAt": "2026-12-03T20:51:00+07:00"
+  },
+  "limitations": [
+    "No client-supplied references, moodboards, or dislikes were provided; the three references are publicly available sites analyzed for structure only.",
+    "No photography, logo, interior images, or menu exist, so every direction is judged as a plan rather than against existing brand reality.",
+    "Reference licences are unknown; nothing is stored, copied, or reproduced, and all three carry high copying risk if imitated.",
+    "Interior and atmosphere qualities are unknown, which makes Concept C unverifiable until a site visit or photo set exists.",
+    "No budget was supplied, so production cost differences between directions cannot be quantified, only described.",
+    "Direction suitability cannot be tested with users; the recommendation rests on evidence fit and production feasibility."
+  ]
+}

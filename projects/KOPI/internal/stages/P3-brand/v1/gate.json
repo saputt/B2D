@@ -1,0 +1,176 @@
+{
+  "schemaVersion": "1.0.0",
+  "stage": "P3",
+  "version": 1,
+  "status": "approved",
+  "revisionOf": null,
+  "inputs": [
+    {
+      "path": "project.json",
+      "kind": "project_manifest",
+      "note": "P2 approved 2026-12-03T20:34:00+07:00; P3 current."
+    },
+    {
+      "path": "internal/stages/P2-research/v1/gate.json",
+      "kind": "approval",
+      "note": "Approved P2 gate, approved by Owner Ruang Rasa."
+    },
+    {
+      "path": "research/business_analysis.json",
+      "kind": "stage_output",
+      "note": "P2 findings R-001–R-015 used as the evidence base."
+    },
+    {
+      "path": "research/research-report.md",
+      "kind": "stage_output",
+      "note": "Readable P2 research report."
+    },
+    {
+      "path": "research/business_profile.json",
+      "kind": "stage_output",
+      "note": "Owner-confirmed offer, audience, brand perception, website objectives."
+    },
+    {
+      "path": "research/client_profile.json",
+      "kind": "stage_output",
+      "note": "Client identity, decision maker, contact."
+    },
+    {
+      "path": "internal/stages/P1-discovery/v1/discovery-notes.md",
+      "kind": "stage_output",
+      "note": "Owner statements on desired perception, offer, and hesitation points."
+    },
+    {
+      "path": "internal/stages/P2-research/v1/erratum-01.md",
+      "kind": "other",
+      "note": "Records the dangling R-016 reference found during P3; no P3 conclusion relies on it."
+    },
+    {
+      "path": "inputs/asset-inventory.json",
+      "kind": "client_input",
+      "note": "Empty. No logo, photography, menu document, or brand file was supplied."
+    },
+    {
+      "path": "/home/sauki/Developer/business-to-design/PIPELINE_CONTRACT.md",
+      "kind": "other",
+      "note": "Authoritative stage contract, section P3."
+    }
+  ],
+  "outputs": [
+    {
+      "path": "strategy/brand_interpretation.json",
+      "audience": "internal",
+      "note": "Structured essence, personality, perception, positioning, three separated identities, opportunities, constraints, prohibited claims, unknowns, limitations."
+    },
+    {
+      "path": "strategy/brand-strategy.md",
+      "audience": "internal",
+      "note": "Full synthesis with evidence table, positioning, voice, visual opportunities and constraints, decisions."
+    },
+    {
+      "path": "internal/stages/P3-brand/v1/brand-interpretation.md",
+      "audience": "internal",
+      "note": "Evidence traceability, reasoning, and refusals."
+    },
+    {
+      "path": "internal/stages/P3-brand/v1/messaging-platform.md",
+      "audience": "internal",
+      "note": "Audience, intent at arrival, message hierarchy, voice principles, prohibited claims, page mapping."
+    },
+    {
+      "path": "internal/stages/P3-brand/v1/visual-audit.md",
+      "audience": "internal",
+      "note": "Asset inventory result, current cues, licensing, and pre-P4 requirements."
+    },
+    {
+      "path": "internal/stages/P3-brand/v1/gate.json",
+      "audience": "internal",
+      "note": "This gate record."
+    },
+    {
+      "path": "internal/stages/P2-research/v1/erratum-01.md",
+      "audience": "internal",
+      "note": "Reference-integrity correction for the approved P2 file."
+    },
+    {
+      "path": "client/brief/brand-brief.md",
+      "audience": "client",
+      "note": "Curated brand brief; released only after approval."
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "validatedAt": "2026-12-03T20:43:00+07:00",
+    "validatedBy": "B2D agent via scripts/validate.mjs",
+    "checks": [
+      {
+        "id": "schema",
+        "status": "pass",
+        "notes": "strategy/brand_interpretation.json validates against the brand-interpretation schema; internal/findings.json validates against the finding schema."
+      },
+      {
+        "id": "research-traceability",
+        "status": "pass",
+        "notes": "Every essence, personality, perception, positioning, opportunity, and constraint object references at least one existing R-### finding. No reference to the non-existent R-016."
+      },
+      {
+        "id": "current-vs-desired-separated",
+        "status": "pass",
+        "notes": "currentIdentity is 'unknown' with no visual cues; desiredIdentity is labelled observed (client statement); b2dInterpretation is separate and labelled inferred."
+      },
+      {
+        "id": "evidence-status-honest",
+        "status": "pass",
+        "notes": "Interpretations are inferred; owner statements are observed and marked client_desired; missing assets and competitor data are unknown; only documented facts such as the erratum are verified."
+      },
+      {
+        "id": "no-invented-proof",
+        "status": "pass",
+        "notes": "No history, founding year, award, certification, rating, customer count, or competitor measurement appears. Proof points are limited to owner-confirmed menu categories."
+      },
+      {
+        "id": "prohibited-claims-recorded",
+        "status": "pass",
+        "notes": "Ten prohibited claim categories recorded and restated in the messaging platform and client brief."
+      },
+      {
+        "id": "no-premature-visual-decisions",
+        "status": "pass",
+        "notes": "No colour, typeface, layout, component, logo, or imagery was selected. Visual opportunities are described as territories pending assets."
+      },
+      {
+        "id": "licensing-recorded",
+        "status": "pass",
+        "notes": "visual-audit.md records logo, photography, Instagram imagery, font, stock, and trademark rights status as unconfirmed."
+      },
+      {
+        "id": "client-brief-curated",
+        "status": "pass",
+        "notes": "Client brief contains the interpretation, positioning, voice, limits, decisions, and asset requests. No internal scoring or raw speculative notes."
+      },
+      {
+        "id": "validator-pass",
+        "status": "pass",
+        "notes": "node scripts/validate.mjs passed for this workspace after the findings schema fix."
+      }
+    ]
+  },
+  "approval": {
+    "required": true,
+    "approvedBy": "Owner Ruang Rasa",
+    "approvedAt": "2026-12-03T20:44:00+07:00",
+    "notes": "P3 v1 approved by the owner on 2026-12-03. The interpretation and messaging platform are accepted as the working brand basis. The logo keep-or-replace decision remains open and must be resolved within P4; current identity stays recorded as unknown."
+  },
+  "openIssues": [
+    "Logo decision unresolved: keep the existing PNG or treat the identity as new. This blocks P4.",
+    "No logo, brand guideline, typography, colour reference, photography, or Instagram profile exists to audit; current identity is unknown, not weak.",
+    "No interior or storefront photography, so atmosphere cannot be depicted or described.",
+    "Menu categories are owner-described only; prices, portions, and current availability are unverified.",
+    "Positioning difference (meal plus coffee) is untested against competitors; no competitor was named or measured.",
+    "Address, opening hours, WhatsApp number, Instagram URL, and Google Business Profile access remain unknown.",
+    "No customer language (reviews, DMs, interviews), so voice is inferred from a single stakeholder.",
+    "Dangling R-016 reference in the approved P2 analysis is recorded in erratum-01.md; later gates must not cite it.",
+    "Budget and timeline unknown, limiting photography and identity scope recommendations."
+  ],
+  "nextStage": "P4"
+}

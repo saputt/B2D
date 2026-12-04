@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa",
+  "createdAt": "2026-12-03T21:05:00+07:00",
+  "sourceConceptId": "C-01",
+  "roles": {
+    "primary": {
+      "hex": "#2E231A",
+      "usage": "Display headings, the provisional wordmark and the ink of the pairing rule. A warm brown-black, softer than body ink so large Fraunces lines do not feel printed in pure black."
+    },
+    "secondary": {
+      "hex": "#6D5B47",
+      "usage": "Secondary headings and quiet meta text where body ink would be too hard, such as the category name above a menu item group."
+    },
+    "accent": {
+      "hex": "#A6401F",
+      "usage": "The single functional accent: the directions action, active navigation and outlined emphasis. Never a background wash, gradient or decorative type."
+    },
+    "background": {
+      "hex": "#F6F1E7",
+      "usage": "Warm paper page ground on every page, and the label colour on accent-filled buttons."
+    },
+    "surface": {
+      "hex": "#EDE5D6",
+      "usage": "One step deeper than the ground for the hours block, footer and quiet bands. Used as a full-width band, never a floating card."
+    },
+    "text": {
+      "hex": "#1F1B16",
+      "usage": "Default body copy and the focus ring. The darkest value in the system."
+    },
+    "muted": {
+      "hex": "#5F574B",
+      "usage": "Supporting copy, menu descriptions, captions and the last-verified note. Never used for the only copy of an essential fact."
+    },
+    "border": {
+      "hex": "#877D6B",
+      "usage": "Hairline separators, image frames, map frame and any boundary that must remain perceivable. Chosen to clear 3:1 against both ground and surface."
+    },
+    "interactive": {
+      "hex": "#A6401F",
+      "usage": "Links and primary actions. Aliases the accent so interaction states can diverge from decorative use later without redefining the brand accent."
+    }
+  },
+  "states": {
+    "hover": "#8A3216",
+    "focus": "#1F1B16",
+    "active": "#6E2710",
+    "disabled": "#C4BAA9"
+  },
+  "contrastChecks": [
+    {
+      "foregroundRole": "text",
+      "backgroundRole": "background",
+      "purpose": "Body copy on the page ground.",
+      "ratio": 15.21,
+      "minimum": 4.5,
+      "passesAA": true
+    },
+    {
+      "foregroundRole": "text",
+      "backgroundRole": "surface",
+      "purpose": "Body copy on the deeper band surface.",
+      "ratio": 13.68,
+      "minimum": 4.5,
+      "passesAA": true
+    },
+    {
+      "foregroundRole": "primary",
+      "backgroundRole": "background",
+      "purpose": "Large display headings on the ground.",
+      "ratio": 13.6,
+      "minimum": 3,
+      "passesAA": true
+    },
+    {
+      "foregroundRole": "primary",
+      "backgroundRole": "surface",
+      "purpose": "Large display headings on the deeper band surface.",
+      "ratio": 12.23,
+      "minimum": 3,
+      "passesAA": true
+    },
+    {
+      "foregroundRole": "secondary",
+      "backgroundRole": "background",
+      "purpose": "Secondary headings and meta text on the ground.",
+      "ratio": 5.76,
+      "minimum": 4.5,
+      "passesAA": true
+    },
+    {
+      "foregroundRole": "secondary",
+      "backgroundRole": "surface",
+      "purpose": "Secondary headings and meta text on the deeper band surface.",
+      "ratio": 5.18,
+      "minimum": 4.5,
+      "passesAA": true
+    },
+    {
+      "foregroundRole": "muted",
+      "backgroundRole": "background",
+      "purpose": "Menu descriptions, captions and last-verified notes on the ground.",
+      "ratio": 6.32,
+      "minimum": 4.5,
+      "passesAA": true
+    },
+    {
+      "foregroundRole": "muted",
+      "backgroundRole": "surface",
+      "purpose": "Menu descriptions, captions and last-verified notes on the deeper band surface.",
+      "ratio": 5.69,
+      "minimum": 4.5,
+      "passesAA": true
+    },
+    {
+      "foregroundRole": "accent",
+      "backgroundRole": "background",
+      "purpose": "Accent text links and the text label of an outlined action on the ground.",
+      "ratio": 5.53,
+      "minimum": 4.5,
+      "passesAA": true
+    },
+    {
+      "foregroundRole": "accent",
+      "backgroundRole": "surface",
+      "purpose": "Accent text links and outlined actions on the deeper band surface.",
+      "ratio": 4.97,
+      "minimum": 4.5,
+      "passesAA": true
+    },
+    {
+      "foregroundRole": "interactive",
+      "backgroundRole": "background",
+      "purpose": "Interactive link text on the page ground.",
+      "ratio": 5.53,
+      "minimum": 4.5,
+      "passesAA": true
+    },
+    {
+      "foregroundRole": "interactive",
+      "backgroundRole": "surface",
+      "purpose": "Interactive link text on the deeper band surface.",
+      "ratio": 4.97,
+      "minimum": 4.5,
+      "passesAA": true
+    },
+    {
+      "foregroundRole": "background",
+      "backgroundRole": "accent",
+      "purpose": "Paper-coloured label on a filled accent button.",
+      "ratio": 5.53,
+      "minimum": 4.5,
+      "passesAA": true
+    },
+    {
+      "foregroundRole": "border",
+      "backgroundRole": "background",
+      "purpose": "Perceivable hairline and image frame on the ground; non-text contrast.",
+      "ratio": 3.6,
+      "minimum": 3,
+      "passesAA": true
+    },
+    {
+      "foregroundRole": "border",
+      "backgroundRole": "surface",
+      "purpose": "Perceivable hairline and image frame on the deeper band surface; non-text contrast.",
+      "ratio": 3.24,
+      "minimum": 3,
+      "passesAA": true
+    }
+  ],
+  "artDirectionRelation": "C-01 Meja Panjang asks for a warm paper ground, ink rules, colour delegated to photography, and one functional accent for the directions action. The palette implements exactly that: a warm off-white ground (#F6F1E7) with one deeper paper band (#EDE5D6), a brown-black ink family for display and body, a muted brown-grey for supporting text, and a single rust accent (#A6401F) that reads as sambal or brick rather than gold or brass. The signature pairing rule is drawn in primary ink (#2E231A), not in the accent, so the accent stays a signal. No gradients, no dark luxury surfaces, no pastel, no neon, no second decorative colour. Photography supplies the saturation.",
+  "limitations": [
+    "All ratios are computed from the HEX values in this file using the WCAG 2.x relative-luminance formula; they do not account for opacity, image overlays, anti-aliasing or display calibration.",
+    "No dark mode exists and none is planned, because C-01 excludes dark luxury surfaces. The system is single-theme by decision.",
+    "The accent was not tested against real food photography; no text is ever placed over an image, so this is a rule rather than an untested combination.",
+    "Disabled (#C4BAA9) is exempt from contrast minimums and must not be the only means of signalling an unavailable control; the label also changes to muted and the control loses its underline or fill.",
+    "The palette is a new proposal, not a match to an existing brand; no brand colours were supplied and the logo decision is still open.",
+    "Colour vision deficiency was checked conceptually (accent is distinguished by shape and underline, not colour alone) but not simulated in a browser."
+  ]
+}

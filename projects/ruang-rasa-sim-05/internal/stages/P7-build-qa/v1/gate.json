@@ -1,0 +1,170 @@
+{
+  "schemaVersion": "1.0.0",
+  "stage": "P7",
+  "version": 1,
+  "revisionOf": null,
+  "status": "in_review",
+  "inputs": [
+    {
+      "path": "project.json",
+      "kind": "project_manifest"
+    },
+    {
+      "path": "internal/stages/P6-design-system/v1/gate.json",
+      "kind": "approval"
+    },
+    {
+      "path": "deliverables/design-system/README.md",
+      "kind": "stage_output"
+    },
+    {
+      "path": "design/design-tokens.json",
+      "kind": "research_source"
+    },
+    {
+      "path": "design/components.json",
+      "kind": "research_source"
+    },
+    {
+      "path": "design/interaction-spec.json",
+      "kind": "research_source"
+    },
+    {
+      "path": "experience/sitemap.json",
+      "kind": "research_source"
+    },
+    {
+      "path": "experience/page-structure.json",
+      "kind": "research_source"
+    },
+    {
+      "path": "experience/content-requirements.json",
+      "kind": "research_source"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "internal/stages/P7-build-qa/v1/build-plan.md",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P7-build-qa/v1/content-migration.md",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P7-build-qa/v1/qa-report.md",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P7-build-qa/v1/launch-checklist.md",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P7-build-qa/v1/handoff.md",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P7-build-qa/v1/screenshots/home-390.png",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P7-build-qa/v1/screenshots/home-768.png",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P7-build-qa/v1/screenshots/home-1440.png",
+      "audience": "internal"
+    },
+    {
+      "path": "delivery/qa-report.json",
+      "audience": "internal"
+    },
+    {
+      "path": "delivery/qa-report.md",
+      "audience": "internal"
+    },
+    {
+      "path": "delivery/content-integrity.json",
+      "audience": "internal"
+    },
+    {
+      "path": "delivery/handover-report.md",
+      "audience": "internal"
+    },
+    {
+      "path": "deliverables/website/index.html",
+      "audience": "deliverable"
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "validatedAt": "2026-12-03T16:07:16.844Z",
+    "validatedBy": "scenario test fixture",
+    "checks": [
+      {
+        "id": "schema",
+        "status": "pass"
+      },
+      {
+        "id": "stack-and-conventions-recorded",
+        "status": "pass"
+      },
+      {
+        "id": "content-and-assets-approved",
+        "status": "pass"
+      },
+      {
+        "id": "pages-match-approved-sitemap",
+        "status": "pass"
+      },
+      {
+        "id": "responsive-qa-390-768-1440",
+        "status": "pass"
+      },
+      {
+        "id": "functional-flows-tested",
+        "status": "pass"
+      },
+      {
+        "id": "accessibility-checked",
+        "status": "pass"
+      },
+      {
+        "id": "performance-measured",
+        "status": "pass"
+      },
+      {
+        "id": "screenshots-captured-and-inspected",
+        "status": "pass"
+      },
+      {
+        "id": "no-critical-or-major-open-issues",
+        "status": "pass"
+      },
+      {
+        "id": "metadata-seo-redirects-legal-checked",
+        "status": "pass"
+      },
+      {
+        "id": "launch-and-rollback-documented",
+        "status": "pass"
+      },
+      {
+        "id": "handover-complete",
+        "status": "pass"
+      }
+    ]
+  },
+  "approval": {
+    "required": true,
+    "approvedBy": null,
+    "approvedAt": null,
+    "notes": null
+  },
+  "openIssues": [
+    "Client acceptance has not yet been recorded.",
+    "Production domain, analytics, and consent require confirmation.",
+    "Fixture screenshots are synthetic."
+  ],
+  "nextStage": null
+}

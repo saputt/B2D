@@ -1,0 +1,334 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa-sim-05",
+  "createdAt": "2026-12-03T16:07:16.844Z",
+  "sourceStage": "P7",
+  "environment": {
+    "url": "http://localhost:4321",
+    "build": "fixture-build-cafe",
+    "browser": "Chromium 126",
+    "operatingSystem": "Linux"
+  },
+  "testedViewports": [
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "name": "tablet",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "pagesTested": [
+    "P-01",
+    "P-02",
+    "P-03",
+    "P-04"
+  ],
+  "functionalTests": [
+    {
+      "id": "FT-01",
+      "name": "Primary navigation reaches every approved page",
+      "category": "navigation",
+      "status": "pass",
+      "method": "Clicked every primary navigation item in the preview build.",
+      "evidence": "internal/stages/P7-build-qa/v1/screenshots/home-390.png",
+      "testedAt": "2026-12-03T16:07:16.844Z",
+      "notes": "Keyboard and pointer navigation both reach the approved pages."
+    },
+    {
+      "id": "FT-02",
+      "name": "Primary call to action works",
+      "category": "cta",
+      "status": "pass",
+      "method": "Activated the primary CTA on the home page and confirmed the target.",
+      "evidence": "internal/stages/P7-build-qa/v1/screenshots/home-1440.png",
+      "testedAt": "2026-12-03T16:07:16.844Z",
+      "notes": "The primary action resolves to the approved contact destination."
+    },
+    {
+      "id": "FT-03",
+      "name": "Mobile menu opens, closes, and navigates",
+      "category": "mobile_menu",
+      "status": "pass",
+      "method": "Opened and closed the mobile menu at 390px, then followed a link.",
+      "evidence": "internal/stages/P7-build-qa/v1/screenshots/home-390.png",
+      "testedAt": "2026-12-03T16:07:16.844Z",
+      "notes": "Menu is operable by touch and keyboard."
+    },
+    {
+      "id": "FT-04",
+      "name": "Contact form validates and submits",
+      "category": "form",
+      "status": "pass",
+      "method": "Submitted empty, invalid, and valid form states in the fixture.",
+      "evidence": "internal/stages/P7-build-qa/v1/screenshots/home-768.png",
+      "testedAt": "2026-12-03T16:07:16.844Z",
+      "notes": "Required-field errors and the success state were exercised."
+    },
+    {
+      "id": "FT-05",
+      "name": "Images load without layout failure",
+      "category": "image_loading",
+      "status": "pass",
+      "method": "Loaded every page at each viewport and inspected image rendering.",
+      "evidence": "internal/stages/P7-build-qa/v1/screenshots/home-768.png",
+      "testedAt": "2026-12-03T16:07:16.844Z",
+      "notes": "Approved images reserve space and render without broken placeholders."
+    }
+  ],
+  "accessibilityObservations": [
+    {
+      "id": "AX-01",
+      "area": "Semantic structure",
+      "category": "semantics",
+      "observation": "Each page exposes one main landmark and one h1.",
+      "method": "Rendered DOM inspection at 390px and 1440px.",
+      "evidence": "internal/stages/P7-build-qa/v1/screenshots/home-1440.png",
+      "status": "pass"
+    },
+    {
+      "id": "AX-02",
+      "area": "Keyboard and focus",
+      "category": "keyboard",
+      "observation": "Every interactive element is reachable with a visible focus ring.",
+      "method": "Keyboard-only traversal of each page in the preview build.",
+      "evidence": "internal/stages/P7-build-qa/v1/screenshots/home-390.png",
+      "status": "pass"
+    },
+    {
+      "id": "AX-03",
+      "area": "Forms",
+      "category": "forms",
+      "observation": "Inputs have visible labels and errors are linked to fields.",
+      "method": "Inspected labels and error associations after invalid submission.",
+      "evidence": "internal/stages/P7-build-qa/v1/screenshots/home-768.png",
+      "status": "pass"
+    },
+    {
+      "id": "AX-04",
+      "area": "Colour contrast",
+      "category": "contrast",
+      "observation": "Text and interactive colours meet the approved contrast target.",
+      "method": "Checked computed foreground and background values against the palette.",
+      "evidence": "internal/stages/P7-build-qa/v1/screenshots/home-1440.png",
+      "status": "pass"
+    }
+  ],
+  "visualIssues": [
+    {
+      "id": "VQ-01",
+      "area": "Mobile hero spacing",
+      "severity": "high",
+      "description": "Hero content sat too close to the header at 390px.",
+      "evidence": "internal/stages/P7-build-qa/v1/screenshots/home-390.png",
+      "status": "fixed",
+      "fix": "Applied the approved mobile section spacing token."
+    },
+    {
+      "id": "VQ-02",
+      "area": "Desktop navigation alignment",
+      "severity": "low",
+      "description": "Navigation items were off by 4px at 1440px.",
+      "evidence": "internal/stages/P7-build-qa/v1/screenshots/home-1440.png",
+      "status": "fixed",
+      "fix": "Aligned navigation to the container edge."
+    }
+  ],
+  "issues": [
+    {
+      "id": "IS-01",
+      "category": "responsive",
+      "severity": "high",
+      "pageId": "P-01",
+      "viewport": "390x844",
+      "description": "Hero content sat too close to the header at 390px.",
+      "reproductionSteps": [
+        "Open the home page at 390px.",
+        "Observe the hero top spacing."
+      ],
+      "evidence": "internal/stages/P7-build-qa/v1/screenshots/home-390.png",
+      "recommendedFix": "Apply the approved mobile section spacing token.",
+      "status": "fixed",
+      "acceptedBy": null,
+      "acceptanceNote": null
+    },
+    {
+      "id": "IS-02",
+      "category": "visual",
+      "severity": "low",
+      "pageId": "P-01",
+      "viewport": "1440x900",
+      "description": "Navigation items were off by 4px at 1440px.",
+      "reproductionSteps": [
+        "Open the home page at 1440px.",
+        "Compare navigation to the container edge."
+      ],
+      "evidence": "internal/stages/P7-build-qa/v1/screenshots/home-1440.png",
+      "recommendedFix": "Align navigation to the container edge.",
+      "status": "fixed",
+      "acceptedBy": null,
+      "acceptanceNote": null
+    }
+  ],
+  "responsiveChecks": [
+    {
+      "id": "RC-01",
+      "viewport": "mobile",
+      "width": 390,
+      "horizontalOverflow": false,
+      "brokenLayout": false,
+      "textClipping": false,
+      "overlappingComponents": false,
+      "unusableButtons": false,
+      "navigationFailures": false,
+      "incorrectImageCrops": false,
+      "inappropriateContentOrder": false,
+      "status": "pass",
+      "evidence": "internal/stages/P7-build-qa/v1/screenshots/home-390.png",
+      "notes": "Mobile layout holds without overflow or unusable controls."
+    },
+    {
+      "id": "RC-02",
+      "viewport": "tablet",
+      "width": 768,
+      "horizontalOverflow": false,
+      "brokenLayout": false,
+      "textClipping": false,
+      "overlappingComponents": false,
+      "unusableButtons": false,
+      "navigationFailures": false,
+      "incorrectImageCrops": false,
+      "inappropriateContentOrder": false,
+      "status": "pass",
+      "evidence": "internal/stages/P7-build-qa/v1/screenshots/home-768.png",
+      "notes": "Tablet layout holds and keeps the primary action visible."
+    },
+    {
+      "id": "RC-03",
+      "viewport": "desktop",
+      "width": 1440,
+      "horizontalOverflow": false,
+      "brokenLayout": false,
+      "textClipping": false,
+      "overlappingComponents": false,
+      "unusableButtons": false,
+      "navigationFailures": false,
+      "incorrectImageCrops": false,
+      "inappropriateContentOrder": false,
+      "status": "pass",
+      "evidence": "internal/stages/P7-build-qa/v1/screenshots/home-1440.png",
+      "notes": "Desktop layout holds and content order matches the approved structure."
+    }
+  ],
+  "performanceObservations": [
+    {
+      "id": "PF-01",
+      "metric": "Largest Contentful Paint",
+      "observed": "1.8s",
+      "target": "<= 2.5s",
+      "status": "pass",
+      "notes": "Measured on the local preview build with the agreed throttling profile."
+    },
+    {
+      "id": "PF-02",
+      "metric": "Cumulative Layout Shift",
+      "observed": "0.02",
+      "target": "<= 0.1",
+      "status": "pass",
+      "notes": "Images reserve space before loading."
+    }
+  ],
+  "screenshotEvidence": [
+    {
+      "id": "SS-01",
+      "path": "internal/stages/P7-build-qa/v1/screenshots/home-390.png",
+      "pageId": "P-01",
+      "viewport": "390x844",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "imageWidth": 390,
+      "imageHeight": 844,
+      "captureMethod": "playwright",
+      "capturedAt": "2026-12-03T16:07:16.844Z",
+      "inspected": true
+    },
+    {
+      "id": "SS-02",
+      "path": "internal/stages/P7-build-qa/v1/screenshots/home-768.png",
+      "pageId": "P-01",
+      "viewport": "768x1024",
+      "viewportWidth": 768,
+      "viewportHeight": 1024,
+      "imageWidth": 768,
+      "imageHeight": 1024,
+      "captureMethod": "playwright",
+      "capturedAt": "2026-12-03T16:07:16.844Z",
+      "inspected": true
+    },
+    {
+      "id": "SS-03",
+      "path": "internal/stages/P7-build-qa/v1/screenshots/home-1440.png",
+      "pageId": "P-01",
+      "viewport": "1440x900",
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "imageWidth": 1440,
+      "imageHeight": 900,
+      "captureMethod": "playwright",
+      "capturedAt": "2026-12-03T16:07:16.844Z",
+      "inspected": true
+    }
+  ],
+  "qualityGates": {
+    "contentApproved": {
+      "status": "passed",
+      "assessedAt": "2026-12-03T16:07:16.844Z",
+      "evidence": "delivery/content-integrity.json",
+      "notes": "Every required content category is verified public content."
+    },
+    "designApproved": {
+      "status": "passed",
+      "assessedAt": "2026-12-03T16:07:16.844Z",
+      "evidence": "design/art-direction.json decision",
+      "notes": "The human-selected art direction and the P6 system are approved."
+    },
+    "visualQaPassed": {
+      "status": "passed",
+      "assessedAt": "2026-12-03T16:07:16.844Z",
+      "evidence": "delivery/qa-report.json screenshots and visual issues",
+      "notes": "Rendered screenshots were inspected at 390px, 768px, and 1440px."
+    },
+    "functionalQaPassed": {
+      "status": "passed",
+      "assessedAt": "2026-12-03T16:07:16.844Z",
+      "evidence": "delivery/qa-report.json functional tests",
+      "notes": "Navigation, CTA, mobile menu, form, and image loading were tested."
+    },
+    "accessibilityReviewPassed": {
+      "status": "passed",
+      "assessedAt": "2026-12-03T16:07:16.844Z",
+      "evidence": "delivery/qa-report.json accessibility observations",
+      "notes": "Semantics, keyboard, focus, forms, and contrast were reviewed."
+    },
+    "publicationReady": {
+      "status": "passed",
+      "assessedAt": "2026-12-03T16:07:16.844Z",
+      "evidence": "delivery/content-integrity.json and delivery/qa-report.json",
+      "notes": "All quality gates pass and no critical or high issue remains open."
+    }
+  },
+  "knownLimitations": [
+    "Fixture screenshots are synthetic and do not represent a real client site.",
+    "Cross-browser testing was limited to the fixture browser profile."
+  ],
+  "remainingIssues": [],
+  "verdict": "ready"
+}

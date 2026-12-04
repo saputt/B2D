@@ -1,0 +1,250 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa",
+  "updatedAt": "2026-12-03T20:20:00+07:00",
+  "businessModel": "Dine-in is the primary revenue channel, estimated at roughly 70% of revenue. Takeaway is estimated at about 20%, and online delivery about 10%. Events and catering are not a regular revenue stream. The split is the owner's estimate based on observation, not a measured sales report.",
+  "productsServices": [
+    {
+      "name": "Coffee",
+      "description": "Espresso-based drinks including Americano, Café Latte, and Cappuccino.",
+      "priceOrRange": null,
+      "status": "observed"
+    },
+    {
+      "name": "Non-Coffee",
+      "description": "Chocolate, matcha, and several milk-based drinks.",
+      "priceOrRange": null,
+      "status": "observed"
+    },
+    {
+      "name": "Main Course",
+      "description": "Rice bowls, rice with sides, and pasta.",
+      "priceOrRange": null,
+      "status": "observed"
+    },
+    {
+      "name": "Snacks & Appetizers",
+      "description": "Fries, chicken wings, and light snacks.",
+      "priceOrRange": null,
+      "status": "observed"
+    },
+    {
+      "name": "Desserts",
+      "description": "A selection of desserts intended to accompany coffee.",
+      "priceOrRange": null,
+      "status": "observed"
+    },
+    {
+      "name": "Ruang Rasa Signature Latte",
+      "description": "A signature drink the owner considers relatively well known among customers.",
+      "priceOrRange": null,
+      "status": "observed"
+    },
+    {
+      "name": "Iced Aren Latte",
+      "description": "Coffee with milk and palm sugar (gula aren).",
+      "priceOrRange": null,
+      "status": "observed"
+    },
+    {
+      "name": "Matcha Latte",
+      "description": "A non-coffee option.",
+      "priceOrRange": null,
+      "status": "observed"
+    },
+    {
+      "name": "Chicken Katsu Rice Bowl",
+      "description": "A rice bowl the owner describes as a relatively popular food item.",
+      "priceOrRange": null,
+      "status": "observed"
+    },
+    {
+      "name": "Creamy Chicken Pasta",
+      "description": "Pasta with a creamy sauce.",
+      "priceOrRange": null,
+      "status": "observed"
+    },
+    {
+      "name": "Sharing Platter",
+      "description": "A snack selection intended to be shared with friends.",
+      "priceOrRange": null,
+      "status": "observed"
+    }
+  ],
+  "uniqueSellingProposition": "A comfortable, informal café that also serves a full meal, combining a relaxed hangout atmosphere with a varied food and drink menu so customers do not need to move elsewhere to eat. This is the owner's perception, not a validated competitive claim.",
+  "targetAudience": [
+    {
+      "segment": "Students (primary)",
+      "needs": "Affordable food and drinks, group seating, a place to eat and gather with friends.",
+      "status": "observed"
+    },
+    {
+      "segment": "Young professionals (primary)",
+      "needs": "A relaxed place for a meal after work or during a meal break.",
+      "status": "observed"
+    },
+    {
+      "segment": "Friend groups (secondary)",
+      "needs": "A comfortable place to spend time together over food and drinks.",
+      "status": "observed"
+    },
+    {
+      "segment": "Couples (secondary)",
+      "needs": "A relaxed place to eat or talk.",
+      "status": "observed"
+    },
+    {
+      "segment": "Families (secondary, more common on weekends)",
+      "needs": "A comfortable dining setting for a family visit.",
+      "status": "observed"
+    }
+  ],
+  "customerProblems": [
+    "Prospective customers do not know the price range before visiting.",
+    "Prospective customers do not know the exact location or have difficulty finding the address.",
+    "Prospective customers are unsure whether the menu matches their taste.",
+    "Prospective customers lack a clear picture of the atmosphere and condition of the place.",
+    "Prospective customers worry the café will be too crowded or that seating will be hard to get.",
+    "Prospective customers repeatedly ask about menu, price, location, and opening hours through Instagram DM."
+  ],
+  "marketPositioning": "Not formally established. Preliminary owner observation suggests customers may compare Ruang Rasa with specialty coffee cafés, casual dining restaurants with more food options, more aesthetic hangout cafés, and cheaper coffee shops. No named competitors or verified competitor strengths were provided.",
+  "brandPerception": {
+    "current": "A comfortable place to hang out, eat, and chat with friends, based on informal customer comments rather than a survey or brand study.",
+    "desired": "Warm and welcoming, relaxed, approachable, and versatile: a comfortable place for good food, favourite drinks, and time with close people. Not luxurious or exclusive; warm, attractive, and with its own character."
+  },
+  "websiteObjectives": [
+    "Increase dine-in visitors, especially new customers who discover Ruang Rasa online.",
+    "Increase brand awareness.",
+    "Introduce signature food and drinks.",
+    "Show location and opening hours.",
+    "Make prospective customers more confident before visiting.",
+    "Answer common menu, price, location, and opening-hours questions before people contact the café."
+  ],
+  "primaryConversion": "Open Google Maps and get directions to Ruang Rasa. Secondary action: browse the menu. Supporting action: contact Ruang Rasa via WhatsApp. The Get Directions call to action should be easy to find, especially on Home and Location & Hours.",
+  "functionalRequirements": [
+    {
+      "requirement": "Six pages: Home, Menu, About Us, Gallery, Location & Hours, and Contact.",
+      "priority": "must",
+      "status": "confirmed",
+      "source": "P0 intake v1 approved; P1 confirmation"
+    },
+    {
+      "requirement": "A prominent Get Directions call to action linked to Google Maps, especially on Home and Location & Hours.",
+      "priority": "must",
+      "status": "confirmed",
+      "source": "P1 interview, primary conversion"
+    },
+    {
+      "requirement": "Menu page with food and drink photos and prices, using owner-verified content.",
+      "priority": "must",
+      "status": "confirmed",
+      "source": "P0 intake v1; P1 interview"
+    },
+    {
+      "requirement": "WhatsApp button for questions, with the number added only when the owner approves publication.",
+      "priority": "must",
+      "status": "confirmed",
+      "source": "P0 intake v1; P1 interview"
+    },
+    {
+      "requirement": "Google Maps integration or link for location and directions.",
+      "priority": "must",
+      "status": "confirmed",
+      "source": "P0 intake v1; P1 interview"
+    },
+    {
+      "requirement": "Instagram link only; no embedded Instagram feed for the initial build.",
+      "priority": "should",
+      "status": "confirmed",
+      "source": "P0 intake v1"
+    },
+    {
+      "requirement": "Bahasa Indonesia as the primary website language; selective common English café terms are acceptable.",
+      "priority": "must",
+      "status": "confirmed",
+      "source": "P1 interview, language"
+    },
+    {
+      "requirement": "A simple way for the owner or staff to update menu items and prices without coding; CMS/editability to be recommended based on cost and usability.",
+      "priority": "should",
+      "status": "suggested",
+      "source": "P1 interview, maintenance"
+    },
+    {
+      "requirement": "Link or consistency with the Google Business Profile for location and café information, once ownership is verified.",
+      "priority": "should",
+      "status": "suggested",
+      "source": "P1 interview, current online presence"
+    },
+    {
+      "requirement": "Lightweight measurement of direction clicks, WhatsApp clicks, and Instagram clicks to evaluate the stated success signs.",
+      "priority": "should",
+      "status": "suggested",
+      "source": "P0 success criteria; P1 interview"
+    }
+  ],
+  "currentState": "Instagram is the main actively managed channel for menu photos, promotions, and café activity. A Google Business Profile appears to exist with some location information and photos, but ownership and management are unverified. TikTok is not actively used. A Facebook page may exist but is not active. Online delivery listings were used previously but current status and accuracy are unverified. There is no website and no customer tracking or visitor baseline.",
+  "desiredState": "A warm, approachable website in Bahasa Indonesia that shows the atmosphere and menu, answers common price/location/hours questions, and leads visitors to Google Maps directions. Menu content should be easy to update without coding, and the site should work together with Instagram and a verified Google Business Profile.",
+  "assumptions": [
+    "The 70/20/10 revenue split is an owner estimate based on observation, not a measured sales report.",
+    "The six focus menu items reflect the owner's perception of frequently ordered and representative items, not verified sales ranking.",
+    "Customer segments and brand perception are based on daily observation and informal comments, not demographic or survey data."
+  ],
+  "unknowns": [
+    "Exact street address, specific area, and delivery coverage",
+    "Opening days and hours",
+    "Verified menu items, descriptions, and current prices",
+    "Instagram URL and handle",
+    "Google Business Profile ownership, access, and current accuracy",
+    "Named competitors and verified competitor strengths",
+    "Formal customer demographic data and visit counts",
+    "Budget range and cost ceiling",
+    "Domain, hosting, analytics, and consent arrangements",
+    "Legal pages or regulatory requirements",
+    "Maintenance ownership and update workflow after launch"
+  ],
+  "sources": [
+    {
+      "type": "client_statement",
+      "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#business-model",
+      "capturedAt": "2026-12-03T20:20:00+07:00",
+      "note": "Owner estimate of revenue channels."
+    },
+    {
+      "type": "client_statement",
+      "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#offer",
+      "capturedAt": "2026-12-03T20:20:00+07:00",
+      "note": "Menu categories and focus items."
+    },
+    {
+      "type": "client_statement",
+      "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#positioning",
+      "capturedAt": "2026-12-03T20:20:00+07:00",
+      "note": "Differentiation and competitor observations."
+    },
+    {
+      "type": "client_statement",
+      "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#audience",
+      "capturedAt": "2026-12-03T20:20:00+07:00",
+      "note": "Audience segments based on daily observation."
+    },
+    {
+      "type": "client_statement",
+      "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#conversion",
+      "capturedAt": "2026-12-03T20:20:00+07:00",
+      "note": "Primary, secondary, and supporting conversion actions."
+    },
+    {
+      "type": "client_statement",
+      "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#maintenance-and-language",
+      "capturedAt": "2026-12-03T20:20:00+07:00",
+      "note": "Menu update frequency, editing needs, and language."
+    },
+    {
+      "type": "client_statement",
+      "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#online-presence",
+      "capturedAt": "2026-12-03T20:20:00+07:00",
+      "note": "Current social and Google Business Profile status."
+    }
+  ]
+}

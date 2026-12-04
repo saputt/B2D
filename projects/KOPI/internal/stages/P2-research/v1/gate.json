@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "1.0.0",
+  "stage": "P2",
+  "version": 1,
+  "status": "approved",
+  "revisionOf": null,
+  "inputs": [
+    {
+      "path": "project.json",
+      "kind": "project_manifest",
+      "note": "Workspace manifest; P1 approved, P2 current."
+    },
+    {
+      "path": "internal/stages/P1-discovery/v1/gate.json",
+      "kind": "approval",
+      "note": "Approved P1 gate, approved by Owner Ruang Rasa on 2026-12-03."
+    },
+    {
+      "path": "research/business_profile.json",
+      "kind": "stage_output",
+      "note": "Approved P1 business profile."
+    },
+    {
+      "path": "research/discovery-report.md",
+      "kind": "stage_output",
+      "note": "Approved P1 discovery report."
+    },
+    {
+      "path": "internal/stages/P1-discovery/v1/open-questions.md",
+      "kind": "stage_output",
+      "note": "Evidence gaps carried into P2."
+    },
+    {
+      "path": "public web sources listed in internal/stages/P2-research/v1/source-inventory.md",
+      "kind": "research_source",
+      "note": "Bandung Bergerak, detikJabar, AyoBandung, DataReportal, Google Business Profile Help; access dates recorded."
+    },
+    {
+      "path": "/home/sauki/Developer/business-to-design/PIPELINE_CONTRACT.md",
+      "kind": "other",
+      "note": "Authoritative stage contract, section P2."
+    }
+  ],
+  "outputs": [
+    {
+      "path": "research/business_analysis.json",
+      "audience": "internal",
+      "note": "Six-dimension analysis with sourced findings, unknowns, opportunities, constraints, limitations."
+    },
+    {
+      "path": "research/research-report.md",
+      "audience": "internal",
+      "note": "Readable research report with the seven required sections."
+    },
+    {
+      "path": "internal/stages/P2-research/v1/research-plan.md",
+      "audience": "internal",
+      "note": "Decision questions, sources, and limits."
+    },
+    {
+      "path": "internal/stages/P2-research/v1/source-inventory.md",
+      "audience": "internal",
+      "note": "Source, URL, access date, reliability, and use."
+    },
+    {
+      "path": "internal/stages/P2-research/v1/research-log.md",
+      "audience": "internal",
+      "note": "Checks, results, contradictions, and inaccessible sources."
+    },
+    {
+      "path": "internal/stages/P2-research/v1/competitor-analysis.md",
+      "audience": "internal",
+      "note": "Explicit statement that no direct competitor set was available, plus market context."
+    },
+    {
+      "path": "internal/stages/P2-research/v1/market-and-audience.md",
+      "audience": "internal",
+      "note": "Demand, audience, context, and risks with sources."
+    },
+    {
+      "path": "internal/stages/P2-research/v1/gate.json",
+      "audience": "internal",
+      "note": "This gate record."
+    },
+    {
+      "path": "client/brief/research-summary.md",
+      "audience": "client",
+      "note": "Curated, sourced draft summary; released only after approval."
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "validatedAt": "2026-12-03T20:32:00+07:00",
+    "validatedBy": "B2D agent via scripts/validate.mjs",
+    "checks": [
+      {
+        "id": "schema",
+        "status": "pass",
+        "notes": "business_analysis.json validates against the business-analysis schema."
+      },
+      {
+        "id": "sources-have-access-dates",
+        "status": "pass",
+        "notes": "Every external source in business_analysis.json and the source inventory has an access date."
+      },
+      {
+        "id": "evidence-status-honest",
+        "status": "pass",
+        "notes": "Owner statements are observed; local journalism and national reports are observed; missing business-specific evidence is unknown; only Google's own documentation is verified."
+      },
+      {
+        "id": "no-fabricated-competitors",
+        "status": "pass",
+        "notes": "No direct competitor was named or analysed; competitor-analysis.md explicitly records the gap."
+      },
+      {
+        "id": "no-premature-design-decisions",
+        "status": "pass",
+        "notes": "No colours, fonts, layouts, components, or final copy were selected."
+      },
+      {
+        "id": "dimensions-addressed-or-unknown",
+        "status": "pass",
+        "notes": "All six dimensions have a summary and finding IDs; physical environment and visual identity are marked unknown with reasons."
+      },
+      {
+        "id": "client-summary-curated",
+        "status": "pass",
+        "notes": "The client summary contains sourced market context and limitations; no raw notes or internal scoring."
+      },
+      {
+        "id": "validator-pass",
+        "status": "pass",
+        "notes": "node scripts/validate.mjs passed for this workspace."
+      }
+    ]
+  },
+  "approval": {
+    "required": true,
+    "approvedBy": "Owner Ruang Rasa",
+    "approvedAt": "2026-12-03T20:34:00+07:00",
+    "notes": "P2 v1 approved by the owner on 2026-12-03. Direct competitor, physical-environment, and visual-identity analysis remain explicitly open and must be revisited when the address and assets are supplied. P3 may proceed."
+  },
+  "openIssues": [
+    "No direct competitor set: address, named competitors, Instagram URL, and existing website are unavailable.",
+    "No physical-environment evidence: no photos, storefront images, map listing, or site visit.",
+    "No visual-identity evidence: logo, brand guidelines, typography, and colour references are not supplied.",
+    "Menu, prices, portions, presentation, and sales ranking remain unverified.",
+    "Address, opening hours, delivery coverage, Instagram URL, and Google Business Profile status remain unknown.",
+    "No customer demographics, visit counts, Instagram Insights, analytics, or search-volume data.",
+    "Bandung market evidence is secondary (local journalism and one opinion article); the underlying tourism-office dataset was not accessed.",
+    "National DataReportal figures are not Bandung-specific and advertising reach is not active users.",
+    "An academic source on Google Maps reviews was CAPTCHA-blocked and not used.",
+    "Local search demand and keyword volume cannot be sized with the available tools."
+  ],
+  "nextStage": "P3"
+}

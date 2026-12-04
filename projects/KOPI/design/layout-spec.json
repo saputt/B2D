@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa",
+  "createdAt": "2026-12-03T21:05:00+07:00",
+  "sourceConceptId": "C-01",
+  "container": {
+    "maxWidth": "1180px",
+    "paddingMobile": "20px",
+    "paddingDesktop": "48px",
+    "behavior": "Content is centred with a hard maximum of 1180px. Below 1180px the container padding is 20px up to 767px and 32px from 768px; at 1024px and above it becomes 48px. Text never fills the container: a separate reading measure caps copy at 62ch, while full-width media may bleed to the viewport edge."
+  },
+  "grid": {
+    "columnsMobile": 4,
+    "columnsTablet": 8,
+    "columnsDesktop": 12,
+    "gutter": "24px",
+    "behavior": "Mobile is a single content column on a 4-column grid. Tablet uses 8 columns with text spanning 6–7 and media able to span 8. Desktop uses 12 columns: text 5–6 columns, paired images 6–7, menu 12 with an internal name/price split. No layout may exceed three content columns side by side, because C-01 is banded rather than a tile grid."
+  },
+  "spacingScale": [
+    { "name": "space-1", "value": "4px", "usage": "Hairline gaps, rule-to-label spacing." },
+    { "name": "space-2", "value": "8px", "usage": "Label to value, icon to text." },
+    { "name": "space-3", "value": "12px", "usage": "Inside menu rows, list item spacing." },
+    { "name": "space-4", "value": "16px", "usage": "Paragraph to list, default related gap." },
+    { "name": "space-5", "value": "24px", "usage": "Grid gutter, small group separation." },
+    { "name": "space-6", "value": "32px", "usage": "Component separation inside a band." },
+    { "name": "space-7", "value": "48px", "usage": "Sub-section separation on tablet and desktop." },
+    { "name": "space-8", "value": "64px", "usage": "Minimum band padding; mobile section spacing." },
+    { "name": "space-9", "value": "96px", "usage": "Desktop padding for text-led bands." },
+    { "name": "space-10", "value": "128px", "usage": "Maximum pause on wide screens, used only between major acts of the Home sequence." }
+  ],
+  "breakpoints": [
+    {
+      "name": "base",
+      "minWidth": "320px",
+      "behavior": "Single column, 20px page padding, 17px body. Designed first at 390px. No horizontal scrolling at 320px."
+    },
+    {
+      "name": "sm",
+      "minWidth": "480px",
+      "behavior": "Single column; paired images may sit side by side; display heading grows one step."
+    },
+    {
+      "name": "md",
+      "minWidth": "768px",
+      "behavior": "8-column grid, 32px padding, section spacing 88px, images may sit beside text."
+    },
+    {
+      "name": "lg",
+      "minWidth": "1024px",
+      "behavior": "12-column grid, 48px padding, two-column Menu, side-by-side pairing band, body 18px."
+    },
+    {
+      "name": "xl",
+      "minWidth": "1280px",
+      "behavior": "Container caps at 1180px; extra width becomes margin. Section spacing 112px."
+    }
+  ],
+  "sectionSpacing": {
+    "mobile": "64px",
+    "tablet": "88px",
+    "desktop": "112px"
+  },
+  "responsiveRules": [
+    "The Home, Menu, About, Gallery, Location and Contact pages share one single-column order at every breakpoint; only measure and image placement change, never the sequence.",
+    "The pairing rule always keeps one food name and one drink name on the same line at 390px. If both names cannot fit, the rule stacks as two labelled lines joined by a vertical tick rather than breaking the relationship.",
+    "The Menu page is a single column until 1024px. From 1024px it becomes two columns of categories with a shared 62ch measure per column; prices stay right-aligned within their own column.",
+    "Text bands never run edge to edge and never exceed 62ch. Image bands may run full width, but any text over an image is forbidden, so captions sit on the paper ground below the frame.",
+    "At 768px the hours block moves from a stacked list to a two-column days/hours table; at 1024px it sits beside the address, not below it.",
+    "At 1024px the Home opening band becomes a two-part composition: display statement and pairing rule on the left, paired photograph on the right, 42/58. At 767px and below the image follows the statement.",
+    "The Gallery is one image per row below 480px, two from 480px, three from 1024px, with a 24px gutter and no masonry or hover-only captions.",
+    "Touch targets are at least 44×44px with at least 8px between adjacent targets at every breakpoint.",
+    "No component may depend on hover to reveal information. Captions, prices and actions are always present in the document flow.",
+    "At 200% text zoom the layout reflows to a single column and the Menu price column moves beneath its item name if the row cannot hold both.",
+    "Sticky positioning is used only for nothing: the header is static. The directions action is repeated in content on every page instead of pinned."
+  ],
+  "limitations": [
+    "Breakpoints are conventional and were not derived from analytics; no device data exists for this site.",
+    "The real menu length is unknown, so the two-column Menu behaviour at 1024px assumes enough items to justify columns and may need revisiting if the menu is short.",
+    "Image aspect ratios are specified in the asset direction, but the actual photographs do not exist yet, so crop behaviour is untested with real subjects.",
+    "Container and spacing values are design decisions, not measured from any existing page or design system.",
+    "No CMS or framework is chosen, so grid implementation is described in CSS Grid terms without prescribing a library."
+  ]
+}

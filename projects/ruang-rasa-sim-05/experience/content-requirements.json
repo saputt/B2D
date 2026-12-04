@@ -1,0 +1,194 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa-sim-05",
+  "createdAt": "2026-12-03T16:07:16.844Z",
+  "contentTypes": [
+    {
+      "id": "CT-01",
+      "name": "Page copy",
+      "purpose": "Explain the offer, audience, and next step.",
+      "pageIds": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04"
+      ],
+      "fields": [
+        {
+          "name": "title",
+          "type": "text",
+          "required": true,
+          "owner": "client",
+          "status": "unknown"
+        },
+        {
+          "name": "body",
+          "type": "rich_text",
+          "required": true,
+          "owner": "freelancer",
+          "status": "pending_verification"
+        }
+      ],
+      "status": "pending_verification"
+    },
+    {
+      "id": "CT-02",
+      "name": "Contact details",
+      "purpose": "Provide confirmed ways to make contact.",
+      "pageIds": [
+        "P-04"
+      ],
+      "fields": [
+        {
+          "name": "channel",
+          "type": "text",
+          "required": true,
+          "owner": "client",
+          "status": "unknown"
+        },
+        {
+          "name": "availability",
+          "type": "text",
+          "required": true,
+          "owner": "client",
+          "status": "unknown"
+        }
+      ],
+      "status": "unknown"
+    }
+  ],
+  "pageContent": [
+    {
+      "pageId": "P-01",
+      "items": [
+        {
+          "contentItem": "Offer summary content",
+          "neededFor": "State what the business offers and for whom.",
+          "owner": "freelancer",
+          "status": "pending_verification",
+          "sourceFindingIds": [
+            "R-001",
+            "R-005"
+          ]
+        },
+        {
+          "contentItem": "Primary action content",
+          "neededFor": "Give visitors a clear next step.",
+          "owner": "freelancer",
+          "status": "pending_verification",
+          "sourceFindingIds": [
+            "R-001",
+            "R-005"
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "item": "Confirmed content for Home",
+          "impact": "Page cannot be completed until supplied.",
+          "owner": "client",
+          "status": "unknown"
+        }
+      ]
+    },
+    {
+      "pageId": "P-02",
+      "items": [
+        {
+          "contentItem": "Offer overview content",
+          "neededFor": "Describe the offer and its relevant characteristics.",
+          "owner": "freelancer",
+          "status": "pending_verification",
+          "sourceFindingIds": [
+            "R-001",
+            "R-005"
+          ]
+        },
+        {
+          "contentItem": "Offer details content",
+          "neededFor": "Present the specific items or services without inventing detail.",
+          "owner": "freelancer",
+          "status": "pending_verification",
+          "sourceFindingIds": [
+            "R-001",
+            "R-005"
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "item": "Confirmed content for Menu",
+          "impact": "Page cannot be completed until supplied.",
+          "owner": "client",
+          "status": "unknown"
+        }
+      ]
+    },
+    {
+      "pageId": "P-03",
+      "items": [
+        {
+          "contentItem": "Approach content",
+          "neededFor": "Explain the business approach without inventing history or values.",
+          "owner": "freelancer",
+          "status": "pending_verification",
+          "sourceFindingIds": [
+            "R-001",
+            "R-005"
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "item": "Confirmed content for About",
+          "impact": "Page cannot be completed until supplied.",
+          "owner": "client",
+          "status": "unknown"
+        }
+      ]
+    },
+    {
+      "pageId": "P-04",
+      "items": [
+        {
+          "contentItem": "Contact details content",
+          "neededFor": "Show confirmed contact channels and response expectations.",
+          "owner": "client",
+          "status": "unknown",
+          "sourceFindingIds": [
+            "R-001",
+            "R-005"
+          ]
+        },
+        {
+          "contentItem": "Contact form content",
+          "neededFor": "Collect only the information needed to respond.",
+          "owner": "freelancer",
+          "status": "pending_verification",
+          "sourceFindingIds": [
+            "R-001",
+            "R-005"
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "item": "Confirmed content for Contact",
+          "impact": "Page cannot be completed until supplied.",
+          "owner": "client",
+          "status": "unknown"
+        }
+      ]
+    }
+  ],
+  "contentRisks": [
+    {
+      "risk": "Contact details are not confirmed.",
+      "impact": "The primary conversion cannot be completed.",
+      "mitigation": "Client supplies and confirms every channel before build."
+    }
+  ],
+  "limitations": [
+    "Content status reflects fixture generation, not a real client handoff."
+  ]
+}

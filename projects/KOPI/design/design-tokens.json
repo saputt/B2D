@@ -1,0 +1,425 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa",
+  "createdAt": "2026-12-03T21:05:00+07:00",
+  "sourceConceptId": "C-01",
+  "sourceArtDirection": "C-01 Meja Panjang — warm paper ground, ink rules, one functional accent, two typographic voices, banded sequence, no shadow or card depth.",
+  "tokenFiles": {
+    "typography": "design/typography.json",
+    "color": "design/color-palette.json",
+    "layout": "design/layout-spec.json",
+    "components": "design/components.json",
+    "interaction": "design/interaction-spec.json"
+  },
+  "tokens": [
+    {
+      "name": "font.family.display",
+      "value": "Fraunces",
+      "type": "fontFamily",
+      "description": "Display voice for dish names, section headings, the pairing rule and the provisional wordmark. Warm, characterful serif; never used for prices, hours or long copy."
+    },
+    {
+      "name": "font.family.text",
+      "value": "IBM Plex Sans",
+      "type": "fontFamily",
+      "description": "Text voice for body copy, prices, hours, addresses and interface labels. Chosen for legible tabular numerals at small sizes."
+    },
+    {
+      "name": "font.weight.regular",
+      "value": 400,
+      "type": "fontWeight",
+      "description": "Body copy, descriptions and long text."
+    },
+    {
+      "name": "font.weight.medium",
+      "value": 500,
+      "type": "fontWeight",
+      "description": "Display headings, item names, buttons and prices."
+    },
+    {
+      "name": "font.weight.semibold",
+      "value": 600,
+      "type": "fontWeight",
+      "description": "Labels, small headings and emphasis where a heavier cut is needed."
+    },
+    {
+      "name": "font.size.display-xl",
+      "value": "clamp(2.5rem, 1.9rem + 3.1vw, 4rem)",
+      "type": "fontSize",
+      "description": "Home opening statement only. 40px at 390px viewport, 64px at 1440px."
+    },
+    {
+      "name": "font.size.display-l",
+      "value": "clamp(2rem, 1.55rem + 2.2vw, 3rem)",
+      "type": "fontSize",
+      "description": "Page titles and major band headings. 32px mobile, 48px desktop."
+    },
+    {
+      "name": "font.size.display-m",
+      "value": "clamp(1.625rem, 1.4rem + 1.1vw, 2.125rem)",
+      "type": "fontSize",
+      "description": "Section headings inside a page. 26px mobile, 34px desktop."
+    },
+    {
+      "name": "font.size.heading-s",
+      "value": "1.375rem",
+      "type": "fontSize",
+      "description": "Sub-section and category headings. 22px at every breakpoint."
+    },
+    {
+      "name": "font.size.body-l",
+      "value": "clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem)",
+      "type": "fontSize",
+      "description": "Lead paragraphs and short introductions. 17px mobile, 19px desktop."
+    },
+    {
+      "name": "font.size.body",
+      "value": "1.0625rem",
+      "type": "fontSize",
+      "description": "Default body copy at 17px, kept above 16px to avoid iOS input zoom and to stay readable on a phone."
+    },
+    {
+      "name": "font.size.body-s",
+      "value": "0.9375rem",
+      "type": "fontSize",
+      "description": "Secondary copy, captions with extra length, and supporting notes. 15px."
+    },
+    {
+      "name": "font.size.label",
+      "value": "0.8125rem",
+      "type": "fontSize",
+      "description": "Interface labels and eyebrows at 13px. Uppercase only for short labels, never for sentences."
+    },
+    {
+      "name": "font.size.price",
+      "value": "1.0625rem",
+      "type": "fontSize",
+      "description": "Menu prices at 17px. Always the text voice, always tabular figures, aligned to the right edge of its column."
+    },
+    {
+      "name": "font.size.caption",
+      "value": "0.875rem",
+      "type": "fontSize",
+      "description": "Photo captions, image credits and last-verified notes. 14px."
+    },
+    {
+      "name": "font.leading.display",
+      "value": "1.04",
+      "type": "lineHeight",
+      "description": "Tight leading for large display lines; only used at 32px and above."
+    },
+    {
+      "name": "font.leading.heading",
+      "value": "1.15",
+      "type": "lineHeight",
+      "description": "Heading leading for section titles that wrap to two lines."
+    },
+    {
+      "name": "font.leading.tight",
+      "value": "1.3",
+      "type": "lineHeight",
+      "description": "Short blocks, labels and menu item names."
+    },
+    {
+      "name": "font.leading.body",
+      "value": "1.6",
+      "type": "lineHeight",
+      "description": "Body copy leading, measured to keep 62–70 characters per line."
+    },
+    {
+      "name": "font.leading.label",
+      "value": "1.35",
+      "type": "lineHeight",
+      "description": "Single-line labels and button text."
+    },
+    {
+      "name": "font.tracking.display",
+      "value": "-0.02em",
+      "type": "letterSpacing",
+      "description": "Slight negative tracking so large Fraunces lines do not open up."
+    },
+    {
+      "name": "font.tracking.normal",
+      "value": "0",
+      "type": "letterSpacing",
+      "description": "Default tracking for body and interface text."
+    },
+    {
+      "name": "font.tracking.label",
+      "value": "0.08em",
+      "type": "letterSpacing",
+      "description": "Uppercase eyebrow labels only. Never applied to body copy."
+    },
+    {
+      "name": "color.background",
+      "value": "#F6F1E7",
+      "type": "color",
+      "description": "Warm paper ground used for the page background and the label colour on the accent button."
+    },
+    {
+      "name": "color.surface",
+      "value": "#EDE5D6",
+      "type": "color",
+      "description": "One step deeper than the ground for quiet bands such as the hours block and footer."
+    },
+    {
+      "name": "color.ink",
+      "value": "#1F1B16",
+      "type": "color",
+      "description": "Body text, rules and focus ring. The darkest value in the system."
+    },
+    {
+      "name": "color.brand.ink",
+      "value": "#2E231A",
+      "type": "color",
+      "description": "Display headings and the provisional wordmark; a softer brown-black than body ink."
+    },
+    {
+      "name": "color.brand.warm",
+      "value": "#6D5B47",
+      "type": "color",
+      "description": "Secondary headings and quiet meta text where ink would be too hard."
+    },
+    {
+      "name": "color.muted",
+      "value": "#5F574B",
+      "type": "color",
+      "description": "Supporting copy, last-verified notes and menu descriptions. Meets AA on both ground and surface."
+    },
+    {
+      "name": "color.border",
+      "value": "#877D6B",
+      "type": "color",
+      "description": "Hairline separators, image frames and any boundary that must remain perceivable. Meets 3:1 for non-text contrast on both ground and surface."
+    },
+    {
+      "name": "color.accent",
+      "value": "#A6401F",
+      "type": "color",
+      "description": "The single functional accent, reserved for the directions action and active navigation. Never a background wash or decorative type."
+    },
+    {
+      "name": "color.interactive",
+      "value": "#A6401F",
+      "type": "color",
+      "description": "Links and primary action. Aliases the accent so interaction states can be themed independently later."
+    },
+    {
+      "name": "color.on-accent",
+      "value": "#F6F1E7",
+      "type": "color",
+      "description": "Label colour on accent-filled buttons. 5.53:1 against the accent."
+    },
+    {
+      "name": "color.state.hover",
+      "value": "#8A3216",
+      "type": "color",
+      "description": "Darker accent for hover on interactive elements; 8.24:1 with the paper label."
+    },
+    {
+      "name": "color.state.focus",
+      "value": "#1F1B16",
+      "type": "color",
+      "description": "Focus ring colour, drawn 2px outside a 2px offset so it always sits on the page ground."
+    },
+    {
+      "name": "color.state.active",
+      "value": "#6E2710",
+      "type": "color",
+      "description": "Pressed state for accent actions; 10.71:1 with the paper label."
+    },
+    {
+      "name": "color.state.disabled",
+      "value": "#C4BAA9",
+      "type": "color",
+      "description": "Disabled fill or border. Disabled controls are exempt from contrast minimums but must still be identifiable as unavailable."
+    },
+    {
+      "name": "space.1",
+      "value": "4px",
+      "type": "dimension",
+      "description": "Hairline gaps, icon-to-label spacing."
+    },
+    {
+      "name": "space.2",
+      "value": "8px",
+      "type": "dimension",
+      "description": "Inside compact components and between label and value."
+    },
+    {
+      "name": "space.3",
+      "value": "12px",
+      "type": "dimension",
+      "description": "Menu row internal padding and paragraph-to-list gaps."
+    },
+    {
+      "name": "space.4",
+      "value": "16px",
+      "type": "dimension",
+      "description": "Default gap between related elements."
+    },
+    {
+      "name": "space.5",
+      "value": "24px",
+      "type": "dimension",
+      "description": "Grid gutter and separation between small groups."
+    },
+    {
+      "name": "space.6",
+      "value": "32px",
+      "type": "dimension",
+      "description": "Separation between components inside a band."
+    },
+    {
+      "name": "space.7",
+      "value": "48px",
+      "type": "dimension",
+      "description": "Separation between sub-sections on desktop."
+    },
+    {
+      "name": "space.8",
+      "value": "64px",
+      "type": "dimension",
+      "description": "Minimum band padding and mobile section spacing."
+    },
+    {
+      "name": "space.9",
+      "value": "96px",
+      "type": "dimension",
+      "description": "Desktop band padding for text-only bands."
+    },
+    {
+      "name": "space.10",
+      "value": "128px",
+      "type": "dimension",
+      "description": "Maximum vertical pause on wide screens; used sparingly, never around practical information."
+    },
+    {
+      "name": "size.container.max",
+      "value": "1180px",
+      "type": "dimension",
+      "description": "Maximum content width including page padding."
+    },
+    {
+      "name": "size.measure.text",
+      "value": "62ch",
+      "type": "dimension",
+      "description": "Maximum reading measure for body copy; keeps lines between 62 and 70 characters."
+    },
+    {
+      "name": "size.tap.min",
+      "value": "44px",
+      "type": "dimension",
+      "description": "Minimum interactive target on touch screens."
+    },
+    {
+      "name": "size.border.hairline",
+      "value": "1px",
+      "type": "dimension",
+      "description": "Rule and separator thickness. Rules never thicken to create emphasis; scale and space do that."
+    },
+    {
+      "name": "size.border.focus",
+      "value": "2px",
+      "type": "dimension",
+      "description": "Focus ring thickness, paired with a 2px offset."
+    },
+    {
+      "name": "size.section.mobile",
+      "value": "64px",
+      "type": "dimension",
+      "description": "Vertical space between bands below 768px."
+    },
+    {
+      "name": "size.section.tablet",
+      "value": "88px",
+      "type": "dimension",
+      "description": "Vertical space between bands from 768px."
+    },
+    {
+      "name": "size.section.desktop",
+      "value": "112px",
+      "type": "dimension",
+      "description": "Vertical space between bands from 1024px."
+    },
+    {
+      "name": "radius.none",
+      "value": "0",
+      "type": "radius",
+      "description": "Default. Images, buttons and bands are square-cornered; the system does not use cards."
+    },
+    {
+      "name": "radius.sm",
+      "value": "2px",
+      "type": "radius",
+      "description": "Maximum radius, reserved for buttons and the map frame so corners do not feel sharp on touch screens."
+    },
+    {
+      "name": "shadow.none",
+      "value": "none",
+      "type": "shadow",
+      "description": "The system has no elevation. Depth comes from scale, rule and space, never from shadow."
+    },
+    {
+      "name": "motion.duration.fast",
+      "value": "120ms",
+      "type": "duration",
+      "description": "Hover, focus and small colour transitions."
+    },
+    {
+      "name": "motion.duration.base",
+      "value": "200ms",
+      "type": "duration",
+      "description": "Default transition for links, buttons and image loading."
+    },
+    {
+      "name": "motion.duration.slow",
+      "value": "320ms",
+      "type": "duration",
+      "description": "Mobile navigation panel opening only. No scroll-triggered or parallax motion exists."
+    },
+    {
+      "name": "motion.ease.standard",
+      "value": "cubic-bezier(0.2, 0.6, 0.2, 1)",
+      "type": "easing",
+      "description": "Default easing; decelerates into rest without overshoot."
+    },
+    {
+      "name": "motion.ease.enter",
+      "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "type": "easing",
+      "description": "Opening motion for the mobile navigation panel."
+    },
+    {
+      "name": "breakpoint.sm",
+      "value": "480px",
+      "type": "breakpoint",
+      "description": "Large phone; two-up photo pairs may begin here."
+    },
+    {
+      "name": "breakpoint.md",
+      "value": "768px",
+      "type": "breakpoint",
+      "description": "Tablet; body copy reaches its upper size and section spacing increases."
+    },
+    {
+      "name": "breakpoint.lg",
+      "value": "1024px",
+      "type": "breakpoint",
+      "description": "Desktop; two-column menu and side-by-side pairing layout."
+    },
+    {
+      "name": "breakpoint.xl",
+      "value": "1280px",
+      "type": "breakpoint",
+      "description": "Wide desktop; container stops growing, margins absorb the remainder."
+    }
+  ],
+  "limitations": [
+    "Fonts are selected and licensed (SIL OFL 1.1) but not yet downloaded or self-hosted, so rendering, subsetting and numeral behaviour have not been verified in a browser.",
+    "Token values are design decisions, not measured outputs; no usability testing has validated the scale, density or accent placement.",
+    "The palette is proposed as a new identity because no brand colours were supplied; it is not a refinement of existing brand assets.",
+    "Contrast ratios are computed from the stated HEX values only. Photography overlays, opacity changes and anti-aliasing are not covered and must not be used for text.",
+    "No component library or framework has been chosen, so tokens are framework-neutral CSS custom properties by design."
+  ]
+}

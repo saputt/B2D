@@ -1,0 +1,229 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa-sim-05",
+  "createdAt": "2026-12-03T16:07:16.844Z",
+  "sourceConceptId": "C-01",
+  "components": [
+    {
+      "id": "CMP-01",
+      "name": "Site header",
+      "purpose": "Provide persistent identity and understandable navigation.",
+      "rationale": "Implements the approved navigation hierarchy and keeps every page reachable.",
+      "usedOn": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04"
+      ],
+      "anatomy": [
+        "Wordmark or business name",
+        "Primary navigation",
+        "Mobile menu trigger"
+      ],
+      "variants": [
+        "default",
+        "mobile"
+      ],
+      "states": [
+        "default",
+        "focus"
+      ],
+      "responsiveBehavior": "Inline navigation on desktop; a labelled menu trigger and stacked panel on mobile.",
+      "accessibility": [
+        "Landmark header and navigation",
+        "Menu trigger reports expanded state",
+        "Keyboard operable"
+      ],
+      "contentRules": [
+        "Use the navigation labels approved in P5.",
+        "Do not add unapproved pages."
+      ]
+    },
+    {
+      "id": "CMP-02",
+      "name": "Button",
+      "purpose": "Trigger the primary or secondary action on a page or section.",
+      "rationale": "Implements the section CTAs and expected user actions defined in P5.",
+      "usedOn": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04"
+      ],
+      "anatomy": [
+        "Label",
+        "Optional leading icon",
+        "Focus indicator"
+      ],
+      "variants": [
+        "primary",
+        "secondary",
+        "text"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ],
+      "responsiveBehavior": "Full-width only when the surrounding form or section requires it.",
+      "accessibility": [
+        "Minimum 44px target",
+        "Visible focus",
+        "Disabled state is not the only explanation"
+      ],
+      "contentRules": [
+        "Use a verb-led label.",
+        "One primary button per section."
+      ]
+    },
+    {
+      "id": "CMP-03",
+      "name": "Offer hero",
+      "purpose": "State the offer and audience and expose the primary next step.",
+      "rationale": "Carries the confirmed P1 offer and audience into the home-page information priority.",
+      "usedOn": [
+        "P-01"
+      ],
+      "anatomy": [
+        "Eyebrow",
+        "Headline",
+        "Supporting sentence",
+        "Primary action",
+        "Optional image"
+      ],
+      "variants": [
+        "text-only",
+        "image-supported"
+      ],
+      "states": [
+        "default",
+        "loading"
+      ],
+      "responsiveBehavior": "Text stacks above the image on mobile; paired columns on desktop.",
+      "accessibility": [
+        "One h1",
+        "Image has a purposeful text alternative",
+        "Text remains readable without the image"
+      ],
+      "contentRules": [
+        "No unsupported claims or invented proof.",
+        "Headline and supporting copy stay concise."
+      ]
+    },
+    {
+      "id": "CMP-04",
+      "name": "Offer card",
+      "purpose": "Present a single offer item or detail without inventing missing information.",
+      "rationale": "Implements the offer-detail section and its requirement to label unknown prices.",
+      "usedOn": [
+        "P-02"
+      ],
+      "anatomy": [
+        "Title",
+        "Description",
+        "Optional price or availability",
+        "Optional action"
+      ],
+      "variants": [
+        "default",
+        "compact"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "empty"
+      ],
+      "responsiveBehavior": "Single column on mobile; two or three columns on desktop when content allows.",
+      "accessibility": [
+        "Heading structure is preserved",
+        "Card action is keyboard reachable",
+        "Empty state is announced"
+      ],
+      "contentRules": [
+        "Mark unknown prices and availability instead of filling them.",
+        "Do not add items without evidence."
+      ]
+    },
+    {
+      "id": "CMP-05",
+      "name": "Contact form",
+      "purpose": "Collect the minimum information needed to respond.",
+      "rationale": "Implements the primary conversion path and the approved contact content requirements.",
+      "usedOn": [
+        "P-04"
+      ],
+      "anatomy": [
+        "Field group",
+        "Labels",
+        "Helper text",
+        "Submit action",
+        "Status message"
+      ],
+      "variants": [
+        "default",
+        "compact"
+      ],
+      "states": [
+        "default",
+        "focus",
+        "error",
+        "success",
+        "loading",
+        "disabled"
+      ],
+      "responsiveBehavior": "Single column at every breakpoint; inputs use full available width.",
+      "accessibility": [
+        "Visible labels",
+        "Errors linked to fields",
+        "Success and error announced",
+        "Keyboard operable"
+      ],
+      "contentRules": [
+        "Collect only fields the business will use.",
+        "Link to a privacy note."
+      ]
+    },
+    {
+      "id": "CMP-06",
+      "name": "Site footer",
+      "purpose": "Repeat essential contact and navigation information.",
+      "rationale": "Supports the contact and navigation objectives without adding unapproved information.",
+      "usedOn": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04"
+      ],
+      "anatomy": [
+        "Business name",
+        "Contact details",
+        "Navigation or legal links"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "focus"
+      ],
+      "responsiveBehavior": "Stacked groups on mobile; horizontal groups on desktop.",
+      "accessibility": [
+        "Landmark footer",
+        "Links are keyboard operable",
+        "Contact details are text, not images"
+      ],
+      "contentRules": [
+        "Only show confirmed contact details.",
+        "Do not add unapproved legal text."
+      ]
+    }
+  ],
+  "limitations": [
+    "Components describe the approved pages only; further components require a P5 change.",
+    "No production component library was supplied."
+  ]
+}

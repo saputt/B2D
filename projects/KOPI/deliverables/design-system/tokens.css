@@ -1,0 +1,90 @@
+/* Ruang Rasa — design tokens (P6 v1)
+ * Generated from design/design-tokens.json. Do not hand-edit values here.
+ * Source concept: C-01 Meja Panjang.
+ */
+
+:root {
+
+  /* font */
+  --font-family-display: Fraunces; /* fontFamily — Display voice for dish names, section headings, the pairing rule and the provisional wordmark. Warm, characterful serif; never used for prices, hours or long copy. */
+  --font-family-text: IBM Plex Sans; /* fontFamily — Text voice for body copy, prices, hours, addresses and interface labels. Chosen for legible tabular numerals at small sizes. */
+  --font-weight-regular: 400; /* fontWeight — Body copy, descriptions and long text. */
+  --font-weight-medium: 500; /* fontWeight — Display headings, item names, buttons and prices. */
+  --font-weight-semibold: 600; /* fontWeight — Labels, small headings and emphasis where a heavier cut is needed. */
+  --font-size-display-xl: clamp(2.5rem, 1.9rem + 3.1vw, 4rem); /* fontSize — Home opening statement only. 40px at 390px viewport, 64px at 1440px. */
+  --font-size-display-l: clamp(2rem, 1.55rem + 2.2vw, 3rem); /* fontSize — Page titles and major band headings. 32px mobile, 48px desktop. */
+  --font-size-display-m: clamp(1.625rem, 1.4rem + 1.1vw, 2.125rem); /* fontSize — Section headings inside a page. 26px mobile, 34px desktop. */
+  --font-size-heading-s: 1.375rem; /* fontSize — Sub-section and category headings. 22px at every breakpoint. */
+  --font-size-body-l: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); /* fontSize — Lead paragraphs and short introductions. 17px mobile, 19px desktop. */
+  --font-size-body: 1.0625rem; /* fontSize — Default body copy at 17px, kept above 16px to avoid iOS input zoom and to stay readable on a phone. */
+  --font-size-body-s: 0.9375rem; /* fontSize — Secondary copy, captions with extra length, and supporting notes. 15px. */
+  --font-size-label: 0.8125rem; /* fontSize — Interface labels and eyebrows at 13px. Uppercase only for short labels, never for sentences. */
+  --font-size-price: 1.0625rem; /* fontSize — Menu prices at 17px. Always the text voice, always tabular figures, aligned to the right edge of its column. */
+  --font-size-caption: 0.875rem; /* fontSize — Photo captions, image credits and last-verified notes. 14px. */
+  --font-leading-display: 1.04; /* lineHeight — Tight leading for large display lines; only used at 32px and above. */
+  --font-leading-heading: 1.15; /* lineHeight — Heading leading for section titles that wrap to two lines. */
+  --font-leading-tight: 1.3; /* lineHeight — Short blocks, labels and menu item names. */
+  --font-leading-body: 1.6; /* lineHeight — Body copy leading, measured to keep 62–70 characters per line. */
+  --font-leading-label: 1.35; /* lineHeight — Single-line labels and button text. */
+  --font-tracking-display: -0.02em; /* letterSpacing — Slight negative tracking so large Fraunces lines do not open up. */
+  --font-tracking-normal: 0; /* letterSpacing — Default tracking for body and interface text. */
+  --font-tracking-label: 0.08em; /* letterSpacing — Uppercase eyebrow labels only. Never applied to body copy. */
+
+  /* color */
+  --color-background: #F6F1E7; /* color — Warm paper ground used for the page background and the label colour on the accent button. */
+  --color-surface: #EDE5D6; /* color — One step deeper than the ground for quiet bands such as the hours block and footer. */
+  --color-ink: #1F1B16; /* color — Body text, rules and focus ring. The darkest value in the system. */
+  --color-brand-ink: #2E231A; /* color — Display headings and the provisional wordmark; a softer brown-black than body ink. */
+  --color-brand-warm: #6D5B47; /* color — Secondary headings and quiet meta text where ink would be too hard. */
+  --color-muted: #5F574B; /* color — Supporting copy, last-verified notes and menu descriptions. Meets AA on both ground and surface. */
+  --color-border: #877D6B; /* color — Hairline separators, image frames and any boundary that must remain perceivable. Meets 3:1 for non-text contrast on both ground and surface. */
+  --color-accent: #A6401F; /* color — The single functional accent, reserved for the directions action and active navigation. Never a background wash or decorative type. */
+  --color-interactive: #A6401F; /* color — Links and primary action. Aliases the accent so interaction states can be themed independently later. */
+  --color-on-accent: #F6F1E7; /* color — Label colour on accent-filled buttons. 5.53:1 against the accent. */
+  --color-state-hover: #8A3216; /* color — Darker accent for hover on interactive elements; 8.24:1 with the paper label. */
+  --color-state-focus: #1F1B16; /* color — Focus ring colour, drawn 2px outside a 2px offset so it always sits on the page ground. */
+  --color-state-active: #6E2710; /* color — Pressed state for accent actions; 10.71:1 with the paper label. */
+  --color-state-disabled: #C4BAA9; /* color — Disabled fill or border. Disabled controls are exempt from contrast minimums but must still be identifiable as unavailable. */
+
+  /* space */
+  --space-1: 4px; /* dimension — Hairline gaps, icon-to-label spacing. */
+  --space-2: 8px; /* dimension — Inside compact components and between label and value. */
+  --space-3: 12px; /* dimension — Menu row internal padding and paragraph-to-list gaps. */
+  --space-4: 16px; /* dimension — Default gap between related elements. */
+  --space-5: 24px; /* dimension — Grid gutter and separation between small groups. */
+  --space-6: 32px; /* dimension — Separation between components inside a band. */
+  --space-7: 48px; /* dimension — Separation between sub-sections on desktop. */
+  --space-8: 64px; /* dimension — Minimum band padding and mobile section spacing. */
+  --space-9: 96px; /* dimension — Desktop band padding for text-only bands. */
+  --space-10: 128px; /* dimension — Maximum vertical pause on wide screens; used sparingly, never around practical information. */
+
+  /* size */
+  --size-container-max: 1180px; /* dimension — Maximum content width including page padding. */
+  --size-measure-text: 62ch; /* dimension — Maximum reading measure for body copy; keeps lines between 62 and 70 characters. */
+  --size-tap-min: 44px; /* dimension — Minimum interactive target on touch screens. */
+  --size-border-hairline: 1px; /* dimension — Rule and separator thickness. Rules never thicken to create emphasis; scale and space do that. */
+  --size-border-focus: 2px; /* dimension — Focus ring thickness, paired with a 2px offset. */
+  --size-section-mobile: 64px; /* dimension — Vertical space between bands below 768px. */
+  --size-section-tablet: 88px; /* dimension — Vertical space between bands from 768px. */
+  --size-section-desktop: 112px; /* dimension — Vertical space between bands from 1024px. */
+
+  /* radius */
+  --radius-none: 0; /* radius — Default. Images, buttons and bands are square-cornered; the system does not use cards. */
+  --radius-sm: 2px; /* radius — Maximum radius, reserved for buttons and the map frame so corners do not feel sharp on touch screens. */
+
+  /* shadow */
+  --shadow-none: none; /* shadow — The system has no elevation. Depth comes from scale, rule and space, never from shadow. */
+
+  /* motion */
+  --motion-duration-fast: 120ms; /* duration — Hover, focus and small colour transitions. */
+  --motion-duration-base: 200ms; /* duration — Default transition for links, buttons and image loading. */
+  --motion-duration-slow: 320ms; /* duration — Mobile navigation panel opening only. No scroll-triggered or parallax motion exists. */
+  --motion-ease-standard: cubic-bezier(0.2, 0.6, 0.2, 1); /* easing — Default easing; decelerates into rest without overshoot. */
+  --motion-ease-enter: cubic-bezier(0.16, 1, 0.3, 1); /* easing — Opening motion for the mobile navigation panel. */
+
+  /* breakpoint */
+  --breakpoint-sm: 480px; /* breakpoint — Large phone; two-up photo pairs may begin here. */
+  --breakpoint-md: 768px; /* breakpoint — Tablet; body copy reaches its upper size and section spacing increases. */
+  --breakpoint-lg: 1024px; /* breakpoint — Desktop; two-column menu and side-by-side pairing layout. */
+  --breakpoint-xl: 1280px; /* breakpoint — Wide desktop; container stops growing, margins absorb the remainder. */
+}

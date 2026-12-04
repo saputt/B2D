@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa-sim-05",
+  "createdAt": "2026-12-03T16:07:16.844Z",
+  "primaryFlowId": "UF-01",
+  "flows": [
+    {
+      "id": "UF-01",
+      "name": "Understand the offer and make contact",
+      "audience": "Students and young professionals",
+      "priority": "primary",
+      "entryPoints": [
+        "Search result",
+        "Social profile link",
+        "Direct visit"
+      ],
+      "goal": "Get directions on Google Maps",
+      "steps": [
+        {
+          "order": 1,
+          "pageId": "P-01",
+          "action": "Read the offer summary and choose a next step.",
+          "expectation": "The offer and audience are clear immediately.",
+          "frictionRisk": "Unclear offer wording.",
+          "evidenceFindingIds": [
+            "R-001",
+            "R-002"
+          ]
+        },
+        {
+          "order": 2,
+          "pageId": "P-02",
+          "action": "Review the offer detail.",
+          "expectation": "Key questions are answered without contacting the business.",
+          "frictionRisk": "Missing prices or availability.",
+          "evidenceFindingIds": [
+            "R-001"
+          ]
+        },
+        {
+          "order": 3,
+          "pageId": "P-04",
+          "action": "Use a confirmed contact channel.",
+          "expectation": "The next step and response expectation are clear.",
+          "frictionRisk": "Unconfirmed contact details.",
+          "evidenceFindingIds": [
+            "R-003"
+          ]
+        }
+      ],
+      "conversionPoint": {
+        "pageId": "P-04",
+        "action": "Get directions on Google Maps",
+        "type": "primary"
+      },
+      "successSignal": "A contact action is completed through a confirmed channel.",
+      "accessibilityNotes": [
+        "Form fields have visible labels and keyboard-operable controls."
+      ],
+      "evidenceFindingIds": [
+        "R-001",
+        "R-002",
+        "R-003"
+      ]
+    },
+    {
+      "id": "UF-02",
+      "name": "Check how to visit",
+      "audience": "Students and young professionals",
+      "priority": "secondary",
+      "entryPoints": [
+        "Search result for location",
+        "Social profile"
+      ],
+      "goal": "Find confirmed location and contact information.",
+      "steps": [
+        {
+          "order": 1,
+          "pageId": "P-04",
+          "action": "Read the confirmed location and contact details.",
+          "expectation": "The visitor can identify whether and how to visit.",
+          "frictionRisk": "Location or hours are unconfirmed.",
+          "evidenceFindingIds": [
+            "R-003"
+          ]
+        }
+      ],
+      "conversionPoint": {
+        "pageId": "P-04",
+        "action": "Open directions or a confirmed contact channel",
+        "type": "secondary"
+      },
+      "successSignal": "The visitor reaches a confirmed location or contact channel.",
+      "accessibilityNotes": [
+        "Directions are available as text, not only a map."
+      ],
+      "evidenceFindingIds": [
+        "R-003"
+      ]
+    }
+  ],
+  "limitations": [
+    "Journey assumptions are not verified by analytics or usability testing."
+  ]
+}

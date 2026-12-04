@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "stage": "P5",
+  "version": 1,
+  "revisionOf": null,
+  "status": "approved",
+  "inputs": [
+    {
+      "path": "project.json",
+      "kind": "project_manifest"
+    },
+    {
+      "path": "internal/stages/P4-art-direction/v1/gate.json",
+      "kind": "approval"
+    },
+    {
+      "path": "design/art-direction.json",
+      "kind": "research_source"
+    },
+    {
+      "path": "research/business_analysis.json",
+      "kind": "research_source"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "experience/sitemap.json",
+      "audience": "internal"
+    },
+    {
+      "path": "experience/user-flows.json",
+      "audience": "internal"
+    },
+    {
+      "path": "experience/page-structure.json",
+      "audience": "internal"
+    },
+    {
+      "path": "experience/content-requirements.json",
+      "audience": "internal"
+    },
+    {
+      "path": "experience/ux-proposal.md",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P5-ux-ia/v1/sitemap.md",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P5-ux-ia/v1/page-inventory.md",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P5-ux-ia/v1/user-flows.md",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P5-ux-ia/v1/content-model.md",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P5-ux-ia/v1/requirements.md",
+      "audience": "internal"
+    },
+    {
+      "path": "client/reviews/ia-review.md",
+      "audience": "client"
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "validatedAt": "2026-12-03T16:07:16.844Z",
+    "validatedBy": "scenario test fixture",
+    "checks": [
+      {
+        "id": "schema",
+        "status": "pass"
+      },
+      {
+        "id": "every-page-has-purpose-audience-goal",
+        "status": "pass"
+      },
+      {
+        "id": "every-section-has-purpose-and-content",
+        "status": "pass"
+      },
+      {
+        "id": "primary-journey-covers-conversion",
+        "status": "pass"
+      },
+      {
+        "id": "page-and-section-references-resolve",
+        "status": "pass"
+      },
+      {
+        "id": "content-gaps-owned",
+        "status": "pass"
+      },
+      {
+        "id": "mobile-and-accessibility-addressed",
+        "status": "pass"
+      }
+    ]
+  },
+  "approval": {
+    "required": true,
+    "approvedBy": "Synthetic test approver",
+    "approvedAt": "2026-12-03T16:07:16.844Z",
+    "notes": "Test fixture only; not a real client approval."
+  },
+  "openIssues": [
+    "Contact details must be confirmed.",
+    "Page copy must be supplied or written.",
+    "Journey assumptions need client confirmation."
+  ],
+  "nextStage": "P6"
+}

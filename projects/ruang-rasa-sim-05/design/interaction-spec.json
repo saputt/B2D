@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa-sim-05",
+  "createdAt": "2026-12-03T16:07:16.844Z",
+  "sourceConceptId": "C-01",
+  "interactions": [
+    {
+      "id": "IX-01",
+      "componentId": "CMP-02",
+      "trigger": "hover",
+      "behavior": "Primary button darkens to the hover role; no size or position change.",
+      "durationMs": 150,
+      "easing": "ease-out",
+      "reducedMotion": "Keep the colour change; do not animate scale."
+    },
+    {
+      "id": "IX-02",
+      "componentId": "CMP-02",
+      "trigger": "focus",
+      "behavior": "Show a 2px focus ring in the interactive role with a 2px offset.",
+      "durationMs": 0,
+      "easing": "linear",
+      "reducedMotion": "Focus ring is always immediate."
+    },
+    {
+      "id": "IX-03",
+      "componentId": "CMP-05",
+      "trigger": "submit",
+      "behavior": "Disable the submit action during submission, then announce success or errors.",
+      "durationMs": 200,
+      "easing": "ease-out",
+      "reducedMotion": "Status text changes without animation."
+    },
+    {
+      "id": "IX-04",
+      "componentId": "CMP-01",
+      "trigger": "open",
+      "behavior": "Mobile menu opens as a stacked panel and traps focus until closed.",
+      "durationMs": 180,
+      "easing": "ease-out",
+      "reducedMotion": "Open and close instantly."
+    },
+    {
+      "id": "IX-05",
+      "componentId": "CMP-04",
+      "trigger": "hover",
+      "behavior": "Optional border emphasis only; content never depends on hover.",
+      "durationMs": 120,
+      "easing": "ease-out",
+      "reducedMotion": "Keep the border change without transition."
+    }
+  ],
+  "navigation": {
+    "desktop": "Inline primary navigation, one level deep unless P5 approved a child page.",
+    "mobile": "A labelled menu trigger reveals the same primary navigation in a stacked panel.",
+    "keyboard": "Tab order follows visual order; Escape closes the mobile menu and returns focus to the trigger."
+  },
+  "accessibility": {
+    "focusVisible": "All interactive elements show a visible focus ring that meets 3:1 against adjacent colours.",
+    "keyboard": "Every action is reachable and operable without a pointer.",
+    "motion": "Respect prefers-reduced-motion; no essential information is conveyed by motion alone.",
+    "contrast": "Use only the recorded passing colour pairs for text and interactive labels."
+  },
+  "limitations": [
+    "Motion timings are proposed and need review in the built interface."
+  ]
+}

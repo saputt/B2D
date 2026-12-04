@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa-sim-05",
+  "createdAt": "2026-12-03T16:07:16.844Z",
+  "sourceConceptId": "C-01",
+  "roles": {
+    "primary": {
+      "hex": "#7A3E2F",
+      "usage": "Primary actions, key emphasis, and brand presence"
+    },
+    "secondary": {
+      "hex": "#C97B4A",
+      "usage": "Secondary emphasis and supporting accents"
+    },
+    "accent": {
+      "hex": "#D9A441",
+      "usage": "Small highlights and non-text decorative accents"
+    },
+    "background": {
+      "hex": "#F7F3EA",
+      "usage": "Page background"
+    },
+    "surface": {
+      "hex": "#FFFFFF",
+      "usage": "Cards, forms, and raised content areas"
+    },
+    "text": {
+      "hex": "#1F1C18",
+      "usage": "Primary text on background and surface"
+    },
+    "muted": {
+      "hex": "#5A544B",
+      "usage": "Supporting text and metadata"
+    },
+    "border": {
+      "hex": "#D8CFBF",
+      "usage": "Dividers, input borders, and card outlines"
+    },
+    "interactive": {
+      "hex": "#2F5D50",
+      "usage": "Links and interactive elements with sufficient contrast"
+    }
+  },
+  "states": {
+    "hover": "#5E2E22",
+    "focus": "#2F5D50",
+    "active": "#4A241B",
+    "disabled": "#B9B1A4"
+  },
+  "contrastChecks": [
+    {
+      "foregroundRole": "text",
+      "backgroundRole": "background",
+      "purpose": "Body copy on page background",
+      "ratio": 15.32,
+      "minimum": 4.5,
+      "passesAA": true
+    },
+    {
+      "foregroundRole": "text",
+      "backgroundRole": "surface",
+      "purpose": "Body copy on cards and forms",
+      "ratio": 16.97,
+      "minimum": 4.5,
+      "passesAA": true
+    },
+    {
+      "foregroundRole": "muted",
+      "backgroundRole": "background",
+      "purpose": "Supporting text on page background",
+      "ratio": 6.76,
+      "minimum": 4.5,
+      "passesAA": true
+    },
+    {
+      "foregroundRole": "background",
+      "backgroundRole": "primary",
+      "purpose": "Primary button label",
+      "ratio": 7.41,
+      "minimum": 4.5,
+      "passesAA": true
+    },
+    {
+      "foregroundRole": "background",
+      "backgroundRole": "interactive",
+      "purpose": "Interactive link and focus label",
+      "ratio": 6.77,
+      "minimum": 4.5,
+      "passesAA": true
+    },
+    {
+      "foregroundRole": "text",
+      "backgroundRole": "secondary",
+      "purpose": "Text on secondary emphasis",
+      "ratio": 5.18,
+      "minimum": 4.5,
+      "passesAA": true
+    }
+  ],
+  "artDirectionRelation": "The warm cream ground, terracotta primary, and muted green interactive role express the selected concept's grounded, hand-made character without relying on high-saturation decoration. Deep ink text keeps the system readable and calm.",
+  "limitations": [
+    "Values are proposed for accessibility review and have not been colour-managed for print.",
+    "Secondary and accent tones are not approved as text backgrounds beyond the recorded pairs."
+  ]
+}

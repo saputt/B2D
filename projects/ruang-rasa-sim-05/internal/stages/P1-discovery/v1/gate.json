@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0.0",
+  "stage": "P1",
+  "version": 1,
+  "revisionOf": null,
+  "status": "approved",
+  "inputs": [
+    {
+      "path": "project.json",
+      "kind": "project_manifest"
+    },
+    {
+      "path": "internal/stages/P0-intake/v1/gate.json",
+      "kind": "approval"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "research/business_profile.json",
+      "audience": "internal"
+    },
+    {
+      "path": "research/discovery-report.md",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P1-discovery/v1/interview-plan.md",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P1-discovery/v1/discovery-notes.md",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P1-discovery/v1/discovery-synthesis.md",
+      "audience": "internal"
+    },
+    {
+      "path": "client/brief/discovery-summary.md",
+      "audience": "client"
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "validatedAt": "2026-12-03T16:07:16.844Z",
+    "validatedBy": "scenario test fixture",
+    "checks": [
+      {
+        "id": "schema",
+        "status": "pass"
+      },
+      {
+        "id": "dimensions-addressed",
+        "status": "pass"
+      },
+      {
+        "id": "evidence-status",
+        "status": "pass"
+      },
+      {
+        "id": "no-invented-facts",
+        "status": "pass"
+      }
+    ]
+  },
+  "approval": {
+    "required": true,
+    "approvedBy": "Synthetic test approver",
+    "approvedAt": "2026-12-03T16:07:16.844Z",
+    "notes": "Test fixture only; not a real client approval."
+  },
+  "openIssues": [
+    "Exact opening hours",
+    "Whether online ordering is wanted"
+  ],
+  "nextStage": "P2"
+}

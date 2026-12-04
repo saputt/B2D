@@ -1,0 +1,175 @@
+{
+  "schemaVersion": "1.0.0",
+  "stage": "P4",
+  "version": 1,
+  "status": "approved",
+  "revisionOf": null,
+  "inputs": [
+    {
+      "path": "project.json",
+      "kind": "project_manifest",
+      "note": "P3 approved 2026-12-03T20:44:00+07:00; P4 current."
+    },
+    {
+      "path": "internal/stages/P3-brand/v1/gate.json",
+      "kind": "approval",
+      "note": "Approved P3 gate, approved by Owner Ruang Rasa."
+    },
+    {
+      "path": "strategy/brand_interpretation.json",
+      "kind": "stage_output",
+      "note": "Approved essence, personality, desired perception, positioning, constraints, prohibited claims."
+    },
+    {
+      "path": "strategy/brand-strategy.md",
+      "kind": "stage_output",
+      "note": "Approved positioning, voice, and visual opportunities and constraints."
+    },
+    {
+      "path": "internal/stages/P3-brand/v1/messaging-platform.md",
+      "kind": "stage_output",
+      "note": "Message hierarchy and voice principles the directions must carry."
+    },
+    {
+      "path": "internal/stages/P3-brand/v1/visual-audit.md",
+      "kind": "stage_output",
+      "note": "No assets to audit; asset and licensing gaps."
+    },
+    {
+      "path": "research/business_analysis.json",
+      "kind": "stage_output",
+      "note": "R-001–R-015; directions cite R-002, R-003, R-010, R-012, R-013, R-015."
+    },
+    {
+      "path": "research/business_profile.json",
+      "kind": "stage_output",
+      "note": "Offer, audience, objectives, conversion."
+    },
+    {
+      "path": "public websites listed in internal/stages/P4-art-direction/v1/moodboard.md",
+      "kind": "research_source",
+      "note": "Onyx Coffee Lab, SEY Coffee, Tanamera Coffee; viewed 2026-12-03; licences unknown; no assets stored."
+    },
+    {
+      "path": "/home/sauki/Developer/business-to-design/PIPELINE_CONTRACT.md",
+      "kind": "other",
+      "note": "Authoritative stage contract, section P4."
+    }
+  ],
+  "outputs": [
+    {
+      "path": "design/art-direction.json",
+      "audience": "internal",
+      "note": "Three concepts, three references with licence notes, recommendation, pending decision."
+    },
+    {
+      "path": "design/art-direction-proposal.md",
+      "audience": "internal",
+      "note": "Readable proposal, comparison, recommendation, open questions."
+    },
+    {
+      "path": "internal/stages/P4-art-direction/v1/direction-options.md",
+      "audience": "internal",
+      "note": "Three alternatives, trade-offs, distinctiveness test."
+    },
+    {
+      "path": "internal/stages/P4-art-direction/v1/art-direction.md",
+      "audience": "internal",
+      "note": "Recommended direction, rules, deferred decisions, failure conditions."
+    },
+    {
+      "path": "internal/stages/P4-art-direction/v1/moodboard.md",
+      "audience": "internal",
+      "note": "Reference analysis, credits, licences, copying risk, material intent."
+    },
+    {
+      "path": "internal/stages/P4-art-direction/v1/assets/README.md",
+      "audience": "internal",
+      "note": "Records that no reference assets are stored and the rule for future files."
+    },
+    {
+      "path": "internal/stages/P4-art-direction/v1/gate.json",
+      "audience": "internal",
+      "note": "This gate record."
+    },
+    {
+      "path": "client/reviews/art-direction-review.md",
+      "audience": "client",
+      "note": "Curated concept review; released only after approval."
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "validatedAt": "2026-12-03T20:49:00+07:00",
+    "validatedBy": "B2D agent via scripts/validate.mjs",
+    "checks": [
+      {
+        "id": "schema",
+        "status": "pass",
+        "notes": "design/art-direction.json validates against the art-direction schema; internal/findings.json validates against the finding schema."
+      },
+      {
+        "id": "three-distinct-concepts",
+        "status": "pass",
+        "notes": "Concepts differ by unit of composition (band, row, viewport) and by production trade-off, not by palette or typeface. Distinctiveness test recorded in direction-options.md."
+      },
+      {
+        "id": "evidence-traceability",
+        "status": "pass",
+        "notes": "Each concept cites only existing R-### findings (R-002, R-003, R-010, R-012, R-015). No unresolved or invented research IDs."
+      },
+      {
+        "id": "reference-credits-and-licences",
+        "status": "pass",
+        "notes": "Three references recorded with source, credit, licence status (unknown), and copying risk. No client references were supplied; this is stated."
+      },
+      {
+        "id": "no-wholesale-copying",
+        "status": "pass",
+        "notes": "No reference layout, asset, or code copied. Each reference records what must not be carried over; assets directory stores nothing."
+      },
+      {
+        "id": "accessibility-considered",
+        "status": "pass",
+        "notes": "Each concept states alt-text, contrast, reading-order, and low-density risks; C-02 scored best and C-03 worst, recorded openly."
+      },
+      {
+        "id": "no-final-design-specifications",
+        "status": "pass",
+        "notes": "No font family, type scale, colour value, spacing token, component state, or page layout specified. Typography and colour described as direction with values deferred to P6."
+      },
+      {
+        "id": "client-review-curated",
+        "status": "pass",
+        "notes": "Client review contains the three directions, trade-offs, recommendation, and the exact decision; no internal scoring, no reference material revealed."
+      },
+      {
+        "id": "asset-dependency-declared",
+        "status": "pass",
+        "notes": "Concept dependencies on photography are stated per concept; C-03 is explicitly labelled unverifiable until an interior shoot."
+      },
+      {
+        "id": "validator-pass",
+        "status": "pass",
+        "notes": "node scripts/validate.mjs passed for this workspace."
+      }
+    ]
+  },
+  "approval": {
+    "required": true,
+    "approvedBy": "Owner Ruang Rasa",
+    "approvedAt": "2026-12-03T20:51:00+07:00",
+    "notes": "The owner selected C-01 Meja Panjang on 2026-12-03; no characteristics were combined. Rejected alternatives are recorded: C-02 Papan Menu remains the documented fallback if photo production is impossible, and C-03 Satu Ruang is deferred pending an interior shoot. P5 may begin against C-01."
+  },
+  "openIssues": [
+    "No concept selected yet; design/art-direction.json decision.status is 'pending'.",
+    "Logo keep-or-replace decision remains open and affects P6 execution.",
+    "No paired food-and-drink photography exists, which the recommended direction requires (8–14 frames).",
+    "No verified menu or prices, so the pairing rule and menu content cannot be finalised.",
+    "Address, opening hours, WhatsApp number, and Instagram URL remain unknown.",
+    "No client references or dislikes were supplied; directions rest on evidence fit rather than a shared visual mood.",
+    "No budget was supplied, so the cost difference between C-01 and C-03 is described qualitatively only.",
+    "Reference licences are unknown; no assets stored, and none may be shown to the client as a preview."
+  ],
+  "nextStage": "P5"
+}

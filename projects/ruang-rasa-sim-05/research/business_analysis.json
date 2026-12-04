@@ -1,0 +1,194 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa-sim-05",
+  "researchedAt": "2026-12-03T16:07:16.844Z",
+  "executiveSummary": "Ruang Rasa has a client-stated offer and audience, but independent market evidence is limited to supplied materials. Competitor research was not possible without identifying details, so conclusions remain provisional.",
+  "dimensions": {
+    "physical_environment": {
+      "summary": "Partially observed through supplied photographs.",
+      "findingIds": [
+        "R-004"
+      ]
+    },
+    "products_services": {
+      "summary": "Primary offer: Coffee, non-coffee drinks, and simple plates.",
+      "findingIds": [
+        "R-001"
+      ]
+    },
+    "customer_experience": {
+      "summary": "Intended conversion: Get directions on Google Maps.",
+      "findingIds": [
+        "R-003"
+      ]
+    },
+    "existing_visual_identity": {
+      "summary": "A logo file was supplied; other identity elements are unverified.",
+      "findingIds": [
+        "R-005"
+      ]
+    },
+    "market_competitors": {
+      "summary": null,
+      "findingIds": [
+        "R-006"
+      ]
+    },
+    "audience_culture": {
+      "summary": "Client-stated audience: Students and young professionals.",
+      "findingIds": [
+        "R-002"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "R-001",
+      "business_implication": "Informs the business decision this research question was meant to support.",
+      "dimension": "products_services",
+      "finding": "The primary offer is Coffee, non-coffee drinks, and simple plates.",
+      "evidence_status": "observed",
+      "source": {
+        "type": "interview",
+        "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#offer",
+        "accessedAt": "2026-12-03T16:07:16.844Z",
+        "note": "Client statement; not independently verified."
+      },
+      "confidence": "medium",
+      "reasoning": "The client named this offer during discovery. No independent menu or price source was supplied.",
+      "design_implication": "The offer should be understandable from the first screen, with supporting detail available nearby."
+    },
+    {
+      "id": "R-002",
+      "business_implication": "Informs the business decision this research question was meant to support.",
+      "dimension": "audience_culture",
+      "finding": "The client identifies Students and young professionals as a primary audience.",
+      "evidence_status": "observed",
+      "source": {
+        "type": "interview",
+        "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#audience",
+        "accessedAt": "2026-12-03T16:07:16.844Z",
+        "note": "Client description; no audience research supplied."
+      },
+      "confidence": "medium",
+      "reasoning": "This is a client-stated segment. Its size, needs, and behaviour are not independently measured.",
+      "design_implication": "Content should address this segment's stated needs, while avoiding invented demographics."
+    },
+    {
+      "id": "R-003",
+      "business_implication": "Informs the business decision this research question was meant to support.",
+      "dimension": "customer_experience",
+      "finding": "The intended primary conversion is: Get directions on Google Maps.",
+      "evidence_status": "observed",
+      "source": {
+        "type": "interview",
+        "reference": "internal/stages/P1-discovery/v1/discovery-notes.md#conversion",
+        "accessedAt": "2026-12-03T16:07:16.844Z",
+        "note": "Client-stated objective."
+      },
+      "confidence": "medium",
+      "reasoning": "The client named this action, but no journey data or analytics confirms current behaviour.",
+      "design_implication": "The conversion path should be identifiable and reachable, without prescribing a specific component."
+    },
+    {
+      "id": "R-004",
+      "business_implication": "Informs the business decision this research question was meant to support.",
+      "dimension": "physical_environment",
+      "finding": "Supplied photographs show part of the physical environment, including the atmosphere the client chose to present.",
+      "evidence_status": "observed",
+      "source": {
+        "type": "supplied_asset",
+        "reference": "inputs/asset-inventory.json#business_photo",
+        "accessedAt": "2026-12-03T16:07:16.844Z",
+        "note": "Only the framed contents of the supplied photographs are visible."
+      },
+      "confidence": "medium",
+      "reasoning": "The photographs are client-supplied and show selected views, not the whole premises or typical conditions.",
+      "design_implication": "The site can reflect the presented atmosphere, but should not claim features that were not photographed."
+    },
+    {
+      "id": "R-005",
+      "business_implication": "Informs the business decision this research question was meant to support.",
+      "dimension": "existing_visual_identity",
+      "finding": "A logo file was supplied and is the only confirmed identity asset.",
+      "evidence_status": "observed",
+      "source": {
+        "type": "supplied_asset",
+        "reference": "inputs/asset-inventory.json#logo",
+        "accessedAt": "2026-12-03T16:07:16.844Z",
+        "note": "The file exists; no brand guidelines were supplied."
+      },
+      "confidence": "high",
+      "reasoning": "The asset inventory records a copied logo file. Typography, colour usage, and guidelines remain unverified.",
+      "design_implication": "The logo must be preserved as supplied; broader identity decisions belong to a later stage."
+    },
+    {
+      "id": "R-006",
+      "business_implication": "Informs the business decision this research question was meant to support.",
+      "dimension": "market_competitors",
+      "finding": "No competitor was researched because the fixtures supply no identifying details.",
+      "evidence_status": "unknown",
+      "source": {
+        "type": "unavailable",
+        "reference": "No competitor names, locations, or URLs were supplied",
+        "accessedAt": "2026-12-03T16:07:16.844Z",
+        "note": "Fixture limitation, not a finding about the market."
+      },
+      "confidence": "low",
+      "reasoning": "Competitor research requires identifying information. Inventing comparables would violate the evidence policy.",
+      "design_implication": "Positioning cannot be benchmarked against competitors yet."
+    }
+  ],
+  "unknownInformation": [
+    {
+      "dimension": "market_competitors",
+      "item": "Competitor set, positioning, and pricing",
+      "impact": "Differentiation cannot be evidence-based yet."
+    },
+    {
+      "dimension": "audience_culture",
+      "item": "Audience size, behaviour, and needs beyond the client statement",
+      "impact": "Messaging priorities remain provisional."
+    }
+  ],
+  "opportunities": [
+    {
+      "opportunity": "Make the confirmed offer and audience immediately legible.",
+      "findingIds": [
+        "R-001",
+        "R-002"
+      ],
+      "designImplication": "Information architecture should answer what is offered and for whom before secondary detail."
+    },
+    {
+      "opportunity": "Clarify the single intended conversion path.",
+      "findingIds": [
+        "R-003",
+        "R-001"
+      ],
+      "designImplication": "The conversion action should be reachable from the pages where the decision is made."
+    }
+  ],
+  "designConstraints": [
+    {
+      "constraint": "Do not assume competitor positioning.",
+      "findingIds": [
+        "R-006"
+      ],
+      "reason": "No competitor identifiers were supplied, so comparisons would be fabricated."
+    },
+    {
+      "constraint": "Do not invent brand identity elements.",
+      "findingIds": [
+        "R-005"
+      ],
+      "reason": "Only a logo file exists; no guidelines confirm typography or colour rules."
+    }
+  ],
+  "limitations": [
+    "Fixture data is synthetic and represents no real client.",
+    "No competitor identifiers were available, so market research was not performed.",
+    "No analytics, reviews, or independent audience data were supplied.",
+    "Source access dates reflect fixture generation, not live retrieval."
+  ]
+}

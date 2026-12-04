@@ -1,0 +1,179 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa-sim-05",
+  "createdAt": "2026-12-03T16:07:16.844Z",
+  "pages": [
+    {
+      "pageId": "P-01",
+      "title": "Home",
+      "pagePurpose": "Explain the offer and route visitors to the right next step.",
+      "sections": [
+        {
+          "order": 1,
+          "sectionId": "S-01",
+          "heading": "Offer summary",
+          "purpose": "State what the business offers and for whom.",
+          "targetAudience": "Students and young professionals",
+          "userObjective": "State what the business offers and for whom.",
+          "informationPriority": "Primary offer name",
+          "level": "primary",
+          "contentItems": [
+            "Primary offer name",
+            "One-sentence explanation",
+            "Audience context"
+          ],
+          "cta": {
+            "label": "View Menu",
+            "type": "secondary",
+            "target": "/menu"
+          },
+          "expectedUserAction": "Follow the \"View Menu\" action"
+        },
+        {
+          "order": 2,
+          "sectionId": "S-02",
+          "heading": "Primary action",
+          "purpose": "Give visitors a clear next step.",
+          "targetAudience": "A visitor ready to act",
+          "userObjective": "Give visitors a clear next step.",
+          "informationPriority": "Primary CTA label",
+          "level": "secondary",
+          "contentItems": [
+            "Primary CTA label",
+            "Expected response or next step"
+          ],
+          "cta": {
+            "label": "Contact",
+            "type": "primary",
+            "target": "/contact"
+          },
+          "expectedUserAction": "Follow the \"Contact\" action"
+        }
+      ],
+      "mobileNote": "Keep the primary purpose and CTA before secondary detail."
+    },
+    {
+      "pageId": "P-02",
+      "title": "Menu",
+      "pagePurpose": "Explain Coffee, non-coffee drinks, and simple plates and what a visitor needs to know before acting.",
+      "sections": [
+        {
+          "order": 1,
+          "sectionId": "S-01",
+          "heading": "Offer overview",
+          "purpose": "Describe the offer and its relevant characteristics.",
+          "targetAudience": "Students and young professionals",
+          "userObjective": "Describe the offer and its relevant characteristics.",
+          "informationPriority": "Offer description",
+          "level": "primary",
+          "contentItems": [
+            "Offer description",
+            "Important customer-facing information",
+            "Availability status"
+          ],
+          "cta": null,
+          "expectedUserAction": "Continue to the next section"
+        },
+        {
+          "order": 2,
+          "sectionId": "S-02",
+          "heading": "Offer details",
+          "purpose": "Present the specific items or services without inventing detail.",
+          "targetAudience": "Students and young professionals",
+          "userObjective": "Present the specific items or services without inventing detail.",
+          "informationPriority": "Item or service names",
+          "level": "secondary",
+          "contentItems": [
+            "Item or service names",
+            "Confirmed prices or ranges",
+            "Unknowns labelled"
+          ],
+          "cta": {
+            "label": "Contact",
+            "type": "secondary",
+            "target": "/contact"
+          },
+          "expectedUserAction": "Follow the \"Contact\" action"
+        }
+      ],
+      "mobileNote": "Keep the primary purpose and CTA before secondary detail."
+    },
+    {
+      "pageId": "P-03",
+      "title": "About",
+      "pagePurpose": "Explain who the business serves and how it works.",
+      "sections": [
+        {
+          "order": 1,
+          "sectionId": "S-01",
+          "heading": "Approach",
+          "purpose": "Explain the business approach without inventing history or values.",
+          "targetAudience": "A visitor checking fit",
+          "userObjective": "Explain the business approach without inventing history or values.",
+          "informationPriority": "Confirmed approach",
+          "level": "primary",
+          "contentItems": [
+            "Confirmed approach",
+            "Who the business serves",
+            "Any supplied credentials"
+          ],
+          "cta": null,
+          "expectedUserAction": "Continue to the next section"
+        }
+      ],
+      "mobileNote": "Keep the primary purpose and CTA before secondary detail."
+    },
+    {
+      "pageId": "P-04",
+      "title": "Contact",
+      "pagePurpose": "Provide the information and action needed to make contact.",
+      "sections": [
+        {
+          "order": 1,
+          "sectionId": "S-01",
+          "heading": "Contact details",
+          "purpose": "Show confirmed contact channels and response expectations.",
+          "targetAudience": "A visitor ready to act",
+          "userObjective": "Show confirmed contact channels and response expectations.",
+          "informationPriority": "Confirmed phone, messaging, email, or address",
+          "level": "primary",
+          "contentItems": [
+            "Confirmed phone, messaging, email, or address",
+            "Response expectation"
+          ],
+          "cta": null,
+          "expectedUserAction": "Continue to the next section"
+        },
+        {
+          "order": 2,
+          "sectionId": "S-02",
+          "heading": "Contact form",
+          "purpose": "Collect only the information needed to respond.",
+          "targetAudience": "A visitor who prefers a form",
+          "userObjective": "Collect only the information needed to respond.",
+          "informationPriority": "Required fields",
+          "level": "secondary",
+          "contentItems": [
+            "Required fields",
+            "Privacy note",
+            "Success and error states"
+          ],
+          "cta": {
+            "label": "Send message",
+            "type": "primary",
+            "target": "#contact-form"
+          },
+          "expectedUserAction": "Follow the \"Send message\" action"
+        }
+      ],
+      "mobileNote": "Keep the primary purpose and CTA before secondary detail."
+    }
+  ],
+  "mobilePriorities": [
+    "Offer and primary action appear before secondary detail.",
+    "Navigation remains understandable without hover."
+  ],
+  "limitations": [
+    "No usability testing was supplied."
+  ]
+}

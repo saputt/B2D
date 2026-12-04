@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "1.0.0",
+  "stage": "P0",
+  "version": 1,
+  "status": "approved",
+  "revisionOf": null,
+  "inputs": [
+    {
+      "path": "project.json",
+      "kind": "project_manifest",
+      "note": "Workspace manifest for project ruang-rasa."
+    },
+    {
+      "path": "P0 intake conversation with Owner Ruang Rasa, 2026-12-03",
+      "kind": "client_input",
+      "note": "Structured answers recorded in internal/stages/P0-intake/v1/intake.md."
+    },
+    {
+      "path": "/home/sauki/Developer/business-to-design/PIPELINE_CONTRACT.md",
+      "kind": "other",
+      "note": "Authoritative stage contract, section P0."
+    }
+  ],
+  "outputs": [
+    {
+      "path": "research/client_profile.json",
+      "audience": "internal",
+      "note": "Structured P0 client profile."
+    },
+    {
+      "path": "inputs/client-brief.md",
+      "audience": "internal",
+      "note": "Narrative intake brief."
+    },
+    {
+      "path": "inputs/asset-inventory.json",
+      "audience": "internal",
+      "note": "Empty until files are supplied; no asset has been received or inspected."
+    },
+    {
+      "path": "internal/stages/P0-intake/v1/intake.md",
+      "audience": "internal",
+      "note": "Structured answers, materials, and unknowns."
+    },
+    {
+      "path": "internal/stages/P0-intake/v1/engagement.md",
+      "audience": "internal",
+      "note": "Scope, goals, success criteria, roles, constraints, approval basis."
+    },
+    {
+      "path": "internal/stages/P0-intake/v1/open-questions.md",
+      "audience": "internal",
+      "note": "Blocking and non-blocking unknowns."
+    },
+    {
+      "path": "internal/stages/P0-intake/v1/gate.json",
+      "audience": "internal",
+      "note": "This gate record."
+    },
+    {
+      "path": "client/brief/intake-confirmation.md",
+      "audience": "client",
+      "note": "Curated draft confirmation; released to client only after approval."
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "validatedAt": "2026-12-03T20:13:00+07:00",
+    "validatedBy": "B2D agent via scripts/validate.mjs",
+    "checks": [
+      {
+        "id": "inputs-present",
+        "status": "pass",
+        "notes": "Client answers and the project manifest are present; missing materials are recorded as unknown/pending."
+      },
+      {
+        "id": "outputs-exist",
+        "status": "pass",
+        "notes": "All listed P0 outputs exist at their recorded paths."
+      },
+      {
+        "id": "audience-placement",
+        "status": "pass",
+        "notes": "Internal outputs are under internal/, inputs/, or research/; the client confirmation is under client/brief/."
+      },
+      {
+        "id": "evidence-recorded",
+        "status": "pass",
+        "notes": "Material business statements are recorded in internal/findings.json with sources and status."
+      },
+      {
+        "id": "no-invented-claims",
+        "status": "pass",
+        "notes": "No address, hours, prices, social URL, testimonials, history, or performance figures were invented. Missing facts are unknown."
+      },
+      {
+        "id": "stage-checklist",
+        "status": "pass",
+        "notes": "Client name, decision maker, scope, primary goal, and at least one success criterion are present or explicitly unknown. No design or content solution was proposed."
+      },
+      {
+        "id": "validator-pass",
+        "status": "pass",
+        "notes": "node scripts/validate.mjs passed for this workspace."
+      }
+    ]
+  },
+  "approval": {
+    "required": true,
+    "approvedBy": "Owner Ruang Rasa",
+    "approvedAt": "2026-12-03T20:14:00+07:00",
+    "notes": "Approved in session by the Owner of Ruang Rasa. Confirms the P0 facts, six-page scope, exclusions, goals, roles, timeline status, and remaining unknowns. This approval does not approve any design, content, or technical solution."
+  },
+  "openIssues": [
+    "Full address, specific area, opening hours, and delivery coverage are unknown.",
+    "WhatsApp number and publishable contact details are withheld until launch.",
+    "Instagram URL is pending; Google Business Profile existence and access need verification.",
+    "Menu items and prices are pending verification; menu change frequency is unknown.",
+    "Logo is PNG only; no vector source or brand guidelines supplied.",
+    "Food, drink, and interior photos are pending upload and quality review.",
+    "No reference websites have been provided.",
+    "Budget is undecided and no tracking baseline or numeric target exists.",
+    "Domain, hosting, analytics, consent, legal pages, and maintenance ownership are undecided.",
+    "Website language (Indonesian, English, or both) is undecided."
+  ],
+  "nextStage": "P1"
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa",
+  "clientName": "Ruang Rasa",
+  "createdAt": "2026-12-03T13:06:22.258Z",
+  "updatedAt": "2026-12-03T21:17:00+07:00",
+  "framework": {
+    "name": "b2d",
+    "version": "0.1.0",
+    "root": "/home/sauki/Developer/business-to-design",
+    "contract": "PIPELINE_CONTRACT.md"
+  },
+  "paths": {
+    "client": "client",
+    "internal": "internal",
+    "deliverables": "deliverables",
+    "archive": "archive"
+  },
+  "currentStage": "P7",
+  "stages": {
+    "P0": { "status": "approved", "currentVersion": 1, "approvedVersion": 1, "startedAt": "2026-12-03T20:10:00+07:00", "approvedAt": "2026-12-03T20:14:00+07:00" },
+    "P1": { "status": "approved", "currentVersion": 1, "approvedVersion": 1, "startedAt": "2026-12-03T20:15:00+07:00", "approvedAt": "2026-12-03T20:25:47+07:00" },
+    "P2": { "status": "approved", "currentVersion": 1, "approvedVersion": 1, "startedAt": "2026-12-03T20:15:00+07:00", "approvedAt": "2026-12-03T20:34:00+07:00" },
+    "P3": { "status": "approved", "currentVersion": 1, "approvedVersion": 1, "startedAt": "2026-12-03T20:37:00+07:00", "approvedAt": "2026-12-03T20:44:00+07:00" },
+    "P4": { "status": "approved", "currentVersion": 1, "approvedVersion": 1, "startedAt": "2026-12-03T20:45:00+07:00", "approvedAt": "2026-12-03T20:51:00+07:00" },
+    "P5": { "status": "approved", "currentVersion": 1, "approvedVersion": 1, "startedAt": "2026-12-03T20:52:00+07:00", "approvedAt": "2026-12-03T20:59:00+07:00" },
+    "P6": { "status": "approved", "currentVersion": 1, "approvedVersion": 1, "startedAt": "2026-12-03T21:03:00+07:00", "approvedAt": "2026-12-03T21:17:00+07:00" },
+    "P7": { "status": "blocked", "currentVersion": 1, "approvedVersion": 0, "startedAt": "2026-12-03T21:18:00+07:00", "notes": "v1 preview built and visually QA'd (five defects fixed) but blocked: verified address, hours, menu, prices, contacts, map link, photography, hosting/domain/analytics access and final copy are missing. No public launch or client acceptance." }
+  }
+}

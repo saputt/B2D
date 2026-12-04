@@ -1,0 +1,369 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa",
+  "createdAt": "2026-12-03T20:52:00+07:00",
+  "pages": [
+    {
+      "pageId": "P-01",
+      "title": "Beranda",
+      "pagePurpose": "Deliver the proposition and the directions action in the first screen, then support it with menu, pairing, and location evidence in the approved C-01 sequence.",
+      "sections": [
+        {
+          "order": 1,
+          "sectionId": "S-01",
+          "heading": "Makan dan ngopi, satu kunjungan",
+          "purpose": "State what the place is and offer the directions action immediately.",
+          "level": "primary",
+          "contentItems": [
+            "One-line proposition",
+            "One food name and one drink name joined as a pair",
+            "Primary directions action",
+            "Secondary menu link"
+          ],
+          "cta": { "label": "Petunjuk Arah", "type": "primary", "target": "Google Maps directions to the verified address" }
+        },
+        {
+          "order": 2,
+          "sectionId": "S-02",
+          "heading": "Apa yang kami sajikan",
+          "purpose": "Show the five categories so the visitor knows a full meal is available.",
+          "level": "primary",
+          "contentItems": [
+            "Five categories with one-line descriptions",
+            "Link to the Menu page"
+          ],
+          "cta": { "label": "Lihat Menu", "type": "secondary", "target": "P-02" }
+        },
+        {
+          "order": 3,
+          "sectionId": "S-03",
+          "heading": "Pasangan pilihan",
+          "purpose": "Show two or three concrete food-and-drink pairs.",
+          "level": "secondary",
+          "contentItems": [
+            "Two or three pairs, each naming one dish and one drink",
+            "Short caption per pair",
+            "One photograph per pair where available"
+          ],
+          "cta": null
+        },
+        {
+          "order": 4,
+          "sectionId": "S-04",
+          "heading": "Lokasi dan jam buka",
+          "purpose": "Answer where and when before the visitor looks for it.",
+          "level": "primary",
+          "contentItems": [
+            "Full address",
+            "Opening hours for today and the week",
+            "Map link",
+            "Directions action"
+          ],
+          "cta": { "label": "Petunjuk Arah", "type": "primary", "target": "Google Maps directions to the verified address" }
+        },
+        {
+          "order": 5,
+          "sectionId": "S-05",
+          "heading": "Lihat lebih dekat",
+          "purpose": "Offer the gallery and Instagram as optional next steps, not as the main path.",
+          "level": "supporting",
+          "contentItems": [
+            "Gallery link",
+            "Instagram link"
+          ],
+          "cta": { "label": "Buka Galeri", "type": "tertiary", "target": "P-04" }
+        }
+      ],
+      "mobileNote": "On mobile the first screen carries the proposition, the pairing, and the directions action without scrolling; the pairing must remain visibly a pair, never two unrelated stacked images."
+    },
+    {
+      "pageId": "P-02",
+      "title": "Menu",
+      "pagePurpose": "List what is served with current prices, organised by category, so the visitor can decide what to order before arriving.",
+      "sections": [
+        {
+          "order": 1,
+          "sectionId": "S-06",
+          "heading": "Menu Ruang Rasa",
+          "purpose": "Introduce the menu and state the price basis and last update date.",
+          "level": "secondary",
+          "contentItems": [
+            "Short introduction",
+            "Price note in Rupiah",
+            "Last updated date",
+            "Availability disclaimer"
+          ],
+          "cta": null
+        },
+        {
+          "order": 2,
+          "sectionId": "S-07",
+          "heading": "Kopi dan non-kopi",
+          "purpose": "List all drinks with descriptions and prices.",
+          "level": "primary",
+          "contentItems": [
+            "Drink items: name, description, price",
+            "Signature latte and iced aren latte marked",
+            "Photograph per item where available"
+          ],
+          "cta": null
+        },
+        {
+          "order": 3,
+          "sectionId": "S-08",
+          "heading": "Makanan utama",
+          "purpose": "List main courses, carrying the meal proposition.",
+          "level": "primary",
+          "contentItems": [
+            "Main course items: name, description, price",
+            "Rice bowl and pasta entries"
+          ],
+          "cta": null
+        },
+        {
+          "order": 4,
+          "sectionId": "S-09",
+          "heading": "Camilan dan pembuka",
+          "purpose": "List shareable snacks for groups.",
+          "level": "secondary",
+          "contentItems": [
+            "Snack items: name, description, price",
+            "Sharing platter marked as shareable"
+          ],
+          "cta": null
+        },
+        {
+          "order": 5,
+          "sectionId": "S-10",
+          "heading": "Dessert",
+          "purpose": "List desserts intended to accompany coffee.",
+          "level": "secondary",
+          "contentItems": [
+            "Dessert items: name, description, price"
+          ],
+          "cta": null
+        },
+        {
+          "order": 6,
+          "sectionId": "S-11",
+          "heading": "Masih ada pertanyaan?",
+          "purpose": "Offer WhatsApp for item questions and directions as the next step.",
+          "level": "supporting",
+          "contentItems": [
+            "WhatsApp contact line",
+            "Directions action"
+          ],
+          "cta": { "label": "Tanya lewat WhatsApp", "type": "tertiary", "target": "WhatsApp deep link to the verified number" }
+        }
+      ],
+      "mobileNote": "Single column with category headings as jump targets; category navigation must not be a hidden dropdown that screen readers skip."
+    },
+    {
+      "pageId": "P-03",
+      "title": "Tentang Kami",
+      "pagePurpose": "Explain who the place suits and why food and coffee are offered together, without history or unverifiable claims.",
+      "sections": [
+        {
+          "order": 1,
+          "sectionId": "S-12",
+          "heading": "Tentang Ruang Rasa",
+          "purpose": "Describe the business plainly.",
+          "level": "primary",
+          "contentItems": [
+            "Short factual introduction",
+            "Café and casual dining description",
+            "Area reference once the address is confirmed"
+          ],
+          "cta": null
+        },
+        {
+          "order": 2,
+          "sectionId": "S-13",
+          "heading": "Cara kami menyajikan",
+          "purpose": "Explain the food-and-coffee combination as a deliberate choice.",
+          "level": "primary",
+          "contentItems": [
+            "Two or three statements about the combination",
+            "Reference to the menu categories"
+          ],
+          "cta": null
+        },
+        {
+          "order": 3,
+          "sectionId": "S-14",
+          "heading": "Untuk siapa",
+          "purpose": "Name the occasions the place suits.",
+          "level": "secondary",
+          "contentItems": [
+            "Occasion statements: friends, work break, family weekend"
+          ],
+          "cta": null
+        },
+        {
+          "order": 4,
+          "sectionId": "S-15",
+          "heading": "Rencanakan kunjungan",
+          "purpose": "Move the reader to location and directions.",
+          "level": "supporting",
+          "contentItems": [
+            "Directions action",
+            "Link to the Location page"
+          ],
+          "cta": { "label": "Petunjuk Arah", "type": "primary", "target": "Google Maps directions to the verified address" }
+        }
+      ],
+      "mobileNote": "Keep paragraphs short; the page is read on a phone between other tasks, so each section should be scannable in a few seconds."
+    },
+    {
+      "pageId": "P-04",
+      "title": "Galeri",
+      "pagePurpose": "Show real photographs of food, drinks, and the space as evidence, with a link to the active Instagram channel.",
+      "sections": [
+        {
+          "order": 1,
+          "sectionId": "S-16",
+          "heading": "Foto makanan dan minuman",
+          "purpose": "Present supplied photographs with honest captions.",
+          "level": "primary",
+          "contentItems": [
+            "Photographs with rights confirmed",
+            "Caption naming the dish or drink",
+            "Descriptive alt text",
+            "Interior photographs only if supplied"
+          ],
+          "cta": null
+        },
+        {
+          "order": 2,
+          "sectionId": "S-17",
+          "heading": "Instagram",
+          "purpose": "Direct to current imagery on the active channel.",
+          "level": "supporting",
+          "contentItems": [
+            "Verified Instagram URL",
+            "One line about where updates live"
+          ],
+          "cta": { "label": "Buka Instagram", "type": "tertiary", "target": "Verified Instagram profile URL" }
+        }
+      ],
+      "mobileNote": "Images must not push the Instagram link more than two screens down; gallery must remain usable with data saver enabled."
+    },
+    {
+      "pageId": "P-05",
+      "title": "Lokasi & Jam Buka",
+      "pagePurpose": "Deliver address, hours, and directions with no ambiguity, matching the Google Business Profile exactly.",
+      "sections": [
+        {
+          "order": 1,
+          "sectionId": "S-18",
+          "heading": "Alamat",
+          "purpose": "State the full address and show it on a map.",
+          "level": "primary",
+          "contentItems": [
+            "Full street address",
+            "Map or map link",
+            "Access note only if supplied"
+          ],
+          "cta": null
+        },
+        {
+          "order": 2,
+          "sectionId": "S-19",
+          "heading": "Jam buka",
+          "purpose": "List hours per day with a last-verified date.",
+          "level": "primary",
+          "contentItems": [
+            "Hours per day",
+            "Last verified date",
+            "Closure note if supplied"
+          ],
+          "cta": null
+        },
+        {
+          "order": 3,
+          "sectionId": "S-20",
+          "heading": "Petunjuk arah",
+          "purpose": "Provide the primary action with a clear outcome.",
+          "level": "primary",
+          "contentItems": [
+            "Directions action",
+            "Transport note only if confirmed"
+          ],
+          "cta": { "label": "Buka di Google Maps", "type": "primary", "target": "Google Maps directions to the verified address" }
+        },
+        {
+          "order": 4,
+          "sectionId": "S-21",
+          "heading": "Bawa pulang dan pesan antar",
+          "purpose": "State which non-dine-in options exist.",
+          "level": "supporting",
+          "contentItems": [
+            "Takeaway status",
+            "Delivery coverage, or omission of the section"
+          ],
+          "cta": null
+        }
+      ],
+      "mobileNote": "Today's hours and the directions action must be reachable within the first screen on a 390px viewport; the map must not block the text."
+    },
+    {
+      "pageId": "P-06",
+      "title": "Kontak",
+      "pagePurpose": "Provide WhatsApp and Instagram for remaining questions, plus the address and hours that most messages ask for.",
+      "sections": [
+        {
+          "order": 1,
+          "sectionId": "S-22",
+          "heading": "WhatsApp",
+          "purpose": "Offer the fastest supported contact route.",
+          "level": "primary",
+          "contentItems": [
+            "Verified WhatsApp number in international format",
+            "Plain-number fallback",
+            "Short line on what to ask here"
+          ],
+          "cta": { "label": "Chat lewat WhatsApp", "type": "primary", "target": "WhatsApp deep link to the verified number" }
+        },
+        {
+          "order": 2,
+          "sectionId": "S-23",
+          "heading": "Instagram",
+          "purpose": "Offer the actively managed social channel.",
+          "level": "secondary",
+          "contentItems": [
+            "Verified Instagram URL"
+          ],
+          "cta": { "label": "Buka Instagram", "type": "tertiary", "target": "Verified Instagram profile URL" }
+        },
+        {
+          "order": 3,
+          "sectionId": "S-24",
+          "heading": "Alamat dan jam buka",
+          "purpose": "Repeat the two facts most contact messages ask for.",
+          "level": "supporting",
+          "contentItems": [
+            "Address",
+            "Opening hours",
+            "Directions action"
+          ],
+          "cta": { "label": "Petunjuk Arah", "type": "secondary", "target": "Google Maps directions to the verified address" }
+        }
+      ],
+      "mobileNote": "WhatsApp must open in one tap on mobile with a pre-filled message; no form is provided, so the number must be copyable and readable."
+    }
+  ],
+  "mobilePriorities": [
+    "Directions action visible within the first screen on Home and Location & Hours.",
+    "Menu reachable in one tap from the first screen, with prices legible without zooming.",
+    "Today's opening hours stated in text near the top of the Location page.",
+    "Tap targets at least 44px with spacing that prevents accidental adjacent taps.",
+    "No horizontal scrolling at 320px; images served responsively and lazily below the fold.",
+    "First meaningful content must not wait for a map iframe, carousel script, or web font."
+  ],
+  "limitations": [
+    "Section order assumes the approved C-01 sequence but cannot be tested with users before build.",
+    "Menu depth is unknown: the number of items per category will change how the page reads on mobile.",
+    "Gallery structure assumes photographs will arrive; with no images, the page has no content to order.",
+    "The Menu page's price board option (C-02 characteristic) was left open by the P4 decision, so this structure is compatible with either full-list or highlighted presentation."
+  ]
+}

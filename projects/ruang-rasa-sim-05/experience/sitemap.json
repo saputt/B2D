@@ -1,0 +1,272 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa-sim-05",
+  "createdAt": "2026-12-03T16:07:16.844Z",
+  "primaryAudience": "Students and young professionals",
+  "navigation": {
+    "primary": [
+      {
+        "label": "Home",
+        "pageId": "P-01",
+        "order": 1
+      },
+      {
+        "label": "Menu",
+        "pageId": "P-02",
+        "order": 2
+      },
+      {
+        "label": "About",
+        "pageId": "P-03",
+        "order": 3
+      },
+      {
+        "label": "Contact",
+        "pageId": "P-04",
+        "order": 4
+      }
+    ],
+    "secondary": [],
+    "utility": []
+  },
+  "pages": [
+    {
+      "id": "P-01",
+      "path": "/",
+      "title": "Home",
+      "parentId": null,
+      "purpose": "Explain the offer and route visitors to the right next step.",
+      "audienceNeed": "Students and young professionals",
+      "businessGoal": "Support the primary conversion without requiring prior knowledge.",
+      "cta": {
+        "label": "Contact",
+        "type": "primary",
+        "target": "/contact"
+      },
+      "sections": [
+        {
+          "id": "S-01",
+          "name": "Offer summary",
+          "purpose": "State what the business offers and for whom.",
+          "audienceNeed": "Students and young professionals",
+          "targetAudience": "Students and young professionals",
+          "userObjective": "State what the business offers and for whom.",
+          "informationPriority": "Primary offer name",
+          "contentRequirements": [
+            "Primary offer name",
+            "One-sentence explanation",
+            "Audience context"
+          ],
+          "cta": {
+            "label": "View Menu",
+            "type": "secondary",
+            "target": "/menu"
+          },
+          "businessGoal": "Make the offer understandable immediately.",
+          "expectedUserAction": "Follow the \"View Menu\" action"
+        },
+        {
+          "id": "S-02",
+          "name": "Primary action",
+          "purpose": "Give visitors a clear next step.",
+          "audienceNeed": "A visitor ready to act",
+          "targetAudience": "A visitor ready to act",
+          "userObjective": "Give visitors a clear next step.",
+          "informationPriority": "Primary CTA label",
+          "contentRequirements": [
+            "Primary CTA label",
+            "Expected response or next step"
+          ],
+          "cta": {
+            "label": "Contact",
+            "type": "primary",
+            "target": "/contact"
+          },
+          "businessGoal": "Create the primary conversion path.",
+          "expectedUserAction": "Follow the \"Contact\" action"
+        }
+      ],
+      "status": "proposed",
+      "targetAudience": "Students and young professionals",
+      "userObjective": "Explain the offer and route visitors to the right next step.",
+      "informationPriority": "Offer summary",
+      "expectedUserAction": "Use the \"Contact\" action"
+    },
+    {
+      "id": "P-02",
+      "path": "/menu",
+      "title": "Menu",
+      "parentId": "P-01",
+      "purpose": "Explain Coffee, non-coffee drinks, and simple plates and what a visitor needs to know before acting.",
+      "audienceNeed": "Students and young professionals",
+      "businessGoal": "Reduce uncertainty about the offer before contact.",
+      "cta": {
+        "label": "Contact",
+        "type": "secondary",
+        "target": "/contact"
+      },
+      "sections": [
+        {
+          "id": "S-01",
+          "name": "Offer overview",
+          "purpose": "Describe the offer and its relevant characteristics.",
+          "audienceNeed": "Students and young professionals",
+          "targetAudience": "Students and young professionals",
+          "userObjective": "Describe the offer and its relevant characteristics.",
+          "informationPriority": "Offer description",
+          "contentRequirements": [
+            "Offer description",
+            "Important customer-facing information",
+            "Availability status"
+          ],
+          "cta": null,
+          "businessGoal": "Answer the main offer question.",
+          "expectedUserAction": "Continue to the next section"
+        },
+        {
+          "id": "S-02",
+          "name": "Offer details",
+          "purpose": "Present the specific items or services without inventing detail.",
+          "audienceNeed": "Students and young professionals",
+          "targetAudience": "Students and young professionals",
+          "userObjective": "Present the specific items or services without inventing detail.",
+          "informationPriority": "Item or service names",
+          "contentRequirements": [
+            "Item or service names",
+            "Confirmed prices or ranges",
+            "Unknowns labelled"
+          ],
+          "cta": {
+            "label": "Contact",
+            "type": "secondary",
+            "target": "/contact"
+          },
+          "businessGoal": "Help visitors decide whether the offer fits.",
+          "expectedUserAction": "Follow the \"Contact\" action"
+        }
+      ],
+      "status": "proposed",
+      "targetAudience": "Students and young professionals",
+      "userObjective": "Explain Coffee, non-coffee drinks, and simple plates and what a visitor needs to know before acting.",
+      "informationPriority": "Offer overview",
+      "expectedUserAction": "Use the \"Contact\" action"
+    },
+    {
+      "id": "P-03",
+      "path": "/about",
+      "title": "About",
+      "parentId": "P-01",
+      "purpose": "Explain who the business serves and how it works.",
+      "audienceNeed": "A visitor checking credibility and fit.",
+      "businessGoal": "Build enough confidence to continue to contact.",
+      "cta": {
+        "label": "Contact",
+        "type": "secondary",
+        "target": "/contact"
+      },
+      "sections": [
+        {
+          "id": "S-01",
+          "name": "Approach",
+          "purpose": "Explain the business approach without inventing history or values.",
+          "audienceNeed": "A visitor checking fit",
+          "targetAudience": "A visitor checking fit",
+          "userObjective": "Explain the business approach without inventing history or values.",
+          "informationPriority": "Confirmed approach",
+          "contentRequirements": [
+            "Confirmed approach",
+            "Who the business serves",
+            "Any supplied credentials"
+          ],
+          "cta": null,
+          "businessGoal": "Support trust with evidenced information.",
+          "expectedUserAction": "Continue to the next section"
+        }
+      ],
+      "status": "proposed",
+      "targetAudience": "A visitor checking credibility and fit.",
+      "userObjective": "Explain who the business serves and how it works.",
+      "informationPriority": "Approach",
+      "expectedUserAction": "Use the \"Contact\" action"
+    },
+    {
+      "id": "P-04",
+      "path": "/contact",
+      "title": "Contact",
+      "parentId": "P-01",
+      "purpose": "Provide the information and action needed to make contact.",
+      "audienceNeed": "A visitor ready to ask, book, visit, or order.",
+      "businessGoal": "Complete the primary conversion.",
+      "cta": {
+        "label": "Send message",
+        "type": "primary",
+        "target": "#contact-form"
+      },
+      "sections": [
+        {
+          "id": "S-01",
+          "name": "Contact details",
+          "purpose": "Show confirmed contact channels and response expectations.",
+          "audienceNeed": "A visitor ready to act",
+          "targetAudience": "A visitor ready to act",
+          "userObjective": "Show confirmed contact channels and response expectations.",
+          "informationPriority": "Confirmed phone, messaging, email, or address",
+          "contentRequirements": [
+            "Confirmed phone, messaging, email, or address",
+            "Response expectation"
+          ],
+          "cta": null,
+          "businessGoal": "Remove friction from the final step.",
+          "expectedUserAction": "Continue to the next section"
+        },
+        {
+          "id": "S-02",
+          "name": "Contact form",
+          "purpose": "Collect only the information needed to respond.",
+          "audienceNeed": "A visitor who prefers a form",
+          "targetAudience": "A visitor who prefers a form",
+          "userObjective": "Collect only the information needed to respond.",
+          "informationPriority": "Required fields",
+          "contentRequirements": [
+            "Required fields",
+            "Privacy note",
+            "Success and error states"
+          ],
+          "cta": {
+            "label": "Send message",
+            "type": "primary",
+            "target": "#contact-form"
+          },
+          "businessGoal": "Complete the primary conversion.",
+          "expectedUserAction": "Follow the \"Send message\" action"
+        }
+      ],
+      "status": "proposed",
+      "targetAudience": "A visitor ready to ask, book, visit, or order.",
+      "userObjective": "Provide the information and action needed to make contact.",
+      "informationPriority": "Contact details",
+      "expectedUserAction": "Use the \"Send message\" action"
+    }
+  ],
+  "conversionPoints": [
+    {
+      "pageId": "P-04",
+      "action": "Get directions on Google Maps",
+      "type": "primary",
+      "businessGoal": "Complete the intended conversion."
+    },
+    {
+      "pageId": "P-02",
+      "action": "View menu then contact",
+      "type": "secondary",
+      "businessGoal": "Reduce uncertainty before contact."
+    }
+  ],
+  "scopeNotes": [
+    "Only pages with a distinct purpose are included."
+  ],
+  "limitations": [
+    "Fixture data is synthetic and represents no real client.",
+    "No analytics or search-demand data were supplied."
+  ]
+}

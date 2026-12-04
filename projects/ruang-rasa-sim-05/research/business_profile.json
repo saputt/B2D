@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa-sim-05",
+  "updatedAt": "2026-12-03T16:07:16.844Z",
+  "businessModel": "Walk-in café sales, with whole-bean retail as a secondary stream",
+  "productsServices": [
+    {
+      "name": "Coffee, non-coffee drinks, and simple plates",
+      "description": "Espresso drinks, manual brew, pastries",
+      "priceOrRange": "IDR 25,000–60,000",
+      "status": "observed"
+    }
+  ],
+  "revenuePriorities": [
+    {
+      "priority": "Walk-in café sales on weekday afternoons",
+      "status": "observed"
+    },
+    {
+      "priority": "Whole-bean retail",
+      "status": "observed"
+    }
+  ],
+  "uniqueSellingProposition": "A comfortable room for students and young professionals to settle in",
+  "differentiation": "Work-friendly seating and long stays, less formal than a co-working space",
+  "targetAudience": [
+    {
+      "segment": "Students and young professionals",
+      "needs": "Quiet seating, reliable Wi-Fi, long opening hours",
+      "status": "observed"
+    }
+  ],
+  "customerBehavior": [
+    {
+      "behavior": "Discover the café through Instagram and word of mouth",
+      "status": "observed"
+    },
+    {
+      "behavior": "Ask about menu prices before deciding to visit",
+      "status": "observed"
+    }
+  ],
+  "customerProblems": [
+    "Needs a calm place to work without buying a full meal"
+  ],
+  "marketPositioning": "More work-friendly than nearby cafés, less formal than a co-working space",
+  "brandPerception": {
+    "current": "Friendly neighborhood café",
+    "desired": "The default work café in the area"
+  },
+  "websiteObjectives": [
+    "Increase weekday daytime visits",
+    "Make the menu and location obvious"
+  ],
+  "primaryConversion": "Get directions on Google Maps",
+  "operationalConstraints": [
+    {
+      "constraint": "Opening hours are not yet confirmed",
+      "status": "unknown"
+    },
+    {
+      "constraint": "Owner updates the menu manually; no CMS experience",
+      "status": "observed"
+    }
+  ],
+  "contentManagement": {
+    "requirements": [
+      "Owner must be able to update menu items and opening hours"
+    ],
+    "status": "observed"
+  },
+  "functionalRequirements": [
+    {
+      "requirement": "Mobile-friendly menu page",
+      "priority": "must",
+      "status": "confirmed",
+      "source": "client statement, P1 interview"
+    }
+  ],
+  "currentState": "Instagram-only presence with a link-in-bio",
+  "desiredState": "A clear site that answers menu, location, and atmosphere questions",
+  "unknowns": [
+    "Exact opening hours",
+    "Whether online ordering is wanted"
+  ],
+  "assumptions": [
+    "Most weekday customers arrive between 09:00 and 15:00"
+  ],
+  "sources": [
+    {
+      "type": "client_statement",
+      "reference": "internal/stages/P1-discovery/v1/discovery-notes.md",
+      "capturedAt": "2026-12-03T16:07:16.844Z"
+    }
+  ]
+}

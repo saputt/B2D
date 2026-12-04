@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa-sim-05",
+  "createdAt": "2026-12-03T16:07:16.844Z",
+  "brandEssence": {
+    "statement": "The business should stand for coffee and light meals delivered with care.",
+    "evidenceStatus": "inferred",
+    "findingIds": [
+      "R-001",
+      "R-002"
+    ],
+    "reasoning": "Derived from client-stated offer and audience; no independent brand research was supplied."
+  },
+  "personality": {
+    "dominant": [
+      {
+        "attribute": "Attentive",
+        "evidenceStatus": "inferred",
+        "findingIds": [
+          "R-002"
+        ],
+        "reasoning": "A proposed behaviour, not a measured customer perception."
+      }
+    ],
+    "emotional": [
+      {
+        "attribute": "Reassured",
+        "evidenceStatus": "inferred",
+        "findingIds": [
+          "R-003"
+        ],
+        "reasoning": "Follows the stated conversion intent; remains a proposal."
+      }
+    ]
+  },
+  "desiredPerception": {
+    "statement": "The default work café in the area",
+    "source": "client_desired",
+    "evidenceStatus": "observed",
+    "findingIds": [
+      "R-002"
+    ],
+    "reasoning": "The client stated this ambition; it is not independently verified."
+  },
+  "positioning": {
+    "category": "Café",
+    "promise": "A comfortable room for students and young professionals to settle in",
+    "difference": "More work-friendly than nearby cafés, less formal than a co-working space",
+    "proofPoints": [
+      "Coffee, non-coffee drinks, and simple plates"
+    ],
+    "evidenceStatus": "inferred",
+    "findingIds": [
+      "R-001",
+      "R-002"
+    ],
+    "reasoning": "Positioning follows the discovery profile. No competitor measurement confirms the difference."
+  },
+  "currentIdentity": {
+    "summary": "Friendly neighborhood café with a supplied logo and limited identity assets.",
+    "visualCues": [
+      "Supplied logo",
+      "Client photography"
+    ],
+    "assetReferences": [
+      "inputs/asset-inventory.json"
+    ],
+    "evidenceStatus": "observed",
+    "findingIds": [
+      "R-005"
+    ]
+  },
+  "currentPerception": {
+    "statement": "The client describes current customer perception as: Friendly neighborhood café.",
+    "evidenceStatus": "observed",
+    "findingIds": [
+      "R-005",
+      "R-002"
+    ],
+    "reasoning": "This is the client's account of customer perception. No customer interviews or review analysis confirm it."
+  },
+  "desiredIdentity": {
+    "summary": "The default work café in the area",
+    "relationshipToCurrent": "evolve",
+    "evidenceStatus": "observed",
+    "findingIds": [
+      "R-005"
+    ],
+    "note": "Client-stated ambition; confirm before P4 treats it as a constraint."
+  },
+  "b2dInterpretation": {
+    "summary": "B2D interprets the brand as a dependable local provider centred on coffee and light meals.",
+    "rationale": "Connects the client-stated offer and audience to a positioning that does not rely on invented proof.",
+    "evidenceStatus": "inferred",
+    "findingIds": [
+      "R-001",
+      "R-002"
+    ]
+  },
+  "visualOpportunities": [
+    {
+      "opportunity": "Let real product and place evidence carry the identity.",
+      "findingIds": [
+        "R-004",
+        "R-005"
+      ],
+      "designImplication": "Photography and material detail may deserve more weight than decorative graphics."
+    }
+  ],
+  "visualConstraints": [
+    {
+      "constraint": "Do not imply a brand history or visual system that was not supplied.",
+      "findingIds": [
+        "R-005"
+      ],
+      "reason": "Only a logo file exists; no guidelines confirm wider identity rules."
+    }
+  ],
+  "prohibitedClaims": [
+    "Do not claim customer numbers, awards, history, certifications, or results that are not evidenced."
+  ],
+  "unknowns": [
+    {
+      "item": "Whether the client will keep or replace the existing identity",
+      "impact": "P4 must treat identity as an open constraint."
+    }
+  ],
+  "limitations": [
+    "Fixture data is synthetic and represents no real client.",
+    "No customer interviews or competitor measurements were supplied."
+  ]
+}

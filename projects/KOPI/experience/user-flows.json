@@ -1,0 +1,238 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "ruang-rasa",
+  "createdAt": "2026-12-03T20:52:00+07:00",
+  "primaryFlowId": "UF-01",
+  "flows": [
+    {
+      "id": "UF-01",
+      "name": "Dari Instagram ke meja",
+      "audience": "Student or young professional who saw Ruang Rasa on Instagram and is deciding whether to visit this week.",
+      "priority": "primary",
+      "entryPoints": [
+        "Instagram bio link",
+        "Instagram story link",
+        "Shared link in a WhatsApp group chat"
+      ],
+      "goal": "Confirm the food, the price level, the location, and the opening hours, then open directions.",
+      "steps": [
+        {
+          "order": 1,
+          "pageId": "P-01",
+          "action": "Land on the home page on a phone and read the first screen.",
+          "expectation": "Within a few seconds: what this place is, that it serves a meal and coffee, and where to tap next.",
+          "frictionRisk": "If the first screen is only a photograph or a slogan, the visitor cannot tell whether food is served and leaves to check Instagram instead.",
+          "evidenceFindingIds": ["R-003", "R-010"]
+        },
+        {
+          "order": 2,
+          "pageId": "P-01",
+          "action": "Scan the food categories and the pairing section.",
+          "expectation": "See that main courses exist alongside coffee and that a typical order is shown as a pair.",
+          "frictionRisk": "Category labels without a price signal leave the main hesitation unresolved.",
+          "evidenceFindingIds": ["R-010", "R-015"]
+        },
+        {
+          "order": 3,
+          "pageId": "P-02",
+          "action": "Open the menu and check specific dishes and prices.",
+          "expectation": "Find named items with prices, and a visible note of when the menu was last updated.",
+          "frictionRisk": "Missing or placeholder prices immediately break trust and push the question back into Instagram DM.",
+          "evidenceFindingIds": ["R-010", "R-015", "R-011"]
+        },
+        {
+          "order": 4,
+          "pageId": "P-05",
+          "action": "Check the address and today's opening hours.",
+          "expectation": "See the full address, hours for the current day, and a map.",
+          "frictionRisk": "Hours that look generic or unverified create doubt about whether the place is open now.",
+          "evidenceFindingIds": ["R-010", "R-009"]
+        },
+        {
+          "order": 5,
+          "pageId": "P-05",
+          "action": "Tap the directions action.",
+          "expectation": "Google Maps opens with the destination already set.",
+          "frictionRisk": "A link that opens a search result instead of directions adds a step and loses less patient visitors.",
+          "evidenceFindingIds": ["R-009", "R-008"]
+        }
+      ],
+      "conversionPoint": {
+        "pageId": "P-05",
+        "action": "Open Google Maps directions",
+        "type": "primary"
+      },
+      "successSignal": "A directions click from the site, measurable if lightweight click tracking is implemented.",
+      "accessibilityNotes": [
+        "The proposition, the menu link, and the directions action must all be reachable by keyboard and screen reader without traversing the image gallery.",
+        "Directions must not rely on a map iframe alone; provide a plain link with a descriptive label.",
+        "First screen content must remain legible at 200% zoom on a 390px viewport."
+      ],
+      "evidenceFindingIds": ["R-003", "R-008", "R-009", "R-010", "R-015"]
+    },
+    {
+      "id": "UF-02",
+      "name": "Mencari tempat makan di sekitar",
+      "audience": "Person searching Google or Google Maps for a café or place to eat near their current location.",
+      "priority": "primary",
+      "entryPoints": [
+        "Google Search local results",
+        "Google Maps listing",
+        "Google Search brand query"
+      ],
+      "goal": "Confirm this is a real, nearby, currently open place with a full menu, and get directions.",
+      "steps": [
+        {
+          "order": 1,
+          "pageId": "P-05",
+          "action": "Arrive directly on the location page from a search result or map listing.",
+          "expectation": "Address, hours, map, and directions visible without scrolling far.",
+          "frictionRisk": "If the page opens with brand storytelling, a high-intent visitor bounces back to the map.",
+          "evidenceFindingIds": ["R-009", "R-008"]
+        },
+        {
+          "order": 2,
+          "pageId": "P-05",
+          "action": "Compare the hours shown with the current time.",
+          "expectation": "Hours match the Google Business Profile exactly.",
+          "frictionRisk": "Mismatched hours between site and Google undermine confidence in both.",
+          "evidenceFindingIds": ["R-008", "R-010"]
+        },
+        {
+          "order": 3,
+          "pageId": "P-02",
+          "action": "Check whether the place serves a proper meal and what it costs.",
+          "expectation": "Food categories and prices visible within one tap.",
+          "frictionRisk": "Price information absent, so the visitor returns to the map and picks a competitor.",
+          "evidenceFindingIds": ["R-010", "R-015"]
+        },
+        {
+          "order": 4,
+          "pageId": "P-05",
+          "action": "Tap the directions action.",
+          "expectation": "Navigation opens to the correct pin.",
+          "frictionRisk": "An incorrect or approximate pin sends the visitor to the wrong street.",
+          "evidenceFindingIds": ["R-009"]
+        }
+      ],
+      "conversionPoint": {
+        "pageId": "P-05",
+        "action": "Open Google Maps directions",
+        "type": "primary"
+      },
+      "successSignal": "A directions click following a direct landing on the location page.",
+      "accessibilityNotes": [
+        "The location page must be usable without JavaScript for the essential address, hours, and directions link.",
+        "Hours must be marked up as structured content, not only as an image of a schedule.",
+        "The map must have a text alternative and must not trap keyboard focus."
+      ],
+      "evidenceFindingIds": ["R-008", "R-009", "R-010", "R-015"]
+    },
+    {
+      "id": "UF-03",
+      "name": "Rombongan memilih menu",
+      "audience": "Friend group or family planning a shared meal, often one person checking on behalf of others.",
+      "priority": "secondary",
+      "entryPoints": [
+        "Link shared into a group chat",
+        "Instagram direct message forward",
+        "Menu page found through search"
+      ],
+      "goal": "Confirm there is something for everyone in the group, including non-coffee drinkers, and settle on a time.",
+      "steps": [
+        {
+          "order": 1,
+          "pageId": "P-02",
+          "action": "Open the menu and scan all five categories.",
+          "expectation": "See drinks, main courses, snacks, and desserts in one place, with non-coffee options clearly visible.",
+          "frictionRisk": "Menu organised only by drinks forces the group to guess whether food exists.",
+          "evidenceFindingIds": ["R-003", "R-011"]
+        },
+        {
+          "order": 2,
+          "pageId": "P-02",
+          "action": "Check prices across categories to judge whether the group can afford it.",
+          "expectation": "Prices next to every item, in Rupiah, without needing to ask.",
+          "frictionRisk": "Any missing price triggers a DM question that may go unanswered for hours.",
+          "evidenceFindingIds": ["R-015", "R-010"]
+        },
+        {
+          "order": 3,
+          "pageId": "P-06",
+          "action": "Ask a specific question by WhatsApp if something remains unclear.",
+          "expectation": "A visible number and a one-tap chat with a pre-filled message.",
+          "frictionRisk": "A number that requires copying, or a form with no owner, loses the question.",
+          "evidenceFindingIds": ["R-010"]
+        },
+        {
+          "order": 4,
+          "pageId": "P-05",
+          "action": "Agree on a time and check the opening hours.",
+          "expectation": "Hours clear enough to choose a slot for the group.",
+          "frictionRisk": "Group plans collapse when hours are ambiguous on a weekend.",
+          "evidenceFindingIds": ["R-010"]
+        }
+      ],
+      "conversionPoint": {
+        "pageId": "P-06",
+        "action": "Open WhatsApp chat",
+        "type": "secondary"
+      },
+      "successSignal": "A WhatsApp conversation that references a menu item or a group booking intention; not instrumented initially beyond click tracking.",
+      "accessibilityNotes": [
+        "Menu categories must be navigable by heading structure so a screen-reader user can jump between them.",
+        "Prices must be read in a sensible order with their item, not as a separate block of numbers.",
+        "WhatsApp links must include a visible plain number as fallback."
+      ],
+      "evidenceFindingIds": ["R-003", "R-010", "R-011", "R-015"]
+    },
+    {
+      "id": "UF-04",
+      "name": "Cek jam sebelum berangkat",
+      "audience": "Returning visitor or nearby worker checking whether the place is open right now.",
+      "priority": "secondary",
+      "entryPoints": [
+        "Direct URL",
+        "Brand search",
+        "Bookmark or home-screen shortcut"
+      ],
+      "goal": "Find today's opening hours in seconds and leave, or get directions.",
+      "steps": [
+        {
+          "order": 1,
+          "pageId": "P-05",
+          "action": "Open the location page directly.",
+          "expectation": "Today's hours visible near the top of the page, not below a gallery.",
+          "frictionRisk": "Hours buried under imagery force scrolling and increase abandonment.",
+          "evidenceFindingIds": ["R-010"]
+        },
+        {
+          "order": 2,
+          "pageId": "P-05",
+          "action": "Optionally tap directions.",
+          "expectation": "One tap to navigation.",
+          "frictionRisk": "None material if the action is consistently placed.",
+          "evidenceFindingIds": ["R-009"]
+        }
+      ],
+      "conversionPoint": {
+        "pageId": "P-05",
+        "action": "Open Google Maps directions",
+        "type": "secondary"
+      },
+      "successSignal": "Directions click from a direct or branded landing, indicating a returning visitor.",
+      "accessibilityNotes": [
+        "Today's status must be expressed in text, not colour alone.",
+        "The page must not autoplay media that delays reading the hours."
+      ],
+      "evidenceFindingIds": ["R-009", "R-010"]
+    }
+  ],
+  "limitations": [
+    "Journeys are designed from owner statements and market evidence, not from observed user sessions. No analytics, heatmaps, or session recordings exist.",
+    "No DM logs or message text were supplied, so the shape of real customer questions is inferred from the owner's description.",
+    "No keyword or search-demand data exists, so the Google entry journey is modelled on documented local-search behaviour rather than measured queries.",
+    "Success signals are proposals; no measurement baseline exists and no tracking plan has been approved.",
+    "Mobile behaviour is assumed primary because discovery runs through Instagram and Google, but no device data confirms the split."
+  ]
+}

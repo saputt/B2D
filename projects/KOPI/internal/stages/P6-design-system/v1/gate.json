@@ -1,0 +1,237 @@
+{
+  "schemaVersion": "1.0.0",
+  "stage": "P6",
+  "version": 1,
+  "status": "approved",
+  "revisionOf": null,
+  "inputs": [
+    {
+      "path": "project.json",
+      "kind": "project_manifest",
+      "note": "P5 approved 2026-12-03T20:59:00+07:00; P6 current."
+    },
+    {
+      "path": "internal/stages/P4-art-direction/v1/gate.json",
+      "kind": "approval",
+      "note": "Approved P4 gate; C-01 Meja Panjang selected."
+    },
+    {
+      "path": "internal/stages/P5-ux-ia/v1/gate.json",
+      "kind": "approval",
+      "note": "Approved P5 gate; six-page sitemap, Home order and content responsibilities confirmed."
+    },
+    {
+      "path": "design/art-direction.json",
+      "kind": "stage_output",
+      "note": "Selected direction, typography and colour direction, signature element, deferred P6 decisions."
+    },
+    {
+      "path": "internal/stages/P4-art-direction/v1/art-direction.md",
+      "kind": "stage_output",
+      "note": "Composition, typography, colour, photography, pairing and layout rules."
+    },
+    {
+      "path": "experience/sitemap.json",
+      "kind": "stage_output",
+      "note": "Page IDs P-01–P-06 and section IDs S-01–S-24 used by component mappings."
+    },
+    {
+      "path": "experience/page-structure.json",
+      "kind": "stage_output",
+      "note": "Section order and mobile priorities used for page composition."
+    },
+    {
+      "path": "experience/content-requirements.json",
+      "kind": "stage_output",
+      "note": "Content types, ownership and gaps reflected in component content rules."
+    },
+    {
+      "path": "internal/stages/P5-ux-ia/v1/requirements.md",
+      "kind": "stage_output",
+      "note": "WCAG 2.2 AA, mobile, maintenance and measurement requirements carried into P6."
+    },
+    {
+      "path": "strategy/brand_interpretation.json",
+      "kind": "stage_output",
+      "note": "Visual opportunities, constraints and prohibited claims applied to components."
+    },
+    {
+      "path": "research/business_analysis.json",
+      "kind": "stage_output",
+      "note": "R-003, R-010, R-011, R-012, R-013 and R-015 inform type, colour, pairing and asset rules."
+    },
+    {
+      "path": "inputs/asset-inventory.json",
+      "kind": "client_input",
+      "note": "Empty; no logo, photography, menu or contact details available."
+    },
+    {
+      "path": "/home/sauki/Developer/business-to-design/PIPELINE_CONTRACT.md",
+      "kind": "other",
+      "note": "Authoritative stage contract, section P6."
+    }
+  ],
+  "outputs": [
+    {
+      "path": "design/design-tokens.json",
+      "audience": "internal",
+      "note": "67 tokens covering font, colour, space, size, radius, shadow, motion and breakpoints; each traced to C-01."
+    },
+    {
+      "path": "design/typography.json",
+      "audience": "internal",
+      "note": "Fraunces and IBM Plex Sans, weights, 12-step scale, h1–h6, five breakpoints, typesetting rules."
+    },
+    {
+      "path": "design/color-palette.json",
+      "audience": "internal",
+      "note": "Semantic roles, interaction states, 15 computed contrast checks, art-direction relation."
+    },
+    {
+      "path": "design/layout-spec.json",
+      "audience": "internal",
+      "note": "1180px container, 4/8/12 grid, 10-step spacing, five breakpoints, section spacing, responsive rules."
+    },
+    {
+      "path": "design/components.json",
+      "audience": "internal",
+      "note": "15 components, each mapped to existing pages, with anatomy, variants, states, accessibility and content rules."
+    },
+    {
+      "path": "design/interaction-spec.json",
+      "audience": "internal",
+      "note": "20 interactions referencing existing components, navigation, focus, motion and contrast rules."
+    },
+    {
+      "path": "design/asset-direction.md",
+      "audience": "internal",
+      "note": "Photography subjects, shot list, composition, ratios, lighting, crop, placement, logo, icons and dependencies."
+    },
+    {
+      "path": "internal/stages/P6-design-system/v1/tokens.json",
+      "audience": "internal",
+      "note": "Machine-readable export of all tokens, generated from design/design-tokens.json."
+    },
+    {
+      "path": "internal/stages/P6-design-system/v1/components.md",
+      "audience": "internal",
+      "note": "Component inventory, signature component, action hierarchy, menu system and state table."
+    },
+    {
+      "path": "internal/stages/P6-design-system/v1/accessibility.md",
+      "audience": "internal",
+      "note": "Computed contrast, focus, keyboard, semantics, motion, targets, images and verification status."
+    },
+    {
+      "path": "internal/stages/P6-design-system/v1/usage.md",
+      "audience": "internal",
+      "note": "Page-by-page composition, band rhythm, do/don't, implementation notes, menu-update recommendation."
+    },
+    {
+      "path": "internal/stages/P6-design-system/v1/gate.json",
+      "audience": "internal",
+      "note": "This gate record."
+    },
+    {
+      "path": "deliverables/design-system/",
+      "audience": "deliverable",
+      "note": "Production tokens (CSS and JSON), typography, colour, layout, components, interaction, accessibility and asset direction. Not released until this gate is approved."
+    },
+    {
+      "path": "client/reviews/design-system-review.md",
+      "audience": "client",
+      "note": "Curated design-system review; released only after approval."
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "validatedAt": "2026-12-03T21:16:00+07:00",
+    "validatedBy": "B2D agent via scripts/validate.mjs and local contrast computation",
+    "checks": [
+      {
+        "id": "schema",
+        "status": "pass",
+        "notes": "All six design JSON files validate against their schemas; findings register validates; stage tokens.json is valid JSON."
+      },
+      {
+        "id": "tokens-valid-and-complete",
+        "status": "pass",
+        "notes": "67 tokens; every typography scale step, colour role, spacing step, breakpoint, radius and motion value used by the other specs has a token."
+      },
+      {
+        "id": "every-spec-traces-to-selected-direction",
+        "status": "pass",
+        "notes": "All six structured files declare sourceConceptId C-01; colour and type decisions quote the C-01 rules they implement; no characteristic from C-02 or C-03 is mixed in."
+      },
+      {
+        "id": "contrast-verified-from-hex",
+        "status": "pass",
+        "notes": "15 text and non-text pairs recomputed from the palette HEX values. All pass; the tightest is accent on surface at 4.97:1. No accessibility exception requested."
+      },
+      {
+        "id": "components-reference-existing-pages",
+        "status": "pass",
+        "notes": "Every usedOn value resolves to P-01–P-06 in experience/sitemap.json; no component was created for an unapproved page."
+      },
+      {
+        "id": "interactions-reference-existing-components",
+        "status": "pass",
+        "notes": "All 20 interaction records reference CMP-01 to CMP-15; every interactive component has at least one interaction."
+      },
+      {
+        "id": "interactive-states-defined",
+        "status": "pass",
+        "notes": "Buttons, links, header, mobile panel, WhatsApp and skip link define hover, focus, active and disabled where relevant; image and map components define loading and error; gallery, hours and menu define empty."
+      },
+      {
+        "id": "responsive-behaviour-specified",
+        "status": "pass",
+        "notes": "Five breakpoints documented; key compositions described at 390px, 768px, 1024px and 1440px; no horizontal scroll at 320px specified."
+      },
+      {
+        "id": "no-unapproved-claims",
+        "status": "pass",
+        "notes": "Components carry explicit prohibitions: no invented price, item, address, hour, number, URL, history, atmosphere, superlative or ranking. Missing content has empty or omission behaviour."
+      },
+      {
+        "id": "art-direction-and-ia-consistency",
+        "status": "pass",
+        "notes": "Banded sequence, one idea per band, ink pairing rule, colour delegated to photography and practical information as a band all match P4. Component-to-section mapping matches all 24 P5 sections; no P5-excluded module was reintroduced."
+      },
+      {
+        "id": "implementation-feasibility",
+        "status": "pass",
+        "notes": "Specified as framework-neutral CSS custom properties, native anchors, one disclosure button and CSS-only transitions. No framework has been chosen; no requirement depends on a proprietary component library. A P7 framework choice may not override the token scale."
+      },
+      {
+        "id": "deliverables-clean",
+        "status": "pass",
+        "notes": "deliverables/design-system/ contains tokens, component documentation, accessibility and asset direction only; no internal scoring, research notes or unlicensed assets. Release is withheld until approval."
+      },
+      {
+        "id": "validator-pass",
+        "status": "pass",
+        "notes": "node /home/sauki/Developer/business-to-design/scripts/validate.mjs passed for this workspace."
+      }
+    ]
+  },
+  "approval": {
+    "required": true,
+    "approvedBy": "Owner Ruang Rasa",
+    "approvedAt": "2026-12-03T21:17:00+07:00",
+    "notes": "P6 v1 approved by the owner on 2026-12-03: type, palette, layout, component set, interaction rules and accessibility target accepted. Approval covers the design system only; it does not release the website build, which begins at P7. Open content, logo, menu-style and photography decisions remain launch blockers and do not block P7 structure work."
+  },
+  "openIssues": [
+    "Logo keep-or-replace decision is unresolved; only the provisional text wordmark is approved for use until a logo file or decision arrives.",
+    "All business-critical content remains missing: verified address, opening hours, menu with prices, WhatsApp number, Instagram URL, Google Maps place link and photography.",
+    "Menu presentation is still open: full list with descriptions (the system's assumption) or a dense price board (C-02 characteristic).",
+    "Menu update mechanism is still a client decision. P6 recommends a structured content file published by the freelancer plus a one-page guide; a CMS is not justified by the reported update frequency.",
+    "Fonts are selected and licensed but not yet self-hosted, subset or browser-tested; metric fallback behaviour is unverified.",
+    "Accessibility is specified and contrast is verified from HEX, but focus, keyboard order, 200% zoom, reduced motion and screen-reader behaviour require P7 runtime testing.",
+    "Map provider and API key are undecided; the static-map and link-only variants are the required fallbacks.",
+    "Deliverables are prepared but not released; P7 may not start until this gate is approved.",
+    "Photography owner and timing are unconfirmed, so Gallery, Menu thumbnails and Home pairings cannot be produced.",
+    "Any cookie-based analytics would require a privacy page and consent treatment as a change request."
+  ],
+  "nextStage": "P7"
+}

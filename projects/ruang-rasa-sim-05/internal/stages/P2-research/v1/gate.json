@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "1.0.0",
+  "stage": "P2",
+  "version": 1,
+  "revisionOf": null,
+  "status": "approved",
+  "inputs": [
+    {
+      "path": "project.json",
+      "kind": "project_manifest"
+    },
+    {
+      "path": "internal/stages/P1-discovery/v1/gate.json",
+      "kind": "approval"
+    },
+    {
+      "path": "research/client_profile.json",
+      "kind": "research_source"
+    },
+    {
+      "path": "research/business_profile.json",
+      "kind": "research_source"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "research/business_analysis.json",
+      "audience": "internal"
+    },
+    {
+      "path": "research/research-report.md",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P2-research/v1/research-plan.md",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P2-research/v1/source-inventory.md",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P2-research/v1/research-log.md",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P2-research/v1/competitor-analysis.md",
+      "audience": "internal"
+    },
+    {
+      "path": "internal/stages/P2-research/v1/market-and-audience.md",
+      "audience": "internal"
+    },
+    {
+      "path": "client/brief/research-summary.md",
+      "audience": "client"
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "validatedAt": "2026-12-03T16:07:16.844Z",
+    "validatedBy": "scenario test fixture",
+    "checks": [
+      {
+        "id": "schema",
+        "status": "pass"
+      },
+      {
+        "id": "sources-have-access-dates",
+        "status": "pass"
+      },
+      {
+        "id": "evidence-status-honest",
+        "status": "pass"
+      },
+      {
+        "id": "no-fabricated-competitors",
+        "status": "pass"
+      },
+      {
+        "id": "no-premature-design-decisions",
+        "status": "pass"
+      },
+      {
+        "id": "dimensions-addressed-or-unknown",
+        "status": "pass"
+      }
+    ]
+  },
+  "approval": {
+    "required": true,
+    "approvedBy": "Synthetic test approver",
+    "approvedAt": "2026-12-03T16:07:16.844Z",
+    "notes": "Test fixture only; not a real client approval."
+  },
+  "openIssues": [
+    "Competitor set, positioning, and pricing",
+    "Audience size, behaviour, and needs beyond the client statement"
+  ],
+  "nextStage": "P3"
+}
